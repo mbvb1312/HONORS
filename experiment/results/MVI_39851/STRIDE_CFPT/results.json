@@ -1,0 +1,131 @@
+{
+  "method": "STRIDE-CFPT",
+  "timestamp": "2026-07-28T23:18:20.172776",
+  "lane_count": 2,
+  "lanes": [
+    {
+      "lane_id": 0,
+      "centroid": [
+        234.77942852984694,
+        319.3898658646033
+      ],
+      "bbox": [
+        0,
+        31,
+        477,
+        508
+      ],
+      "area": 164908,
+      "direction_angle": 125.4,
+      "direction_vector": [
+        -0.5798918112951749,
+        0.8146934927890374
+      ],
+      "cardinal_direction": "DOWN",
+      "coherence": 0.697,
+      "confidence": 0.697,
+      "region_label": 1,
+      "temporal_persistence": 1.0,
+      "persistence_overlap": 0.599,
+      "cfpt_supported": true
+    },
+    {
+      "lane_id": 1,
+      "centroid": [
+        679.27979134205,
+        153.17641081227558
+      ],
+      "bbox": [
+        623,
+        33,
+        138,
+        246
+      ],
+      "area": 14761,
+      "direction_angle": 229.0,
+      "direction_vector": [
+        -0.6566265367427744,
+        -0.7542158784096169
+      ],
+      "cardinal_direction": "UP",
+      "coherence": 0.733,
+      "confidence": 0.733,
+      "region_label": 2,
+      "temporal_persistence": 0.833,
+      "persistence_overlap": 0.304,
+      "cfpt_supported": true
+    }
+  ],
+  "total_displacements": 3980,
+  "global_confidence": 0.628,
+  "insufficient_data": false,
+  "vmm_params": {
+    "K": 1,
+    "means_deg": [
+      127.7
+    ],
+    "kappas": [
+      10.41
+    ],
+    "mixing_weights": [
+      1.0
+    ]
+  },
+  "video_info": {
+    "width": 960,
+    "height": 540,
+    "fps": 25.0,
+    "total_frames": 1420,
+    "duration_s": 56.8
+  },
+  "parameters": {
+    "density_thresh": 0.06,
+    "coherence_thresh": 0.35,
+    "heatmap_sigma": 16,
+    "dir_sigma": 13,
+    "guided_r": 8,
+    "guided_eps": 0.01,
+    "temporal_decay": 1.0,
+    "speed_sigma": 5.0,
+    "vdr_threshold": 0.35,
+    "min_group_fraction": 0.05,
+    "global_confidence_threshold": 0.3
+  },
+  "reliability": {
+    "status": "reliable",
+    "score": 0.6032,
+    "valid_windows": 6,
+    "pair_count": 15,
+    "spatial_consensus": 0.4986,
+    "direction_consensus": 0.6887,
+    "segments_per_window": [
+      250,
+      250,
+      250,
+      250,
+      250,
+      250
+    ]
+  },
+  "abstain": false,
+  "runtime": {
+    "end_to_end_seconds": 9.7903,
+    "processed_fps": 145.041,
+    "yolo_seconds": 0.0,
+    "detection_cache_hit": true
+  },
+  "traffic_evidence": {
+    "mean_detections_per_processed_frame": 4.4239,
+    "max_detections_per_processed_frame": 10,
+    "processed_detection_frames": 1420,
+    "valid_displacements": 3980
+  },
+  "cfpt_parameters": {
+    "direction_bins": 12,
+    "evidence_scale": 0.5,
+    "window_target_segments": 250,
+    "window_min_segments": 80,
+    "max_consensus_windows": 6,
+    "reliability_threshold": 0.5
+  }
+}

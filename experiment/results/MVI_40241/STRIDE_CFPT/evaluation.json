@@ -1,0 +1,93 @@
+{
+  "architecture": "STRIDE_CFPT",
+  "timestamp": "2026-07-28T23:23:42.090149",
+  "gt_lane_count": 2,
+  "predicted_lane_count": 3,
+  "pre_merge_lane_count": 3,
+  "lanes_merged": 0,
+  "lane_count_correct": false,
+  "lane_count_error": 1,
+  "lane_matches": [
+    {
+      "gt_lane_id": 1,
+      "pred_lane_id": 0,
+      "direction_error_deg": 0.28,
+      "direction_error_undirected_deg": 0.28,
+      "direction_error_directed_deg": 1.06,
+      "direction_error_labelme_a_to_b_deg": 179.72,
+      "best_gt_angle_deg": 156.08,
+      "directed_gt_angle_deg": 154.74,
+      "predicted_angle_deg": 155.8,
+      "region_iou": 0.7685
+    },
+    {
+      "gt_lane_id": 2,
+      "pred_lane_id": 1,
+      "direction_error_deg": 21.96,
+      "direction_error_undirected_deg": 21.96,
+      "direction_error_directed_deg": 15.26,
+      "direction_error_labelme_a_to_b_deg": 158.04,
+      "best_gt_angle_deg": 290.14,
+      "directed_gt_angle_deg": 296.84,
+      "predicted_angle_deg": 312.1,
+      "region_iou": 0.7445
+    }
+  ],
+  "matched_lane_count": 2,
+  "region_precision": 0.6667,
+  "region_recall": 1.0,
+  "region_f1": 0.8,
+  "direction_coverage": 1.0,
+  "directed_direction_coverage": 1.0,
+  "mean_direction_error_deg": 11.12,
+  "mean_direction_error_undirected_deg": 11.12,
+  "mean_direction_error_directed_deg": 8.16,
+  "directed_direction_source": "official UA-DETRAC track bottom-centre motion",
+  "max_direction_error_deg": 21.96,
+  "mean_region_iou": 0.7565,
+  "mean_region_iou_recall_aware": 0.7565,
+  "mean_region_iou_precision_aware": 0.5043,
+  "mean_region_iou_symmetric": 0.5043,
+  "mean_region_iou_matched": 0.7565,
+  "roi_error": 0.2435,
+  "mask_source": "detector regions",
+  "global_confidence": 0.951,
+  "reliability": {
+    "status": "reliable",
+    "score": 0.6426,
+    "valid_windows": 6,
+    "pair_count": 15,
+    "spatial_consensus": 0.514,
+    "direction_consensus": 0.7478,
+    "segments_per_window": [
+      250,
+      250,
+      250,
+      250,
+      250,
+      250
+    ]
+  },
+  "abstain": false,
+  "runtime": {
+    "end_to_end_seconds": 23.6117,
+    "processed_fps": 98.257,
+    "yolo_seconds": 0.0,
+    "detection_cache_hit": true
+  },
+  "traffic_evidence": {
+    "mean_detections_per_processed_frame": 15.5914,
+    "max_detections_per_processed_frame": 23,
+    "processed_detection_frames": 1160,
+    "valid_displacements": 16559
+  },
+  "video_info": {
+    "width": 960,
+    "height": 540,
+    "fps": 25.0,
+    "total_frames": 2320,
+    "duration_s": 92.8
+  },
+  "minimum_match_iou": 0.05,
+  "note": "Recall-aware IoU assigns zero to unmatched GT lanes. Undirected error uses the LabelMe flow axis. Directed error uses high-confidence motion derived from official UA-DETRAC tracks."
+}

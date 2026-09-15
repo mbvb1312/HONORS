@@ -1,0 +1,24 @@
+{
+  "architecture": "STRIDE_R",
+  "scenes": 47,
+  "metric": "mean scene-level region F1 under one-to-one Hungarian matching",
+  "source": "Cached lane matches from the frozen full-variant evaluations",
+  "thresholds": {
+    "0.05": {
+      "mean_region_f1": 0.8340,
+      "scenes_with_nonzero_f1": 46
+    },
+    "0.10": {
+      "mean_region_f1": 0.8270,
+      "scenes_with_nonzero_f1": 46
+    },
+    "0.25": {
+      "mean_region_f1": 0.8087,
+      "scenes_with_nonzero_f1": 46
+    },
+    "0.50": {
+      "mean_region_f1": 0.6774,
+      "scenes_with_nonzero_f1": 42
+    }
+  }
+}

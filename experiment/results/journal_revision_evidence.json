@@ -1,0 +1,499 @@
+{
+  "scene_count": 47,
+  "experimental_unit": "scene",
+  "factorial": {
+    "configurations": {
+      "STRIDE_R_POINT": {
+        "label": "Narrow 0.16w",
+        "scenes": 47,
+        "recall_aware_iou": {
+          "n": 47,
+          "mean": 0.38098510638297867,
+          "bootstrap_95_ci": [
+            0.3236221764184397,
+            0.4355898758865249
+          ]
+        },
+        "region_f1": {
+          "n": 47,
+          "mean": 0.540869087802755,
+          "bootstrap_95_ci": [
+            0.46621735412411275,
+            0.6159689149676634
+          ]
+        },
+        "lane_count_error": {
+          "n": 47,
+          "mean": 3.7872340425531914,
+          "bootstrap_95_ci": [
+            2.851063829787234,
+            4.808510638297872
+          ]
+        },
+        "directed_direction_coverage": {
+          "n": 47,
+          "mean": 0.8563829787234043,
+          "bootstrap_95_ci": [
+            0.7570921985815605,
+            0.9397163120567376
+          ]
+        },
+        "direction_error_directed_deg": {
+          "n": 43,
+          "mean": 5.926205426356587,
+          "bootstrap_95_ci": [
+            4.829590988372088,
+            7.12384738372093
+          ]
+        }
+      },
+      "STRIDE_R_POINT_PURITY": {
+        "label": "Narrow + purity",
+        "scenes": 47,
+        "recall_aware_iou": {
+          "n": 47,
+          "mean": 0.3766212765957447,
+          "bootstrap_95_ci": [
+            0.3182551861702128,
+            0.4318631959219858
+          ]
+        },
+        "region_f1": {
+          "n": 47,
+          "mean": 0.7181864235055725,
+          "bootstrap_95_ci": [
+            0.6372834346504559,
+            0.7914399696048631
+          ]
+        },
+        "lane_count_error": {
+          "n": 47,
+          "mean": 1.3191489361702127,
+          "bootstrap_95_ci": [
+            0.8936170212765957,
+            1.8085106382978724
+          ]
+        },
+        "directed_direction_coverage": {
+          "n": 47,
+          "mean": 0.8457446808510638,
+          "bootstrap_95_ci": [
+            0.7464539007092198,
+            0.9308510638297872
+          ]
+        },
+        "direction_error_directed_deg": {
+          "n": 43,
+          "mean": 6.146612403100773,
+          "bootstrap_95_ci": [
+            4.9145319767441835,
+            7.50441279069767
+          ]
+        }
+      },
+      "STRIDE_R_SWEPT": {
+        "label": "Wide 0.65w",
+        "scenes": 47,
+        "recall_aware_iou": {
+          "n": 47,
+          "mean": 0.5815648936170212,
+          "bootstrap_95_ci": [
+            0.5311196719858157,
+            0.6288286790780142
+          ]
+        },
+        "region_f1": {
+          "n": 47,
+          "mean": 0.6642123833613196,
+          "bootstrap_95_ci": [
+            0.5951335248675674,
+            0.7323831015320378
+          ]
+        },
+        "lane_count_error": {
+          "n": 47,
+          "mean": 2.702127659574468,
+          "bootstrap_95_ci": [
+            2.021276595744681,
+            3.4468085106382977
+          ]
+        },
+        "directed_direction_coverage": {
+          "n": 47,
+          "mean": 0.9468085106382979,
+          "bootstrap_95_ci": [
+            0.8723404255319149,
+            1.0
+          ]
+        },
+        "direction_error_directed_deg": {
+          "n": 45,
+          "mean": 7.169438888888886,
+          "bootstrap_95_ci": [
+            5.092532407407406,
+            10.0012074537037
+          ]
+        }
+      },
+      "STRIDE_R_PURITY": {
+        "label": "Wide + purity",
+        "scenes": 47,
+        "recall_aware_iou": {
+          "n": 47,
+          "mean": 0.569199645390071,
+          "bootstrap_95_ci": [
+            0.5148254432624113,
+            0.6205978457446807
+          ]
+        },
+        "region_f1": {
+          "n": 47,
+          "mean": 0.8421985815602836,
+          "bootstrap_95_ci": [
+            0.7920453394123603,
+            0.8890096251266462
+          ]
+        },
+        "lane_count_error": {
+          "n": 47,
+          "mean": 0.7021276595744681,
+          "bootstrap_95_ci": [
+            0.48936170212765956,
+            0.9361702127659575
+          ]
+        },
+        "directed_direction_coverage": {
+          "n": 47,
+          "mean": 0.9078014184397164,
+          "bootstrap_95_ci": [
+            0.8333333333333333,
+            0.9680851063829787
+          ]
+        },
+        "direction_error_directed_deg": {
+          "n": 45,
+          "mean": 5.939362962962961,
+          "bootstrap_95_ci": [
+            4.9279857407407395,
+            7.06119657407407
+          ]
+        }
+      }
+    },
+    "paired_contrasts": {
+      "N1_without_N2": {
+        "recall_aware_iou": {
+          "n": 47,
+          "mean_difference": 0.20057978723404257,
+          "bootstrap_95_ci": [
+            0.16423290336879426,
+            0.24192122340425531
+          ]
+        },
+        "region_f1": {
+          "n": 47,
+          "mean_difference": 0.12334329555856464,
+          "bootstrap_95_ci": [
+            0.08189901740590097,
+            0.16908870454396108
+          ]
+        },
+        "lane_count_error": {
+          "n": 47,
+          "mean_difference": -1.0851063829787233,
+          "bootstrap_95_ci": [
+            -1.7234042553191489,
+            -0.46808510638297873
+          ]
+        }
+      },
+      "N1_with_N2": {
+        "recall_aware_iou": {
+          "n": 47,
+          "mean_difference": 0.19257836879432622,
+          "bootstrap_95_ci": [
+            0.15279117907801418,
+            0.23630225620567372
+          ]
+        },
+        "region_f1": {
+          "n": 47,
+          "mean_difference": 0.12401215805471126,
+          "bootstrap_95_ci": [
+            0.06697061803444782,
+            0.1845010131712259
+          ]
+        },
+        "lane_count_error": {
+          "n": 47,
+          "mean_difference": -0.6170212765957447,
+          "bootstrap_95_ci": [
+            -1.0,
+            -0.2765957446808511
+          ]
+        }
+      },
+      "N2_without_N1": {
+        "recall_aware_iou": {
+          "n": 47,
+          "mean_difference": -0.004363829787234043,
+          "bootstrap_95_ci": [
+            -0.01309148936170213,
+            0.0
+          ]
+        },
+        "region_f1": {
+          "n": 47,
+          "mean_difference": 0.17731733570281757,
+          "bootstrap_95_ci": [
+            0.11793893927654879,
+            0.2396896395566607
+          ]
+        },
+        "lane_count_error": {
+          "n": 47,
+          "mean_difference": -2.4680851063829787,
+          "bootstrap_95_ci": [
+            -3.3191489361702127,
+            -1.6808510638297873
+          ]
+        }
+      },
+      "N2_with_N1": {
+        "recall_aware_iou": {
+          "n": 47,
+          "mean_difference": -0.012365248226950353,
+          "bootstrap_95_ci": [
+            -0.025940168439716308,
+            -0.002418439716312056
+          ]
+        },
+        "region_f1": {
+          "n": 47,
+          "mean_difference": 0.17798619819896416,
+          "bootstrap_95_ci": [
+            0.12383685463472695,
+            0.23363255538787456
+          ]
+        },
+        "lane_count_error": {
+          "n": 47,
+          "mean_difference": -2.0,
+          "bootstrap_95_ci": [
+            -2.6382978723404253,
+            -1.4042553191489362
+          ]
+        }
+      }
+    }
+  },
+  "weather": {
+    "cloudy": {
+      "scenes": 21,
+      "recall_aware_iou": {
+        "n": 21,
+        "mean": 0.5912888888888889,
+        "bootstrap_95_ci": [
+          0.4987292063492063,
+          0.6738846428571429
+        ]
+      },
+      "region_f1": {
+        "n": 21,
+        "mean": 0.840249433106576,
+        "bootstrap_95_ci": [
+          0.7613321995464852,
+          0.9102040816326531
+        ]
+      },
+      "lane_count_error": {
+        "n": 21,
+        "mean": 0.7619047619047619,
+        "bootstrap_95_ci": [
+          0.42857142857142855,
+          1.0952380952380953
+        ]
+      },
+      "directed_direction_coverage": {
+        "n": 21,
+        "mean": 0.9523809523809523,
+        "bootstrap_95_ci": [
+          0.8809523809523809,
+          1.0
+        ]
+      },
+      "direction_error_directed_deg": {
+        "n": 21,
+        "mean": 5.33753968253968,
+        "bootstrap_95_ci": [
+          4.210295039682537,
+          6.50449761904762
+        ]
+      }
+    },
+    "night": {
+      "scenes": 13,
+      "recall_aware_iou": {
+        "n": 13,
+        "mean": 0.5098551282051282,
+        "bootstrap_95_ci": [
+          0.43753897435897443,
+          0.5844989423076923
+        ]
+      },
+      "region_f1": {
+        "n": 13,
+        "mean": 0.8512820512820514,
+        "bootstrap_95_ci": [
+          0.7692307692307693,
+          0.9333333333333333
+        ]
+      },
+      "lane_count_error": {
+        "n": 13,
+        "mean": 0.5384615384615384,
+        "bootstrap_95_ci": [
+          0.23076923076923078,
+          0.9230769230769231
+        ]
+      },
+      "directed_direction_coverage": {
+        "n": 13,
+        "mean": 0.8205128205128205,
+        "bootstrap_95_ci": [
+          0.641025641025641,
+          0.9615384615384616
+        ]
+      },
+      "direction_error_directed_deg": {
+        "n": 12,
+        "mean": 7.507374999999993,
+        "bootstrap_95_ci": [
+          4.877491666666661,
+          10.603076041666657
+        ]
+      }
+    },
+    "rainy": {
+      "scenes": 4,
+      "recall_aware_iou": {
+        "n": 4,
+        "mean": 0.7300249999999999,
+        "bootstrap_95_ci": [
+          0.6554375000000001,
+          0.7798375
+        ]
+      },
+      "region_f1": {
+        "n": 4,
+        "mean": 0.875,
+        "bootstrap_95_ci": [
+          0.625,
+          1.0
+        ]
+      },
+      "lane_count_error": {
+        "n": 4,
+        "mean": 0.5,
+        "bootstrap_95_ci": [
+          0.0,
+          1.5
+        ]
+      },
+      "directed_direction_coverage": {
+        "n": 4,
+        "mean": 1.0,
+        "bootstrap_95_ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "direction_error_directed_deg": {
+        "n": 4,
+        "mean": 4.243124999999996,
+        "bootstrap_95_ci": [
+          3.5504999999999853,
+          5.0332500000000095
+        ]
+      }
+    },
+    "sunny": {
+      "scenes": 9,
+      "recall_aware_iou": {
+        "n": 9,
+        "mean": 0.5319,
+        "bootstrap_95_ci": [
+          0.39816078703703706,
+          0.6579240740740739
+        ]
+      },
+      "region_f1": {
+        "n": 9,
+        "mean": 0.8190476190476191,
+        "bootstrap_95_ci": [
+          0.7079365079365079,
+          0.9259259259259258
+        ]
+      },
+      "lane_count_error": {
+        "n": 9,
+        "mean": 0.8888888888888888,
+        "bootstrap_95_ci": [
+          0.3333333333333333,
+          1.5555555555555556
+        ]
+      },
+      "directed_direction_coverage": {
+        "n": 9,
+        "mean": 0.8888888888888888,
+        "bootstrap_95_ci": [
+          0.6666666666666666,
+          1.0
+        ]
+      },
+      "direction_error_directed_deg": {
+        "n": 8,
+        "mean": 6.015250000000003,
+        "bootstrap_95_ci": [
+          3.531465625000009,
+          8.699934374999998
+        ]
+      }
+    }
+  },
+  "runtime_pilot": {
+    "scope": "Three-scene fresh-detector pilot at 0.75x input scale",
+    "rows": [
+      {
+        "scene": "MVI_39051",
+        "frames": 1120,
+        "resolution": "720x405",
+        "detector_seconds": 18.637177900178358,
+        "post_detection_seconds": 0.5384,
+        "total_seconds": 19.175577900178357,
+        "end_to_end_fps": 58.407626921615886
+      },
+      {
+        "scene": "MVI_40192",
+        "frames": 2195,
+        "resolution": "720x405",
+        "detector_seconds": 18.74148890003562,
+        "post_detection_seconds": 4.2498,
+        "total_seconds": 22.99128890003562,
+        "end_to_end_fps": 95.47094160504413
+      },
+      {
+        "scene": "MVI_40793",
+        "frames": 1960,
+        "resolution": "720x405",
+        "detector_seconds": 33.65244910004549,
+        "post_detection_seconds": 3.7905,
+        "total_seconds": 37.44294910004549,
+        "end_to_end_fps": 52.34630410021894
+      }
+    ],
+    "mean_detector_seconds": 23.677038633419823,
+    "mean_post_detection_seconds": 2.8595666666666664,
+    "aggregate_end_to_end_fps": 66.26067326432302
+  }
+}

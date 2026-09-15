@@ -1,0 +1,18 @@
+{
+  "architecture": "VSTC_2015",
+  "timestamp": "2026-04-19T05:52:13.256716",
+  "gt_lane_count": 2,
+  "predicted_lane_count": 79,
+  "pre_merge_lane_count": 79,
+  "lanes_merged": 0,
+  "lane_count_correct": false,
+  "lane_count_error": 77,
+  "lane_matches": [],
+  "mean_direction_error_deg": Infinity,
+  "max_direction_error_deg": Infinity,
+  "mean_region_iou": 0.0,
+  "roi_error": 1.0,
+  "mask_source": "bbox fallback",
+  "global_confidence": null,
+  "note": "Direction vectors in GT are UNDIRECTED lines. Both orientations tried, minimum error reported."
+}

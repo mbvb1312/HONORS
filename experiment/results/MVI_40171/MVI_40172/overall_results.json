@@ -1,0 +1,252 @@
+{
+  "scene": "MVI_40172",
+  "timestamp": "2026-04-19T05:25:44.417278",
+  "ranking_criteria": [
+    "1. mean_direction_error_deg (lower is better)",
+    "2. roi_error = 1 - mean_IoU (lower is better)",
+    "3. lane_count_error = |pred - gt| (lower is better)"
+  ],
+  "architectures_evaluated": [
+    "STRIDE",
+    "ANGELA",
+    "RD",
+    "MAHA",
+    "RSmap_2013",
+    "VSTC_2015"
+  ],
+  "rankings": [
+    {
+      "rank": 1,
+      "architecture": "STRIDE",
+      "mean_direction_error_deg": 0.91,
+      "roi_error": 0.4546,
+      "lane_count_error": 2,
+      "mean_region_iou": 0.5454
+    },
+    {
+      "rank": 2,
+      "architecture": "ANGELA",
+      "mean_direction_error_deg": 1.06,
+      "roi_error": 0.6755,
+      "lane_count_error": 1,
+      "mean_region_iou": 0.3245
+    },
+    {
+      "rank": 3,
+      "architecture": "RD",
+      "mean_direction_error_deg": 2.11,
+      "roi_error": 0.3959,
+      "lane_count_error": 1,
+      "mean_region_iou": 0.6041
+    },
+    {
+      "rank": 4,
+      "architecture": "MAHA",
+      "mean_direction_error_deg": 2.26,
+      "roi_error": 0.3728,
+      "lane_count_error": 0,
+      "mean_region_iou": 0.6272
+    },
+    {
+      "rank": 5,
+      "architecture": "RSmap_2013",
+      "mean_direction_error_deg": Infinity,
+      "roi_error": 1.0,
+      "lane_count_error": 1,
+      "mean_region_iou": 0.0
+    },
+    {
+      "rank": 6,
+      "architecture": "VSTC_2015",
+      "mean_direction_error_deg": Infinity,
+      "roi_error": 1.0,
+      "lane_count_error": 73,
+      "mean_region_iou": 0.0
+    }
+  ],
+  "best_architecture": "STRIDE",
+  "results": [
+    {
+      "architecture": "STRIDE",
+      "timestamp": "2026-04-19T05:23:29.584371",
+      "gt_lane_count": 2,
+      "predicted_lane_count": 4,
+      "pre_merge_lane_count": 4,
+      "lanes_merged": 0,
+      "lane_count_correct": false,
+      "lane_count_error": 2,
+      "lane_matches": [
+        {
+          "gt_lane_id": 2,
+          "pred_lane_id": 2,
+          "direction_error_deg": 1.72,
+          "best_gt_angle_deg": 339.78,
+          "predicted_angle_deg": 341.5,
+          "region_iou": 0.6532
+        },
+        {
+          "gt_lane_id": 1,
+          "pred_lane_id": 1,
+          "direction_error_deg": 0.1,
+          "best_gt_angle_deg": 169.0,
+          "predicted_angle_deg": 169.1,
+          "region_iou": 0.4376
+        }
+      ],
+      "mean_direction_error_deg": 0.91,
+      "max_direction_error_deg": 1.72,
+      "mean_region_iou": 0.5454,
+      "roi_error": 0.4546,
+      "mask_source": "detector regions",
+      "global_confidence": 0.802,
+      "note": "Direction vectors in GT are UNDIRECTED lines. Both orientations tried, minimum error reported.",
+      "rank": 1
+    },
+    {
+      "architecture": "ANGELA",
+      "timestamp": "2026-04-19T05:23:06.643339",
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3,
+      "pre_merge_lane_count": 3,
+      "lanes_merged": 0,
+      "lane_count_correct": false,
+      "lane_count_error": 1,
+      "lane_matches": [
+        {
+          "gt_lane_id": 2,
+          "pred_lane_id": 2,
+          "direction_error_deg": 1.92,
+          "best_gt_angle_deg": 339.78,
+          "predicted_angle_deg": 341.7,
+          "region_iou": 0.4108
+        },
+        {
+          "gt_lane_id": 1,
+          "pred_lane_id": 1,
+          "direction_error_deg": 0.2,
+          "best_gt_angle_deg": 169.0,
+          "predicted_angle_deg": 168.8,
+          "region_iou": 0.2381
+        }
+      ],
+      "mean_direction_error_deg": 1.06,
+      "max_direction_error_deg": 1.92,
+      "mean_region_iou": 0.3245,
+      "roi_error": 0.6755,
+      "mask_source": "detector regions",
+      "global_confidence": 0.795,
+      "note": "Direction vectors in GT are UNDIRECTED lines. Both orientations tried, minimum error reported.",
+      "rank": 2
+    },
+    {
+      "architecture": "RD",
+      "timestamp": "2026-04-19T05:24:04.084914",
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3,
+      "pre_merge_lane_count": 3,
+      "lanes_merged": 0,
+      "lane_count_correct": false,
+      "lane_count_error": 1,
+      "lane_matches": [
+        {
+          "gt_lane_id": 2,
+          "pred_lane_id": 2,
+          "direction_error_deg": 3.72,
+          "best_gt_angle_deg": 339.78,
+          "predicted_angle_deg": 343.5,
+          "region_iou": 0.7234
+        },
+        {
+          "gt_lane_id": 1,
+          "pred_lane_id": 1,
+          "direction_error_deg": 0.5,
+          "best_gt_angle_deg": 169.0,
+          "predicted_angle_deg": 168.5,
+          "region_iou": 0.4848
+        }
+      ],
+      "mean_direction_error_deg": 2.11,
+      "max_direction_error_deg": 3.72,
+      "mean_region_iou": 0.6041,
+      "roi_error": 0.3959,
+      "mask_source": "detector regions",
+      "global_confidence": null,
+      "note": "Direction vectors in GT are UNDIRECTED lines. Both orientations tried, minimum error reported.",
+      "rank": 3
+    },
+    {
+      "architecture": "MAHA",
+      "timestamp": "2026-04-19T05:23:47.465626",
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2,
+      "pre_merge_lane_count": 2,
+      "lanes_merged": 0,
+      "lane_count_correct": true,
+      "lane_count_error": 0,
+      "lane_matches": [
+        {
+          "gt_lane_id": 2,
+          "pred_lane_id": 1,
+          "direction_error_deg": 4.12,
+          "best_gt_angle_deg": 339.78,
+          "predicted_angle_deg": 343.9,
+          "region_iou": 0.7572
+        },
+        {
+          "gt_lane_id": 1,
+          "pred_lane_id": 0,
+          "direction_error_deg": 0.4,
+          "best_gt_angle_deg": 169.0,
+          "predicted_angle_deg": 168.6,
+          "region_iou": 0.4972
+        }
+      ],
+      "mean_direction_error_deg": 2.26,
+      "max_direction_error_deg": 4.12,
+      "mean_region_iou": 0.6272,
+      "roi_error": 0.3728,
+      "mask_source": "detector regions",
+      "global_confidence": null,
+      "note": "Direction vectors in GT are UNDIRECTED lines. Both orientations tried, minimum error reported.",
+      "rank": 4
+    },
+    {
+      "architecture": "RSmap_2013",
+      "timestamp": "2026-04-19T05:25:44.383520",
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3,
+      "pre_merge_lane_count": 3,
+      "lanes_merged": 0,
+      "lane_count_correct": false,
+      "lane_count_error": 1,
+      "lane_matches": [],
+      "mean_direction_error_deg": Infinity,
+      "max_direction_error_deg": Infinity,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "mask_source": "bbox fallback",
+      "global_confidence": null,
+      "note": "Direction vectors in GT are UNDIRECTED lines. Both orientations tried, minimum error reported.",
+      "rank": 5
+    },
+    {
+      "architecture": "VSTC_2015",
+      "timestamp": "2026-04-19T05:24:44.694764",
+      "gt_lane_count": 2,
+      "predicted_lane_count": 75,
+      "pre_merge_lane_count": 75,
+      "lanes_merged": 0,
+      "lane_count_correct": false,
+      "lane_count_error": 73,
+      "lane_matches": [],
+      "mean_direction_error_deg": Infinity,
+      "max_direction_error_deg": Infinity,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "mask_source": "bbox fallback",
+      "global_confidence": null,
+      "note": "Direction vectors in GT are UNDIRECTED lines. Both orientations tried, minimum error reported.",
+      "rank": 6
+    }
+  ]
+}

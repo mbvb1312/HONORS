@@ -1,0 +1,125 @@
+{
+  "method": "MAHA",
+  "timestamp": "2026-04-19T06:04:51.714185",
+  "lane_count": 5,
+  "lanes": [
+    {
+      "lane_id": 0,
+      "centroid": [
+        105.55995922008411,
+        372.05110233210144
+      ],
+      "bbox": [
+        0,
+        273,
+        301,
+        178
+      ],
+      "area": 7847,
+      "direction_angle": 334.6,
+      "direction_vector": [
+        0.90357713879821,
+        -0.42842543603437044
+      ],
+      "cardinal_direction": "RIGHT",
+      "confidence": 1.0,
+      "region_label": 1
+    },
+    {
+      "lane_id": 1,
+      "centroid": [
+        151.7164119201311,
+        91.00214053981739
+      ],
+      "bbox": [
+        0,
+        39,
+        380,
+        129
+      ],
+      "area": 29899,
+      "direction_angle": 171.7,
+      "direction_vector": [
+        -0.9895441889442802,
+        0.14423001811899885
+      ],
+      "cardinal_direction": "LEFT",
+      "confidence": 1.0,
+      "region_label": 5
+    },
+    {
+      "lane_id": 2,
+      "centroid": [
+        274.9895213860933,
+        209.25387408508692
+      ],
+      "bbox": [
+        0,
+        34,
+        703,
+        346
+      ],
+      "area": 69952,
+      "direction_angle": 157.4,
+      "direction_vector": [
+        -0.9229149630020554,
+        0.38500385850912533
+      ],
+      "cardinal_direction": "LEFT",
+      "confidence": 1.0,
+      "region_label": 2
+    },
+    {
+      "lane_id": 3,
+      "centroid": [
+        515.7361950406334,
+        151.67576578453844
+      ],
+      "bbox": [
+        129,
+        36,
+        586,
+        339
+      ],
+      "area": 4799,
+      "direction_angle": 161.0,
+      "direction_vector": [
+        -0.9457263308954718,
+        0.3249641627179661
+      ],
+      "cardinal_direction": "LEFT",
+      "confidence": 1.0,
+      "region_label": 3
+    },
+    {
+      "lane_id": 4,
+      "centroid": [
+        547.87060469897,
+        328.0317593705075
+      ],
+      "bbox": [
+        0,
+        24,
+        959,
+        515
+      ],
+      "area": 287978,
+      "direction_angle": 330.6,
+      "direction_vector": [
+        0.8715608991767063,
+        -0.4902872617418192
+      ],
+      "cardinal_direction": "RIGHT",
+      "confidence": 1.0,
+      "region_label": 4
+    }
+  ],
+  "total_displacements": 7563,
+  "video_info": {
+    "width": 960,
+    "height": 540,
+    "fps": 25.0,
+    "total_frames": 2025,
+    "duration_s": 81.0
+  }
+}

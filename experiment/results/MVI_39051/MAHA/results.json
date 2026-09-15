@@ -1,0 +1,59 @@
+{
+  "method": "MAHA",
+  "timestamp": "2026-04-19T04:47:37.895275",
+  "lane_count": 2,
+  "lanes": [
+    {
+      "lane_id": 0,
+      "centroid": [
+        519.4675829701642,
+        414.294943139328
+      ],
+      "bbox": [
+        0,
+        224,
+        959,
+        315
+      ],
+      "area": 193895,
+      "direction_angle": 164.8,
+      "direction_vector": [
+        -0.9652068674288895,
+        0.2614874816661597
+      ],
+      "cardinal_direction": "LEFT",
+      "confidence": 1.0,
+      "region_label": 1
+    },
+    {
+      "lane_id": 1,
+      "centroid": [
+        918.7938831525291,
+        494.20415631943536
+      ],
+      "bbox": [
+        867,
+        436,
+        92,
+        103
+      ],
+      "area": 7651,
+      "direction_angle": 317.2,
+      "direction_vector": [
+        0.7333361218598937,
+        -0.6798662606538812
+      ],
+      "cardinal_direction": "RIGHT",
+      "confidence": 1.0,
+      "region_label": 2
+    }
+  ],
+  "total_displacements": 2791,
+  "video_info": {
+    "width": 960,
+    "height": 540,
+    "fps": 25.0,
+    "total_frames": 1120,
+    "duration_s": 44.8
+  }
+}

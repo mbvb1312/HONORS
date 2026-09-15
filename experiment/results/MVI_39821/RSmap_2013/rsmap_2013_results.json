@@ -1,0 +1,71 @@
+{
+  "method": "RSmap_2013",
+  "timestamp": "2026-04-19T05:03:58.192683",
+  "config": {
+    "gmm_history": 500,
+    "gmm_var_threshold": 16,
+    "shadow_threshold": 0.5,
+    "shadow_alpha_low": 0.3,
+    "shadow_alpha_high": 0.9,
+    "shadow_beta": 0.1,
+    "morph_kernel_size": 5,
+    "min_blob_area": 300,
+    "max_blob_area": 80000,
+    "max_track_distance": 100,
+    "max_frames_missing": 20,
+    "min_trajectory_length": 15,
+    "rsmap_blur_sigma": 5,
+    "rsmap_threshold": 0.1,
+    "peak_prominence": 0.1,
+    "peak_distance": 30,
+    "min_lane_length": 80,
+    "snake_alpha": 0.1,
+    "snake_beta": 1.0,
+    "snake_gamma": 0.1
+  },
+  "results": {
+    "lane_count": 5,
+    "lanes": [
+      {
+        "lane_id": 0,
+        "centerline_x": 227.59803157802952,
+        "cardinal_direction": "DOWN",
+        "width": 283.3092504957241,
+        "confidence": 0.13411007821559906,
+        "direction_angle": 49.530162233587475
+      },
+      {
+        "lane_id": 1,
+        "centerline_x": 498.1354807451231,
+        "cardinal_direction": "RIGHT",
+        "width": 283.3092504957241,
+        "confidence": 0.11210949718952179,
+        "direction_angle": 22.71629259159616
+      },
+      {
+        "lane_id": 2,
+        "centerline_x": 630.0033263051877,
+        "cardinal_direction": "RIGHT",
+        "width": 286.16105846197456,
+        "confidence": 0.13433371484279633,
+        "direction_angle": 24.09566565050278
+      },
+      {
+        "lane_id": 3,
+        "centerline_x": 698.361865698427,
+        "cardinal_direction": "RIGHT",
+        "width": 286.16105846197456,
+        "confidence": 0.09673149138689041,
+        "direction_angle": 28.121647631360744
+      },
+      {
+        "lane_id": 4,
+        "centerline_x": 857.7479832823724,
+        "cardinal_direction": "RIGHT",
+        "width": null,
+        "confidence": 0.13322414457798004,
+        "direction_angle": 29.78102245749448
+      }
+    ]
+  }
+}

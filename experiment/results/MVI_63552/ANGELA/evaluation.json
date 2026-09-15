@@ -1,0 +1,35 @@
+{
+  "architecture": "ANGELA",
+  "timestamp": "2026-04-19T06:31:54.207266",
+  "gt_lane_count": 2,
+  "predicted_lane_count": 2,
+  "pre_merge_lane_count": 2,
+  "lanes_merged": 0,
+  "lane_count_correct": true,
+  "lane_count_error": 0,
+  "lane_matches": [
+    {
+      "gt_lane_id": 1,
+      "pred_lane_id": 0,
+      "direction_error_deg": 3.07,
+      "best_gt_angle_deg": 19.97,
+      "predicted_angle_deg": 16.9,
+      "region_iou": 0.7616
+    },
+    {
+      "gt_lane_id": 2,
+      "pred_lane_id": 1,
+      "direction_error_deg": 3.15,
+      "best_gt_angle_deg": 187.95,
+      "predicted_angle_deg": 191.1,
+      "region_iou": 0.3821
+    }
+  ],
+  "mean_direction_error_deg": 3.11,
+  "max_direction_error_deg": 3.15,
+  "mean_region_iou": 0.5718,
+  "roi_error": 0.4282,
+  "mask_source": "detector regions",
+  "global_confidence": 0.943,
+  "note": "Direction vectors in GT are UNDIRECTED lines. Both orientations tried, minimum error reported."
+}

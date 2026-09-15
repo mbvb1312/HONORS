@@ -1,0 +1,2635 @@
+% Self-contained Springer source: the two required journal template files
+% are generated locally before the document class is loaded.
+\begin{filecontents*}{svjour3.cls}
+% SVJour3 DOCUMENT CLASS -- version 3.2 for LaTeX2e
+%
+% LaTeX document class for Springer journals
+%
+%%
+%%
+%% \CharacterTable
+%%  {Upper-case    \A\B\C\D\E\F\G\H\I\J\K\L\M\N\O\P\Q\R\S\T\U\V\W\X\Y\Z
+%%   Lower-case    \a\b\c\d\e\f\g\h\i\j\k\l\m\n\o\p\q\r\s\t\u\v\w\x\y\z
+%%   Digits        \0\1\2\3\4\5\6\7\8\9
+%%   Exclamation   \!     Double quote  \"     Hash (number) \#
+%%   Dollar        \$     Percent       \%     Ampersand     \&
+%%   Acute accent  \'     Left paren    \(     Right paren   \)
+%%   Asterisk      \*     Plus          \+     Comma         \,
+%%   Minus         \-     Point         \.     Solidus       \/
+%%   Colon         \:     Semicolon     \;     Less than     \<
+%%   Equals        \=     Greater than  \>     Question mark \?
+%%   Commercial at \@     Left bracket  \[     Backslash     \\
+%%   Right bracket \]     Circumflex    \^     Underscore    \_
+%%   Grave accent  \`     Left brace    \{     Vertical bar  \|
+%%   Right brace   \}     Tilde         \~}
+\NeedsTeXFormat{LaTeX2e}[1995/12/01]
+\ProvidesClass{svjour3}[2007/05/08 v3.2
+^^JLaTeX document class for Springer journals]
+\newcommand\@ptsize{}
+\newif\if@restonecol
+\newif\if@titlepage
+\@titlepagefalse
+\DeclareOption{a4paper}
+   {\setlength\paperheight {297mm}%
+    \setlength\paperwidth  {210mm}}
+\DeclareOption{10pt}{\renewcommand\@ptsize{0}}
+\DeclareOption{twoside}{\@twosidetrue  \@mparswitchtrue}
+\DeclareOption{draft}{\setlength\overfullrule{5pt}}
+\DeclareOption{final}{\setlength\overfullrule{0pt}}
+\DeclareOption{fleqn}{\input{fleqn.clo}\AtBeginDocument{\mathindent\z@}%
+\AtBeginDocument{\@ifpackageloaded{amsmath}{\@mathmargin\z@}{}}%
+\PassOptionsToPackage{fleqn}{amsmath}}
+%%%
+\DeclareOption{onecolumn}{}
+\DeclareOption{smallcondensed}{}
+\DeclareOption{twocolumn}{\@twocolumntrue\ExecuteOptions{fleqn}}
+\newif\if@smallext\@smallextfalse
+\DeclareOption{smallextended}{\@smallexttrue}
+\let\if@mathematic\iftrue
+\let\if@numbook\iffalse
+\DeclareOption{numbook}{\let\if@envcntsect\iftrue
+  \AtEndOfPackage{%
+   \renewcommand\thefigure{\thesection.\@arabic\c@figure}%
+   \renewcommand\thetable{\thesection.\@arabic\c@table}%
+   \renewcommand\theequation{\thesection.\@arabic\c@equation}%
+   \@addtoreset{figure}{section}%
+   \@addtoreset{table}{section}%
+   \@addtoreset{equation}{section}%
+  }%
+}
+\DeclareOption{openbib}{%
+  \AtEndOfPackage{%
+   \renewcommand\@openbib@code{%
+      \advance\leftmargin\bibindent
+      \itemindent -\bibindent
+      \listparindent \itemindent
+      \parsep \z@
+      }%
+   \renewcommand\newblock{\par}}%
+}
+\DeclareOption{natbib}{%
+\AtEndOfClass{\RequirePackage{natbib}%
+% Changing some parameters of NATBIB
+\setlength{\bibhang}{\parindent}%
+%\setlength{\bibsep}{0mm}%
+\let\bibfont=\small
+\def\@biblabel#1{#1.}%
+\newcommand{\etal}{et al.}%
+\bibpunct{(}{)}{;}{a}{}{,}}}
+%
+\let\if@runhead\iffalse
+\DeclareOption{runningheads}{\let\if@runhead\iftrue}
+\let\if@smartrunh\iffalse
+\DeclareOption{smartrunhead}{\let\if@smartrunh\iftrue}
+\DeclareOption{nosmartrunhead}{\let\if@smartrunh\iffalse}
+\let\if@envcntreset\iffalse
+\DeclareOption{envcountreset}{\let\if@envcntreset\iftrue}
+\let\if@envcntsame\iffalse
+\DeclareOption{envcountsame}{\let\if@envcntsame\iftrue}
+\let\if@envcntsect\iffalse
+\DeclareOption{envcountsect}{\let\if@envcntsect\iftrue}
+\let\if@referee\iffalse
+\DeclareOption{referee}{\let\if@referee\iftrue}
+\def\makereferee{\def\baselinestretch{2}}
+\let\if@instindent\iffalse
+\DeclareOption{instindent}{\let\if@instindent\iftrue}
+\let\if@smartand\iffalse
+\DeclareOption{smartand}{\let\if@smartand\iftrue}
+\let\if@spthms\iftrue
+\DeclareOption{nospthms}{\let\if@spthms\iffalse}
+%
+% language and babel dependencies
+\DeclareOption{deutsch}{\def\switcht@@therlang{\switcht@deutsch}%
+\gdef\svlanginfo{\typeout{Man spricht deutsch.}\global\let\svlanginfo\relax}}
+\DeclareOption{francais}{\def\switcht@@therlang{\switcht@francais}%
+\gdef\svlanginfo{\typeout{On parle francais.}\global\let\svlanginfo\relax}}
+\let\switcht@@therlang\relax
+\let\svlanginfo\relax
+%
+\AtBeginDocument{\@ifpackageloaded{babel}{%
+\@ifundefined{extrasenglish}{}{\addto\extrasenglish{\switcht@albion}}%
+\@ifundefined{extrasUKenglish}{}{\addto\extrasUKenglish{\switcht@albion}}%
+\@ifundefined{extrasfrenchb}{}{\addto\extrasfrenchb{\switcht@francais}}%
+\@ifundefined{extrasgerman}{}{\addto\extrasgerman{\switcht@deutsch}}%
+\@ifundefined{extrasngerman}{}{\addto\extrasngerman{\switcht@deutsch}}%
+}{\switcht@@therlang}%
+}
+%
+\def\ClassInfoNoLine#1#2{%
+   \ClassInfo{#1}{#2\@gobble}%
+}
+\let\journalopt\@empty
+\DeclareOption*{%
+\InputIfFileExists{sv\CurrentOption.clo}{%
+\global\let\journalopt\CurrentOption}{%
+\ClassWarning{Springer-SVJour3}{Specified option or subpackage
+"\CurrentOption" not found -}\OptionNotUsed}}
+\ExecuteOptions{a4paper,twoside,10pt,instindent}
+\ProcessOptions
+%
+\ifx\journalopt\@empty\relax
+\ClassInfoNoLine{Springer-SVJour3}{extra/valid Springer sub-package (-> *.clo)
+\MessageBreak not found in option list of \string\documentclass
+\MessageBreak  - autoactivating "global" style}{}
+\input{svglov3.clo}
+\else
+\@ifundefined{validfor}{%
+\ClassError{Springer-SVJour3}{Possible option clash for sub-package
+\MessageBreak "sv\journalopt.clo" - option file not valid
+\MessageBreak for this class}{Perhaps you used an option of the old
+Springer class SVJour!}
+}{}
+\fi
+%
+\if@smartrunh\AtEndDocument{\islastpageeven\getlastpagenumber}\fi
+%
+\newcommand{\twocoltest}[2]{\if@twocolumn\def\@gtempa{#2}\else\def\@gtempa{#1}\fi
+\@gtempa\makeatother}
+\newcommand{\columncase}{\makeatletter\twocoltest}
+%
+\DeclareMathSymbol{\Gamma}{\mathalpha}{letters}{"00}
+\DeclareMathSymbol{\Delta}{\mathalpha}{letters}{"01}
+\DeclareMathSymbol{\Theta}{\mathalpha}{letters}{"02}
+\DeclareMathSymbol{\Lambda}{\mathalpha}{letters}{"03}
+\DeclareMathSymbol{\Xi}{\mathalpha}{letters}{"04}
+\DeclareMathSymbol{\Pi}{\mathalpha}{letters}{"05}
+\DeclareMathSymbol{\Sigma}{\mathalpha}{letters}{"06}
+\DeclareMathSymbol{\Upsilon}{\mathalpha}{letters}{"07}
+\DeclareMathSymbol{\Phi}{\mathalpha}{letters}{"08}
+\DeclareMathSymbol{\Psi}{\mathalpha}{letters}{"09}
+\DeclareMathSymbol{\Omega}{\mathalpha}{letters}{"0A}
+%
+\setlength\parindent{15\p@}
+\setlength\smallskipamount{3\p@ \@plus 1\p@ \@minus 1\p@}
+\setlength\medskipamount{6\p@ \@plus 2\p@ \@minus 2\p@}
+\setlength\bigskipamount{12\p@ \@plus 4\p@ \@minus 4\p@}
+\setlength\headheight{12\p@}
+\setlength\headsep   {14.50dd}
+\setlength\topskip   {10\p@}
+\setlength\footskip{30\p@}
+\setlength\maxdepth{.5\topskip}
+%
+\@settopoint\textwidth
+\setlength\marginparsep {10\p@}
+\setlength\marginparpush{5\p@}
+\setlength\topmargin{-10pt}
+\if@twocolumn
+   \setlength\oddsidemargin {-30\p@}
+   \setlength\evensidemargin{-30\p@}
+\else
+   \setlength\oddsidemargin {\z@}
+   \setlength\evensidemargin{\z@}
+\fi
+\setlength\marginparwidth  {48\p@}
+\setlength\footnotesep{8\p@}
+\setlength{\skip\footins}{9\p@ \@plus 4\p@ \@minus 2\p@}
+\setlength\floatsep    {12\p@ \@plus 2\p@ \@minus 2\p@}
+\setlength\textfloatsep{20\p@ \@plus 2\p@ \@minus 4\p@}
+\setlength\intextsep   {20\p@ \@plus 2\p@ \@minus 2\p@}
+\setlength\dblfloatsep    {12\p@ \@plus 2\p@ \@minus 2\p@}
+\setlength\dbltextfloatsep{20\p@ \@plus 2\p@ \@minus 4\p@}
+\setlength\@fptop{0\p@}
+\setlength\@fpsep{12\p@ \@plus 2\p@ \@minus 2\p@}
+\setlength\@fpbot{0\p@ \@plus 1fil}
+\setlength\@dblfptop{0\p@}
+\setlength\@dblfpsep{12\p@ \@plus 2\p@ \@minus 2\p@}
+\setlength\@dblfpbot{0\p@ \@plus 1fil}
+\setlength\partopsep{2\p@ \@plus 1\p@ \@minus 1\p@}
+\def\@listi{\leftmargin\leftmargini
+            \parsep \z@
+            \topsep 6\p@ \@plus2\p@ \@minus4\p@
+            \itemsep\parsep}
+\let\@listI\@listi
+\@listi
+\def\@listii {\leftmargin\leftmarginii
+              \labelwidth\leftmarginii
+              \advance\labelwidth-\labelsep
+              \topsep    \z@
+              \parsep    \topsep
+              \itemsep   \parsep}
+\def\@listiii{\leftmargin\leftmarginiii
+              \labelwidth\leftmarginiii
+              \advance\labelwidth-\labelsep
+              \topsep    \z@
+              \parsep    \topsep
+              \itemsep   \parsep}
+\def\@listiv {\leftmargin\leftmarginiv
+              \labelwidth\leftmarginiv
+              \advance\labelwidth-\labelsep}
+\def\@listv  {\leftmargin\leftmarginv
+              \labelwidth\leftmarginv
+              \advance\labelwidth-\labelsep}
+\def\@listvi {\leftmargin\leftmarginvi
+              \labelwidth\leftmarginvi
+              \advance\labelwidth-\labelsep}
+%
+\setlength\lineskip{1\p@}
+\setlength\normallineskip{1\p@}
+\renewcommand\baselinestretch{}
+\setlength\parskip{0\p@ \@plus \p@}
+\@lowpenalty   51
+\@medpenalty  151
+\@highpenalty 301
+\setcounter{topnumber}{4}
+\renewcommand\topfraction{.9}
+\setcounter{bottomnumber}{2}
+\renewcommand\bottomfraction{.7}
+\setcounter{totalnumber}{6}
+\renewcommand\textfraction{.1}
+\renewcommand\floatpagefraction{.85}
+\setcounter{dbltopnumber}{3}
+\renewcommand\dbltopfraction{.85}
+\renewcommand\dblfloatpagefraction{.85}
+\def\ps@headings{%
+    \let\@oddfoot\@empty\let\@evenfoot\@empty
+    \def\@evenhead{\small\csname runheadhook\endcsname
+    \rlap{\thepage}\hfil\leftmark\unskip}%
+    \def\@oddhead{\small\csname runheadhook\endcsname
+    \ignorespaces\rightmark\hfil\llap{\thepage}}%
+    \let\@mkboth\@gobbletwo
+    \let\sectionmark\@gobble
+    \let\subsectionmark\@gobble
+    }
+% make indentations changeable
+\def\setitemindent#1{\settowidth{\labelwidth}{#1}%
+        \leftmargini\labelwidth
+        \advance\leftmargini\labelsep
+   \def\@listi{\leftmargin\leftmargini
+        \labelwidth\leftmargini\advance\labelwidth by -\labelsep
+        \parsep=\parskip
+        \topsep=\medskipamount
+        \itemsep=\parskip \advance\itemsep by -\parsep}}
+\def\setitemitemindent#1{\settowidth{\labelwidth}{#1}%
+        \leftmarginii\labelwidth
+        \advance\leftmarginii\labelsep
+\def\@listii{\leftmargin\leftmarginii
+        \labelwidth\leftmarginii\advance\labelwidth by -\labelsep
+        \parsep=\parskip
+        \topsep=\z@
+        \itemsep=\parskip \advance\itemsep by -\parsep}}
+% labels of description
+\def\descriptionlabel#1{\hspace\labelsep #1\hfil}
+% adjusted environment "description"
+% if an optional parameter (at the first two levels of lists)
+% is present, its width is considered to be the widest mark
+% throughout the current list.
+\def\description{\@ifnextchar[{\@describe}{\list{}{\labelwidth\z@
+          \itemindent-\leftmargin \let\makelabel\descriptionlabel}}}
+\let\enddescription\endlist
+%
+\def\describelabel#1{#1\hfil}
+\def\@describe[#1]{\relax\ifnum\@listdepth=0
+\setitemindent{#1}\else\ifnum\@listdepth=1
+\setitemitemindent{#1}\fi\fi
+\list{--}{\let\makelabel\describelabel}}
+%
+\newdimen\logodepth
+\logodepth=1.2cm
+\newdimen\headerboxheight
+\headerboxheight=163pt % 18 10.5dd-lines - 2\baselineskip
+\if@twocolumn\else\advance\headerboxheight by-14.5mm\fi
+\newdimen\betweenumberspace          % dimension for space between
+\betweenumberspace=3.33pt            % number and text of titles.
+\newdimen\aftertext                  % dimension for space after
+\aftertext=5pt                       % text of title.
+\newdimen\headlineindent             % dimension for space between
+\headlineindent=1.166cm              % number and text of headings.
+\if@mathematic
+   \def\runinend{} % \enspace}
+   \def\floatcounterend{\enspace}
+   \def\sectcounterend{}
+\else
+   \def\runinend{.}
+   \def\floatcounterend{.\ }
+   \def\sectcounterend{.}
+\fi
+\def\email#1{\emailname: #1}
+\def\keywords#1{\par\addvspace\medskipamount{\rightskip=0pt plus1cm
+\def\and{\ifhmode\unskip\nobreak\fi\ $\cdot$
+}\noindent\keywordname\enspace\ignorespaces#1\par}}
+%
+\def\subclassname{{\bfseries Mathematics Subject Classification
+(2010)}\enspace}
+\def\subclass#1{\par\addvspace\medskipamount{\rightskip=0pt plus1cm
+\def\and{\ifhmode\unskip\nobreak\fi\ $\cdot$
+}\noindent\subclassname\ignorespaces#1\par}}
+%
+\def\PACSname{\textbf{PACS}\enspace}
+\def\PACS#1{\par\addvspace\medskipamount{\rightskip=0pt plus1cm
+\def\and{\ifhmode\unskip\nobreak\fi\ $\cdot$
+}\noindent\PACSname\ignorespaces#1\par}}
+%
+\def\CRclassname{{\bfseries CR Subject Classification}\enspace}
+\def\CRclass#1{\par\addvspace\medskipamount{\rightskip=0pt plus1cm
+\def\and{\ifhmode\unskip\nobreak\fi\ $\cdot$
+}\noindent\CRclassname\ignorespaces#1\par}}
+%
+\def\ESMname{\textbf{Electronic Supplementary Material}\enspace}
+\def\ESM#1{\par\addvspace\medskipamount
+\noindent\ESMname\ignorespaces#1\par}
+%
+\newcounter{inst}
+\newcounter{auth}
+\def\authdepth{2}
+\newdimen\instindent
+\newbox\authrun
+\newtoks\authorrunning
+\newbox\titrun
+\newtoks\titlerunning
+\def\authorfont{\bfseries}
+
+\def\combirunning#1{\gdef\@combi{#1}}
+\def\@combi{}
+\newbox\combirun
+%
+\def\ps@last{\def\@evenhead{\small\rlap{\thepage}\hfil
+\lastevenhead}}
+\newcounter{lastpage}
+\def\islastpageeven{\@ifundefined{lastpagenumber}
+{\setcounter{lastpage}{0}}{\setcounter{lastpage}{\lastpagenumber}}
+\ifnum\value{lastpage}>0
+   \ifodd\value{lastpage}%
+   \else
+      \if@smartrunh
+         \thispagestyle{last}%
+      \fi
+   \fi
+\fi}
+\def\getlastpagenumber{\clearpage
+\addtocounter{page}{-1}%
+   \immediate\write\@auxout{\string\gdef\string\lastpagenumber{\thepage}}%
+   \immediate\write\@auxout{\string\newlabel{LastPage}{{}{\thepage}}}%
+   \addtocounter{page}{1}}
+
+\def\journalname#1{\gdef\@journalname{#1}}
+
+\def\dedication#1{\gdef\@dedic{#1}}
+\def\@dedic{}
+
+\let\@date\undefined
+\def\notused{~}
+
+\def\institute#1{\gdef\@institute{#1}}
+
+\def\offprints#1{\begingroup
+\def\protect{\noexpand\protect\noexpand}\xdef\@thanks{\@thanks
+\protect\footnotetext[0]{\unskip\hskip-15pt{\itshape Send offprint requests
+to\/}: \ignorespaces#1}}\endgroup\ignorespaces}
+
+%\def\mail#1{\gdef\@mail{#1}}
+%\def\@mail{}
+
+\def\@thanks{}
+
+\def\@fnsymbol#1{\ifcase#1\or\star\or{\star\star}\or{\star\star\star}%
+   \or \dagger\or \ddagger\or
+   \mathchar "278\or \mathchar "27B\or \|\or **\or \dagger\dagger
+   \or \ddagger\ddagger \else\@ctrerr\fi\relax}
+%
+%\def\invthanks#1{\footnotetext[0]{\kern-\bibindent#1}}
+%
+\def\nothanksmarks{\def\thanks##1{\protected@xdef\@thanks{\@thanks
+        \protect\footnotetext[0]{\kern-\bibindent##1}}}}
+%
+\def\subtitle#1{\gdef\@subtitle{#1}}
+\def\@subtitle{}
+
+\def\headnote#1{\gdef\@headnote{#1}}
+\def\@headnote{}
+
+\def\papertype#1{\gdef\paper@type{\MakeUppercase{#1}}}
+\def\paper@type{}
+
+\def\ch@ckobl#1#2{\@ifundefined{@#1}
+ {\typeout{SVJour3 warning: Missing
+\expandafter\string\csname#1\endcsname}%
+  \csname #1\endcsname{#2}}
+ {}}
+%
+\def\ProcessRunnHead{%
+    \def\\{\unskip\ \ignorespaces}%
+    \def\thanks##1{\unskip{}}%
+    \instindent=\textwidth
+    \advance\instindent by-\headlineindent
+    \if!\the\titlerunning!\else
+      \edef\@title{\the\titlerunning}%
+    \fi
+    \global\setbox\titrun=\hbox{\small\rmfamily\unboldmath\ignorespaces\@title
+                                \unskip}%
+    \ifdim\wd\titrun>\instindent
+       \typeout{^^JSVJour3 Warning: Title too long for running head.}%
+       \typeout{Please supply a shorter form with \string\titlerunning
+                \space prior to \string\maketitle}%
+       \global\setbox\titrun=\hbox{\small\rmfamily
+       Title Suppressed Due to Excessive Length}%
+    \fi
+    \xdef\@title{\copy\titrun}%
+%
+    \if!\the\authorrunning!
+    \else
+      \setcounter{auth}{1}%
+      \edef\@author{\the\authorrunning}%
+    \fi
+    \ifnum\value{inst}>\authdepth
+       \def\stripauthor##1\and##2\endauthor{%
+       \protected@xdef\@author{##1\unskip\unskip\if!##2!\else\ et al.\fi}}%
+       \expandafter\stripauthor\@author\and\endauthor
+    \else
+       \gdef\and{\unskip, \ignorespaces}%
+       {\def\and{\noexpand\protect\noexpand\and}%
+       \protected@xdef\@author{\@author}}
+    \fi
+    \global\setbox\authrun=\hbox{\small\rmfamily\unboldmath\ignorespaces
+                                 \@author\unskip}%
+    \ifdim\wd\authrun>\instindent
+    \typeout{^^JSVJour3 Warning: Author name(s) too long for running head.
+             ^^JPlease supply a shorter form with \string\authorrunning
+             \space prior to \string\maketitle}%
+    \global\setbox\authrun=\hbox{\small\rmfamily Please give a shorter version
+          with: {\tt\string\authorrunning\space and
+             \string\titlerunning\space prior to \string\maketitle}}%
+    \fi
+    \xdef\@author{\copy\authrun}%
+    \markboth{\@author}{\@title}%
+}
+%
+\let\orithanks=\thanks
+\def\thanks#1{\ClassWarning{SVJour3}{\string\thanks\space may only be
+used inside of \string\title, \string\author,\MessageBreak
+and \string\date\space prior to \string\maketitle}}
+%
+\def\maketitle{\par\let\thanks=\orithanks
+\ch@ckobl{journalname}{Noname}
+\ch@ckobl{date}{the date of receipt and acceptance should be inserted
+later}
+\ch@ckobl{title}{A title should be given}
+\ch@ckobl{author}{Name(s) and initial(s) of author(s) should be given}
+\ch@ckobl{institute}{Address(es) of author(s) should be given}
+\begingroup
+%
+    \renewcommand\thefootnote{\@fnsymbol\c@footnote}%
+    \def\@makefnmark{$^{\@thefnmark}$}%
+    \renewcommand\@makefntext[1]{%
+    \noindent
+    \hb@xt@\bibindent{\hss\@makefnmark\enspace}##1\vrule height0pt
+    width0pt depth8pt}
+%
+ \def\lastand{\ifnum\value{inst}=2\relax
+                 \unskip{} \andname\
+              \else
+                 \unskip, \andname\
+              \fi}%
+ \def\and{\stepcounter{auth}\relax
+          \if@smartand
+             \ifnum\value{auth}=\value{inst}%
+                \lastand
+             \else
+                \unskip,
+             \fi
+          \else
+             \unskip,
+          \fi}%
+ \thispagestyle{empty}
+ \ifnum \col@number=\@ne
+   \@maketitle
+ \else
+   \twocolumn[\@maketitle]%
+ \fi
+%
+ \global\@topnum\z@
+ \if!\@thanks!\else
+    \@thanks
+\insert\footins{\vskip-3pt\hrule\@width\if@twocolumn\columnwidth
+\else 38mm\fi\vskip3pt}%
+ \fi
+ {\def\thanks##1{\unskip{}}%
+ \def\iand{\\[5pt]\let\and=\nand}%
+ \def\nand{\ifhmode\unskip\nobreak\fi\ $\cdot$ }%
+ \let\and=\nand
+ \def\at{\\\let\and=\iand}%
+ \footnotetext[0]{\kern-\bibindent
+ \ignorespaces\@institute}\vspace{5dd}}%
+%\if!\@mail!\else
+%   \footnotetext[0]{\kern-\bibindent\mailname\
+%   \ignorespaces\@mail}%
+%\fi
+%
+ \if@runhead
+    \ProcessRunnHead
+ \fi
+%
+ \endgroup
+ \setcounter{footnote}{0}
+ \global\let\thanks\relax
+ \global\let\maketitle\relax
+ \global\let\@maketitle\relax
+ \global\let\@thanks\@empty
+ \global\let\@author\@empty
+ \global\let\@date\@empty
+ \global\let\@title\@empty
+ \global\let\@subtitle\@empty
+ \global\let\title\relax
+ \global\let\author\relax
+ \global\let\date\relax
+ \global\let\and\relax}
+
+\def\makeheadbox{{%
+\hbox to0pt{\vbox{\baselineskip=10dd\hrule\hbox
+to\hsize{\vrule\kern3pt\vbox{\kern3pt
+\hbox{\bfseries\@journalname\ manuscript No.}
+\hbox{(will be inserted by the editor)}
+\kern3pt}\hfil\kern3pt\vrule}\hrule}%
+\hss}}}
+%
+\def\rubric{\setbox0=\hbox{\small\strut}\@tempdima=\ht0\advance
+\@tempdima\dp0\advance\@tempdima2\fboxsep\vrule\@height\@tempdima
+\@width\z@}
+\newdimen\rubricwidth
+%
+\def\@maketitle{\newpage
+\normalfont
+\vbox to0pt{\if@twocolumn\vskip-39pt\else\vskip-49pt\fi
+\nointerlineskip
+\makeheadbox\vss}\nointerlineskip
+\vbox to 0pt{\offinterlineskip\rubricwidth=\columnwidth
+%%%%\vskip-12.5pt          % -12.5pt
+\if@twocolumn\else % one column journal
+   \divide\rubricwidth by144\multiply\rubricwidth by89 % perform golden section
+   \vskip-\topskip
+\fi
+\hrule\@height0.35mm\noindent
+\advance\fboxsep by.25mm
+\global\advance\rubricwidth by0pt
+\rubric
+\vss}\vskip19.5pt    % war 9pt
+%
+\if@twocolumn\else
+ \gdef\footnoterule{%
+  \kern-3\p@
+  \hrule\@width38mm     % \columnwidth  \rubricwidth
+  \kern2.6\p@}
+\fi
+%
+ \setbox\authrun=\vbox\bgroup
+     \if@twocolumn
+        \hrule\@height10.5mm\@width0\p@
+     \else
+        \hrule\@height 2mm\@width0\p@
+     \fi
+     \pretolerance=10000
+     \rightskip=0pt plus 4cm
+    \nothanksmarks
+%   \if!\@headnote!\else
+%     \noindent
+%     {\LARGE\normalfont\itshape\ignorespaces\@headnote\par}\vskip 3.5mm
+%   \fi
+    {\LARGE\bfseries
+     \noindent\ignorespaces
+     \@title \par}\vskip 17pt\relax
+    \if!\@subtitle!\else
+      {\large\bfseries
+      \pretolerance=10000
+      \rightskip=0pt plus 3cm
+      \vskip-12pt
+%     \noindent\ignorespaces\@subtitle \par}\vskip 11.24pt\relax
+      \noindent\ignorespaces\@subtitle \par}\vskip 17pt\relax
+    \fi
+    {\authorfont
+    \setbox0=\vbox{\setcounter{auth}{1}\def\and{\stepcounter{auth} }%
+                   \hfuzz=2\textwidth\def\thanks##1{}\@author}%
+    \setcounter{footnote}{0}%
+    \global\value{inst}=\value{auth}%
+    \setcounter{auth}{1}%
+    \if@twocolumn
+       \rightskip43mm plus 4cm minus 3mm
+    \else % one column journal
+       \rightskip=\linewidth
+       \advance\rightskip by-\rubricwidth
+       \advance\rightskip by0pt plus 4cm minus 3mm
+    \fi
+%
+\def\and{\unskip\nobreak\enskip{\boldmath$\cdot$}\enskip\ignorespaces}%
+    \noindent\ignorespaces\@author\vskip7.23pt}
+%
+    \small
+    \if!\@dedic!\else
+       \par
+       \normalsize\it
+       \addvspace\baselineskip
+       \noindent\@dedic
+    \fi
+ \egroup % end of header box
+ \@tempdima=\headerboxheight
+ \advance\@tempdima by-\ht\authrun
+ \unvbox\authrun
+ \ifdim\@tempdima>0pt
+    \vrule width0pt height\@tempdima\par
+ \fi
+ \noindent{\small\@date\if@twocolumn\vskip 7.2mm\else\vskip 5.2mm\fi}
+ \global\@minipagetrue
+ \global\everypar{\global\@minipagefalse\global\everypar{}}%
+%\vskip22.47pt
+}
+%
+\if@mathematic
+   \def\vec#1{\ensuremath{\mathchoice
+                     {\mbox{\boldmath$\displaystyle\mathbf{#1}$}}
+                     {\mbox{\boldmath$\textstyle\mathbf{#1}$}}
+                     {\mbox{\boldmath$\scriptstyle\mathbf{#1}$}}
+                     {\mbox{\boldmath$\scriptscriptstyle\mathbf{#1}$}}}}
+\else
+   \def\vec#1{\ensuremath{\mathchoice
+                     {\mbox{\boldmath$\displaystyle#1$}}
+                     {\mbox{\boldmath$\textstyle#1$}}
+                     {\mbox{\boldmath$\scriptstyle#1$}}
+                     {\mbox{\boldmath$\scriptscriptstyle#1$}}}}
+\fi
+%
+\def\tens#1{\ensuremath{\mathsf{#1}}}
+%
+\setcounter{secnumdepth}{3}
+\newcounter {section}
+\newcounter {subsection}[section]
+\newcounter {subsubsection}[subsection]
+\newcounter {paragraph}[subsubsection]
+\newcounter {subparagraph}[paragraph]
+\renewcommand\thesection      {\@arabic\c@section}
+\renewcommand\thesubsection   {\thesection.\@arabic\c@subsection}
+\renewcommand\thesubsubsection{\thesubsection.\@arabic\c@subsubsection}
+\renewcommand\theparagraph    {\thesubsubsection.\@arabic\c@paragraph}
+\renewcommand\thesubparagraph {\theparagraph.\@arabic\c@subparagraph}
+%
+\def\@hangfrom#1{\setbox\@tempboxa\hbox{#1}%
+      \hangindent \z@\noindent\box\@tempboxa}
+%
+\def\@seccntformat#1{\csname the#1\endcsname\sectcounterend
+\hskip\betweenumberspace}
+%
+% \newif\if@sectrule
+% \if@twocolumn\else\let\@sectruletrue=\relax\fi
+% \if@avier\let\@sectruletrue=\relax\fi
+% \def\makesectrule{\if@sectrule\global\@sectrulefalse\null\vglue-\topskip
+% \hrule\nobreak\parskip=5pt\relax\fi}
+% %
+% \let\makesectruleori=\makesectrule
+% \def\restoresectrule{\global\let\makesectrule=\makesectruleori\global\@sectrulefalse}
+% \def\nosectrule{\let\makesectrule=\restoresectrule}
+%
+\def\@startsection#1#2#3#4#5#6{%
+  \if@noskipsec \leavevmode \fi
+  \par
+  \@tempskipa #4\relax
+  \@afterindenttrue
+  \ifdim \@tempskipa <\z@
+    \@tempskipa -\@tempskipa \@afterindentfalse
+  \fi
+  \if@nobreak
+    \everypar{}%
+  \else
+    \addpenalty\@secpenalty\addvspace\@tempskipa
+  \fi
+% \ifnum#2=1\relax\@sectruletrue\fi
+  \@ifstar
+    {\@ssect{#3}{#4}{#5}{#6}}%
+    {\@dblarg{\@sect{#1}{#2}{#3}{#4}{#5}{#6}}}}
+%
+\def\@sect#1#2#3#4#5#6[#7]#8{%
+  \ifnum #2>\c@secnumdepth
+    \let\@svsec\@empty
+  \else
+    \refstepcounter{#1}%
+    \protected@edef\@svsec{\@seccntformat{#1}\relax}%
+  \fi
+  \@tempskipa #5\relax
+  \ifdim \@tempskipa>\z@
+    \begingroup
+      #6{% \makesectrule
+        \@hangfrom{\hskip #3\relax\@svsec}%
+          \raggedright
+          \hyphenpenalty \@M%
+          \interlinepenalty \@M #8\@@par}%
+    \endgroup
+    \csname #1mark\endcsname{#7}%
+    \addcontentsline{toc}{#1}{%
+      \ifnum #2>\c@secnumdepth \else
+        \protect\numberline{\csname the#1\endcsname\sectcounterend}%
+      \fi
+      #7}%
+  \else
+    \def\@svsechd{%
+      #6{\hskip #3\relax
+      \@svsec #8\/\hskip\aftertext}%
+      \csname #1mark\endcsname{#7}%
+      \addcontentsline{toc}{#1}{%
+        \ifnum #2>\c@secnumdepth \else
+          \protect\numberline{\csname the#1\endcsname}%
+        \fi
+        #7}}%
+  \fi
+  \@xsect{#5}}
+%
+\def\@ssect#1#2#3#4#5{%
+  \@tempskipa #3\relax
+  \ifdim \@tempskipa>\z@
+    \begingroup
+      #4{% \makesectrule
+        \@hangfrom{\hskip #1}%
+          \interlinepenalty \@M #5\@@par}%
+    \endgroup
+  \else
+    \def\@svsechd{#4{\hskip #1\relax #5}}%
+  \fi
+  \@xsect{#3}}
+
+%
+% measures and setting of sections
+%
+\def\section{\@startsection{section}{1}{\z@}%
+    {-21dd plus-8pt minus-4pt}{10.5dd}
+     {\normalsize\bfseries\boldmath}}
+\def\subsection{\@startsection{subsection}{2}{\z@}%
+    {-21dd plus-8pt minus-4pt}{10.5dd}
+     {\normalsize\upshape}}
+\def\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+    {-13dd plus-8pt minus-4pt}{10.5dd}
+     {\normalsize\itshape}}
+\def\paragraph{\@startsection{paragraph}{4}{\z@}%
+    {-13pt plus-8pt minus-4pt}{\z@}{\normalsize\itshape}}
+
+\setlength\leftmargini  {\parindent}
+\leftmargin  \leftmargini
+\setlength\leftmarginii {\parindent}
+\setlength\leftmarginiii {1.87em}
+\setlength\leftmarginiv  {1.7em}
+\setlength\leftmarginv  {.5em}
+\setlength\leftmarginvi {.5em}
+\setlength  \labelsep  {.5em}
+\setlength  \labelwidth{\leftmargini}
+\addtolength\labelwidth{-\labelsep}
+\@beginparpenalty -\@lowpenalty
+\@endparpenalty   -\@lowpenalty
+\@itempenalty     -\@lowpenalty
+\renewcommand\theenumi{\@arabic\c@enumi}
+\renewcommand\theenumii{\@alph\c@enumii}
+\renewcommand\theenumiii{\@roman\c@enumiii}
+\renewcommand\theenumiv{\@Alph\c@enumiv}
+\newcommand\labelenumi{\theenumi.}
+\newcommand\labelenumii{(\theenumii)}
+\newcommand\labelenumiii{\theenumiii.}
+\newcommand\labelenumiv{\theenumiv.}
+\renewcommand\p@enumii{\theenumi}
+\renewcommand\p@enumiii{\theenumi(\theenumii)}
+\renewcommand\p@enumiv{\p@enumiii\theenumiii}
+\newcommand\labelitemi{\normalfont\bfseries --}
+\newcommand\labelitemii{\normalfont\bfseries --}
+\newcommand\labelitemiii{$\m@th\bullet$}
+\newcommand\labelitemiv{$\m@th\cdot$}
+
+\if@spthms
+% definition of the "\spnewtheorem" command.
+%
+% Usage:
+%
+%     \spnewtheorem{env_nam}{caption}[within]{cap_font}{body_font}
+% or  \spnewtheorem{env_nam}[numbered_like]{caption}{cap_font}{body_font}
+% or  \spnewtheorem*{env_nam}{caption}{cap_font}{body_font}
+%
+% New is "cap_font" and "body_font". It stands for
+% fontdefinition of the caption and the text itself.
+%
+% "\spnewtheorem*" gives a theorem without number.
+%
+% A defined spnewthoerem environment is used as described
+% by Lamport.
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\def\@thmcountersep{}
+\def\@thmcounterend{}
+\newcommand\nocaption{\noexpand\@gobble}
+\newdimen\spthmsep \spthmsep=5pt
+
+\def\spnewtheorem{\@ifstar{\@sthm}{\@Sthm}}
+
+% definition of \spnewtheorem with number
+
+\def\@spnthm#1#2{%
+  \@ifnextchar[{\@spxnthm{#1}{#2}}{\@spynthm{#1}{#2}}}
+\def\@Sthm#1{\@ifnextchar[{\@spothm{#1}}{\@spnthm{#1}}}
+
+\def\@spxnthm#1#2[#3]#4#5{\expandafter\@ifdefinable\csname #1\endcsname
+   {\@definecounter{#1}\@addtoreset{#1}{#3}%
+   \expandafter\xdef\csname the#1\endcsname{\expandafter\noexpand
+     \csname the#3\endcsname \noexpand\@thmcountersep \@thmcounter{#1}}%
+   \expandafter\xdef\csname #1name\endcsname{#2}%
+   \global\@namedef{#1}{\@spthm{#1}{\csname #1name\endcsname}{#4}{#5}}%
+                              \global\@namedef{end#1}{\@endtheorem}}}
+
+\def\@spynthm#1#2#3#4{\expandafter\@ifdefinable\csname #1\endcsname
+   {\@definecounter{#1}%
+   \expandafter\xdef\csname the#1\endcsname{\@thmcounter{#1}}%
+   \expandafter\xdef\csname #1name\endcsname{#2}%
+   \global\@namedef{#1}{\@spthm{#1}{\csname #1name\endcsname}{#3}{#4}}%
+                               \global\@namedef{end#1}{\@endtheorem}}}
+
+\def\@spothm#1[#2]#3#4#5{%
+  \@ifundefined{c@#2}{\@latexerr{No theorem environment `#2' defined}\@eha}%
+  {\expandafter\@ifdefinable\csname #1\endcsname
+  {\global\@namedef{the#1}{\@nameuse{the#2}}%
+  \expandafter\xdef\csname #1name\endcsname{#3}%
+  \global\@namedef{#1}{\@spthm{#2}{\csname #1name\endcsname}{#4}{#5}}%
+  \global\@namedef{end#1}{\@endtheorem}}}}
+
+\def\@spthm#1#2#3#4{\topsep 7\p@ \@plus2\p@ \@minus4\p@
+\labelsep=\spthmsep\refstepcounter{#1}%
+\@ifnextchar[{\@spythm{#1}{#2}{#3}{#4}}{\@spxthm{#1}{#2}{#3}{#4}}}
+
+\def\@spxthm#1#2#3#4{\@spbegintheorem{#2}{\csname the#1\endcsname}{#3}{#4}%
+                    \ignorespaces}
+
+\def\@spythm#1#2#3#4[#5]{\@spopargbegintheorem{#2}{\csname
+       the#1\endcsname}{#5}{#3}{#4}\ignorespaces}
+
+\def\normalthmheadings{\def\@spbegintheorem##1##2##3##4{\trivlist\normalfont
+                 \item[\hskip\labelsep{##3##1\ ##2\@thmcounterend}]##4}
+\def\@spopargbegintheorem##1##2##3##4##5{\trivlist
+      \item[\hskip\labelsep{##4##1\ ##2}]{##4(##3)\@thmcounterend\ }##5}}
+\normalthmheadings
+
+\def\reversethmheadings{\def\@spbegintheorem##1##2##3##4{\trivlist\normalfont
+                 \item[\hskip\labelsep{##3##2\ ##1\@thmcounterend}]##4}
+\def\@spopargbegintheorem##1##2##3##4##5{\trivlist
+      \item[\hskip\labelsep{##4##2\ ##1}]{##4(##3)\@thmcounterend\ }##5}}
+
+% definition of \spnewtheorem* without number
+
+\def\@sthm#1#2{\@Ynthm{#1}{#2}}
+
+\def\@Ynthm#1#2#3#4{\expandafter\@ifdefinable\csname #1\endcsname
+   {\global\@namedef{#1}{\@Thm{\csname #1name\endcsname}{#3}{#4}}%
+    \expandafter\xdef\csname #1name\endcsname{#2}%
+    \global\@namedef{end#1}{\@endtheorem}}}
+
+\def\@Thm#1#2#3{\topsep 7\p@ \@plus2\p@ \@minus4\p@
+\@ifnextchar[{\@Ythm{#1}{#2}{#3}}{\@Xthm{#1}{#2}{#3}}}
+
+\def\@Xthm#1#2#3{\@Begintheorem{#1}{#2}{#3}\ignorespaces}
+
+\def\@Ythm#1#2#3[#4]{\@Opargbegintheorem{#1}
+       {#4}{#2}{#3}\ignorespaces}
+
+\def\@Begintheorem#1#2#3{#3\trivlist
+                           \item[\hskip\labelsep{#2#1\@thmcounterend}]}
+
+\def\@Opargbegintheorem#1#2#3#4{#4\trivlist
+      \item[\hskip\labelsep{#3#1}]{#3(#2)\@thmcounterend\ }}
+
+% initialize theorem environment
+
+\if@envcntsect
+   \def\@thmcountersep{.}
+   \spnewtheorem{theorem}{Theorem}[section]{\bfseries}{\itshape}
+\else
+   \spnewtheorem{theorem}{Theorem}{\bfseries}{\itshape}
+   \if@envcntreset
+      \@addtoreset{theorem}{section}
+   \else
+      \@addtoreset{theorem}{chapter}
+   \fi
+\fi
+
+%definition of divers theorem environments
+\spnewtheorem*{claim}{Claim}{\itshape}{\rmfamily}
+\spnewtheorem*{proof}{Proof}{\itshape}{\rmfamily}
+\if@envcntsame % all environments like "Theorem" - using its counter
+   \def\spn@wtheorem#1#2#3#4{\@spothm{#1}[theorem]{#2}{#3}{#4}}
+\else % all environments with their own counter
+   \if@envcntsect % show section counter
+      \def\spn@wtheorem#1#2#3#4{\@spxnthm{#1}{#2}[section]{#3}{#4}}
+   \else % not numbered with section
+      \if@envcntreset
+         \def\spn@wtheorem#1#2#3#4{\@spynthm{#1}{#2}{#3}{#4}
+                                   \@addtoreset{#1}{section}}
+      \else
+         \let\spn@wtheorem=\@spynthm
+      \fi
+   \fi
+\fi
+%
+\let\spdefaulttheorem=\spn@wtheorem
+%
+\spn@wtheorem{case}{Case}{\itshape}{\rmfamily}
+\spn@wtheorem{conjecture}{Conjecture}{\itshape}{\rmfamily}
+\spn@wtheorem{corollary}{Corollary}{\bfseries}{\itshape}
+\spn@wtheorem{definition}{Definition}{\bfseries}{\rmfamily}
+\spn@wtheorem{example}{Example}{\itshape}{\rmfamily}
+\spn@wtheorem{exercise}{Exercise}{\bfseries}{\rmfamily}
+\spn@wtheorem{lemma}{Lemma}{\bfseries}{\itshape}
+\spn@wtheorem{note}{Note}{\itshape}{\rmfamily}
+\spn@wtheorem{problem}{Problem}{\bfseries}{\rmfamily}
+\spn@wtheorem{property}{Property}{\itshape}{\rmfamily}
+\spn@wtheorem{proposition}{Proposition}{\bfseries}{\itshape}
+\spn@wtheorem{question}{Question}{\itshape}{\rmfamily}
+\spn@wtheorem{solution}{Solution}{\bfseries}{\rmfamily}
+\spn@wtheorem{remark}{Remark}{\itshape}{\rmfamily}
+%
+\newenvironment{theopargself}
+    {\def\@spopargbegintheorem##1##2##3##4##5{\trivlist
+         \item[\hskip\labelsep{##4##1\ ##2}]{##4##3\@thmcounterend\ }##5}
+     \def\@Opargbegintheorem##1##2##3##4{##4\trivlist
+         \item[\hskip\labelsep{##3##1}]{##3##2\@thmcounterend\ }}}{}
+\newenvironment{theopargself*}
+    {\def\@spopargbegintheorem##1##2##3##4##5{\trivlist
+         \item[\hskip\labelsep{##4##1\ ##2}]{\hspace*{-\labelsep}##4##3\@thmcounterend}##5}
+     \def\@Opargbegintheorem##1##2##3##4{##4\trivlist
+         \item[\hskip\labelsep{##3##1}]{\hspace*{-\labelsep}##3##2\@thmcounterend}}}{}
+%
+\fi
+
+\def\@takefromreset#1#2{%
+    \def\@tempa{#1}%
+    \let\@tempd\@elt
+    \def\@elt##1{%
+        \def\@tempb{##1}%
+        \ifx\@tempa\@tempb\else
+            \@addtoreset{##1}{#2}%
+        \fi}%
+    \expandafter\expandafter\let\expandafter\@tempc\csname cl@#2\endcsname
+    \expandafter\def\csname cl@#2\endcsname{}%
+    \@tempc
+    \let\@elt\@tempd}
+
+\def\squareforqed{\hbox{\rlap{$\sqcap$}$\sqcup$}}
+\def\qed{\ifmmode\else\unskip\quad\fi\squareforqed}
+\def\smartqed{\def\qed{\ifmmode\squareforqed\else{\unskip\nobreak\hfil
+\penalty50\hskip1em\null\nobreak\hfil\squareforqed
+\parfillskip=0pt\finalhyphendemerits=0\endgraf}\fi}}
+
+% Define `abstract' environment
+\def\abstract{\topsep=0pt\partopsep=0pt\parsep=0pt\itemsep=0pt\relax
+\trivlist\item[\hskip\labelsep
+{\bfseries\abstractname}]\if!\abstractname!\hskip-\labelsep\fi}
+\if@twocolumn
+% \if@avier
+%   \def\endabstract{\endtrivlist\addvspace{5mm}\strich}
+%   \def\strich{\hrule\vskip1ptplus12pt}
+% \else
+    \def\endabstract{\endtrivlist\addvspace{3mm}}
+% \fi
+\else
+\fi
+%
+\newenvironment{verse}
+               {\let\\\@centercr
+                \list{}{\itemsep      \z@
+                        \itemindent   -1.5em%
+                        \listparindent\itemindent
+                        \rightmargin  \leftmargin
+                        \advance\leftmargin 1.5em}%
+                \item\relax}
+               {\endlist}
+\newenvironment{quotation}
+               {\list{}{\listparindent 1.5em%
+                        \itemindent    \listparindent
+                        \rightmargin   \leftmargin
+                        \parsep        \z@ \@plus\p@}%
+                \item\relax}
+               {\endlist}
+\newenvironment{quote}
+               {\list{}{\rightmargin\leftmargin}%
+                \item\relax}
+               {\endlist}
+\newcommand\appendix{\par\small
+  \setcounter{section}{0}%
+  \setcounter{subsection}{0}%
+  \renewcommand\thesection{\@Alph\c@section}}
+\setlength\arraycolsep{1.5\p@}
+\setlength\tabcolsep{6\p@}
+\setlength\arrayrulewidth{.4\p@}
+\setlength\doublerulesep{2\p@}
+\setlength\tabbingsep{\labelsep}
+\skip\@mpfootins = \skip\footins
+\setlength\fboxsep{3\p@}
+\setlength\fboxrule{.4\p@}
+\renewcommand\theequation{\@arabic\c@equation}
+\newcounter{figure}
+\renewcommand\thefigure{\@arabic\c@figure}
+\def\fps@figure{tbp}
+\def\ftype@figure{1}
+\def\ext@figure{lof}
+\def\fnum@figure{\figurename~\thefigure}
+\newenvironment{figure}
+               {\@float{figure}}
+               {\end@float}
+\newenvironment{figure*}
+               {\@dblfloat{figure}}
+               {\end@dblfloat}
+\newcounter{table}
+\renewcommand\thetable{\@arabic\c@table}
+\def\fps@table{tbp}
+\def\ftype@table{2}
+\def\ext@table{lot}
+\def\fnum@table{\tablename~\thetable}
+\newenvironment{table}
+               {\@float{table}}
+               {\end@float}
+\newenvironment{table*}
+               {\@dblfloat{table}}
+               {\end@dblfloat}
+%
+\def \@floatboxreset {%
+        \reset@font
+        \small
+        \@setnobreak
+        \@setminipage
+}
+%
+\newcommand{\tableheadseprule}{\noalign{\hrule height.375mm}}
+%
+\newlength\abovecaptionskip
+\newlength\belowcaptionskip
+\setlength\abovecaptionskip{10\p@}
+\setlength\belowcaptionskip{0\p@}
+\newcommand\leftlegendglue{}
+
+\def\fig@type{figure}
+
+\newdimen\figcapgap\figcapgap=3pt
+\newdimen\tabcapgap\tabcapgap=5.5pt
+
+\@ifundefined{floatlegendstyle}{\def\floatlegendstyle{\bfseries}}{}
+
+\long\def\@caption#1[#2]#3{\par\addcontentsline{\csname
+  ext@#1\endcsname}{#1}{\protect\numberline{\csname
+  the#1\endcsname}{\ignorespaces #2}}\begingroup
+    \@parboxrestore
+    \@makecaption{\csname fnum@#1\endcsname}{\ignorespaces #3}\par
+  \endgroup}
+
+\def\capstrut{\vrule\@width\z@\@height\topskip}
+
+\@ifundefined{captionstyle}{\def\captionstyle{\normalfont\small}}{}
+
+\long\def\@makecaption#1#2{%
+ \captionstyle
+ \ifx\@captype\fig@type
+   \vskip\figcapgap
+ \fi
+ \setbox\@tempboxa\hbox{{\floatlegendstyle #1\floatcounterend}%
+ \capstrut #2}%
+ \ifdim \wd\@tempboxa >\hsize
+   {\floatlegendstyle #1\floatcounterend}\capstrut #2\par
+ \else
+   \hbox to\hsize{\leftlegendglue\unhbox\@tempboxa\hfil}%
+ \fi
+ \ifx\@captype\fig@type\else
+   \vskip\tabcapgap
+ \fi}
+
+\newdimen\figgap\figgap=1cc
+\long\def\@makesidecaption#1#2{%
+   \parbox[b]{\@tempdimb}{\captionstyle{\floatlegendstyle
+                                         #1\floatcounterend}#2}}
+\def\sidecaption#1\caption{%
+\setbox\@tempboxa=\hbox{#1\unskip}%
+\if@twocolumn
+ \ifdim\hsize<\textwidth\else
+   \ifdim\wd\@tempboxa<\columnwidth
+      \typeout{Double column float fits into single column -
+            ^^Jyou'd better switch the environment. }%
+   \fi
+ \fi
+\fi
+\@tempdimb=\hsize
+\advance\@tempdimb by-\figgap
+\advance\@tempdimb by-\wd\@tempboxa
+\ifdim\@tempdimb<3cm
+    \typeout{\string\sidecaption: No sufficient room for the legend;
+             using normal \string\caption. }%
+   \unhbox\@tempboxa
+   \let\@capcommand=\@caption
+\else
+   \let\@capcommand=\@sidecaption
+   \leavevmode
+   \unhbox\@tempboxa
+   \hfill
+\fi
+\refstepcounter\@captype
+\@dblarg{\@capcommand\@captype}}
+
+\long\def\@sidecaption#1[#2]#3{\addcontentsline{\csname
+  ext@#1\endcsname}{#1}{\protect\numberline{\csname
+  the#1\endcsname}{\ignorespaces #2}}\begingroup
+    \@parboxrestore
+    \@makesidecaption{\csname fnum@#1\endcsname}{\ignorespaces #3}\par
+  \endgroup}
+
+% Define `acknowledgement' environment
+\def\acknowledgement{\par\addvspace{17pt}\small\rmfamily
+\trivlist\if!\ackname!\item[]\else
+\item[\hskip\labelsep
+{\bfseries\ackname}]\fi}
+\def\endacknowledgement{\endtrivlist\addvspace{6pt}}
+\newenvironment{acknowledgements}{\begin{acknowledgement}}
+{\end{acknowledgement}}
+% Define `noteadd' environment
+\def\noteadd{\par\addvspace{17pt}\small\rmfamily
+\trivlist\item[\hskip\labelsep
+{\itshape\noteaddname}]}
+\def\endnoteadd{\endtrivlist\addvspace{6pt}}
+
+\DeclareOldFontCommand{\rm}{\normalfont\rmfamily}{\mathrm}
+\DeclareOldFontCommand{\sf}{\normalfont\sffamily}{\mathsf}
+\DeclareOldFontCommand{\tt}{\normalfont\ttfamily}{\mathtt}
+\DeclareOldFontCommand{\bf}{\normalfont\bfseries}{\mathbf}
+\DeclareOldFontCommand{\it}{\normalfont\itshape}{\mathit}
+\DeclareOldFontCommand{\sl}{\normalfont\slshape}{\@nomath\sl}
+\DeclareOldFontCommand{\sc}{\normalfont\scshape}{\@nomath\sc}
+\DeclareRobustCommand*\cal{\@fontswitch\relax\mathcal}
+\DeclareRobustCommand*\mit{\@fontswitch\relax\mathnormal}
+\newcommand\@pnumwidth{1.55em}
+\newcommand\@tocrmarg{2.55em}
+\newcommand\@dotsep{4.5}
+\setcounter{tocdepth}{1}
+\newcommand\tableofcontents{%
+    \section*{\contentsname}%
+    \@starttoc{toc}%
+    \addtocontents{toc}{\begingroup\protect\small}%
+    \AtEndDocument{\addtocontents{toc}{\endgroup}}%
+    }
+\newcommand*\l@part[2]{%
+  \ifnum \c@tocdepth >-2\relax
+    \addpenalty\@secpenalty
+    \addvspace{2.25em \@plus\p@}%
+    \begingroup
+      \setlength\@tempdima{3em}%
+      \parindent \z@ \rightskip \@pnumwidth
+      \parfillskip -\@pnumwidth
+      {\leavevmode
+       \large \bfseries #1\hfil \hb@xt@\@pnumwidth{\hss #2}}\par
+       \nobreak
+       \if@compatibility
+         \global\@nobreaktrue
+         \everypar{\global\@nobreakfalse\everypar{}}%
+      \fi
+    \endgroup
+  \fi}
+\newcommand*\l@section{\@dottedtocline{1}{0pt}{1.5em}}
+\newcommand*\l@subsection{\@dottedtocline{2}{1.5em}{2.3em}}
+\newcommand*\l@subsubsection{\@dottedtocline{3}{3.8em}{3.2em}}
+\newcommand*\l@paragraph{\@dottedtocline{4}{7.0em}{4.1em}}
+\newcommand*\l@subparagraph{\@dottedtocline{5}{10em}{5em}}
+\newcommand\listoffigures{%
+    \section*{\listfigurename
+      \@mkboth{\listfigurename}%
+              {\listfigurename}}%
+    \@starttoc{lof}%
+    }
+\newcommand*\l@figure{\@dottedtocline{1}{1.5em}{2.3em}}
+\newcommand\listoftables{%
+    \section*{\listtablename
+      \@mkboth{\listtablename}{\listtablename}}%
+    \@starttoc{lot}%
+    }
+\let\l@table\l@figure
+\newdimen\bibindent
+\setlength\bibindent{\parindent}
+\def\@biblabel#1{#1.}
+\def\@lbibitem[#1]#2{\item[{[#1]}\hfill]\if@filesw
+      {\let\protect\noexpand
+       \immediate
+       \write\@auxout{\string\bibcite{#2}{#1}}}\fi\ignorespaces}
+\newenvironment{thebibliography}[1]
+     {\section*{\refname
+        \@mkboth{\refname}{\refname}}\small
+      \list{\@biblabel{\@arabic\c@enumiv}}%
+           {\settowidth\labelwidth{\@biblabel{#1}}%
+            \leftmargin\labelwidth
+            \advance\leftmargin\labelsep
+            \@openbib@code
+            \usecounter{enumiv}%
+            \let\p@enumiv\@empty
+            \renewcommand\theenumiv{\@arabic\c@enumiv}}%
+      \sloppy\clubpenalty4000\widowpenalty4000%
+      \sfcode`\.\@m}
+     {\def\@noitemerr
+       {\@latex@warning{Empty `thebibliography' environment}}%
+      \endlist}
+%
+\newcount\@tempcntc
+\def\@citex[#1]#2{\if@filesw\immediate\write\@auxout{\string\citation{#2}}\fi
+  \@tempcnta\z@\@tempcntb\m@ne\def\@citea{}\@cite{\@for\@citeb:=#2\do
+    {\@ifundefined
+       {b@\@citeb}{\@citeo\@tempcntb\m@ne\@citea\def\@citea{,}{\bfseries
+        ?}\@warning
+       {Citation `\@citeb' on page \thepage \space undefined}}%
+    {\setbox\z@\hbox{\global\@tempcntc0\csname b@\@citeb\endcsname\relax}%
+     \ifnum\@tempcntc=\z@ \@citeo\@tempcntb\m@ne
+       \@citea\def\@citea{,\hskip0.1em\ignorespaces}\hbox{\csname b@\@citeb\endcsname}%
+     \else
+      \advance\@tempcntb\@ne
+      \ifnum\@tempcntb=\@tempcntc
+      \else\advance\@tempcntb\m@ne\@citeo
+      \@tempcnta\@tempcntc\@tempcntb\@tempcntc\fi\fi}}\@citeo}{#1}}
+\def\@citeo{\ifnum\@tempcnta>\@tempcntb\else
+            \@citea\def\@citea{,\hskip0.1em\ignorespaces}%
+  \ifnum\@tempcnta=\@tempcntb\the\@tempcnta\else
+   {\advance\@tempcnta\@ne\ifnum\@tempcnta=\@tempcntb \else \def\@citea{--}\fi
+    \advance\@tempcnta\m@ne\the\@tempcnta\@citea\the\@tempcntb}\fi\fi}
+%
+\newcommand\newblock{\hskip .11em\@plus.33em\@minus.07em}
+\let\@openbib@code\@empty
+\newenvironment{theindex}
+               {\if@twocolumn
+                  \@restonecolfalse
+                \else
+                  \@restonecoltrue
+                \fi
+                \columnseprule \z@
+                \columnsep 35\p@
+                \twocolumn[\section*{\indexname}]%
+                \@mkboth{\indexname}{\indexname}%
+                \thispagestyle{plain}\parindent\z@
+                \parskip\z@ \@plus .3\p@\relax
+                \let\item\@idxitem}
+               {\if@restonecol\onecolumn\else\clearpage\fi}
+\newcommand\@idxitem{\par\hangindent 40\p@}
+\newcommand\subitem{\@idxitem \hspace*{20\p@}}
+\newcommand\subsubitem{\@idxitem \hspace*{30\p@}}
+\newcommand\indexspace{\par \vskip 10\p@ \@plus5\p@ \@minus3\p@\relax}
+
+\if@twocolumn
+ \renewcommand\footnoterule{%
+  \kern-3\p@
+  \hrule\@width\columnwidth
+  \kern2.6\p@}
+\else
+ \renewcommand\footnoterule{%
+  \kern-3\p@
+  \hrule\@width.382\columnwidth
+  \kern2.6\p@}
+\fi
+\newcommand\@makefntext[1]{%
+    \noindent
+    \hb@xt@\bibindent{\hss\@makefnmark\enspace}#1}
+%
+\def\trans@english{\switcht@albion}
+\def\trans@french{\switcht@francais}
+\def\trans@german{\switcht@deutsch}
+\newenvironment{translation}[1]{\if!#1!\else
+\@ifundefined{selectlanguage}{\csname trans@#1\endcsname}{\selectlanguage{#1}}%
+\fi}{}
+% languages
+% English section
+\def\switcht@albion{%\typeout{English spoken.}%
+ \def\abstractname{Abstract}%
+ \def\ackname{Acknowledgements}%
+ \def\andname{and}%
+ \def\lastandname{, and}%
+ \def\appendixname{Appendix}%
+ \def\chaptername{Chapter}%
+ \def\claimname{Claim}%
+ \def\conjecturename{Conjecture}%
+ \def\contentsname{Contents}%
+ \def\corollaryname{Corollary}%
+ \def\definitionname{Definition}%
+ \def\emailname{E-mail}%
+ \def\examplename{Example}%
+ \def\exercisename{Exercise}%
+ \def\figurename{Fig.}%
+ \def\keywordname{{\bfseries Keywords}}%
+ \def\indexname{Index}%
+ \def\lemmaname{Lemma}%
+ \def\contriblistname{List of Contributors}%
+ \def\listfigurename{List of Figures}%
+ \def\listtablename{List of Tables}%
+ \def\mailname{{\itshape Correspondence to\/}:}%
+ \def\noteaddname{Note added in proof}%
+ \def\notename{Note}%
+ \def\partname{Part}%
+ \def\problemname{Problem}%
+ \def\proofname{Proof}%
+ \def\propertyname{Property}%
+ \def\questionname{Question}%
+ \def\refname{References}%
+ \def\remarkname{Remark}%
+ \def\seename{see}%
+ \def\solutionname{Solution}%
+ \def\tablename{Table}%
+ \def\theoremname{Theorem}%
+}\switcht@albion % make English default
+%
+% French section
+\def\switcht@francais{\svlanginfo
+%\typeout{On parle francais.}%
+ \def\abstractname{R\'esum\'e\runinend}%
+ \def\ackname{Remerciements\runinend}%
+ \def\andname{et}%
+ \def\lastandname{ et}%
+ \def\appendixname{Appendice}%
+ \def\chaptername{Chapitre}%
+ \def\claimname{Pr\'etention}%
+ \def\conjecturename{Hypoth\`ese}%
+ \def\contentsname{Table des mati\`eres}%
+ \def\corollaryname{Corollaire}%
+ \def\definitionname{D\'efinition}%
+ \def\emailname{E-mail}%
+ \def\examplename{Exemple}%
+ \def\exercisename{Exercice}%
+ \def\figurename{Fig.}%
+ \def\keywordname{{\bfseries Mots-cl\'e\runinend}}%
+ \def\indexname{Index}%
+ \def\lemmaname{Lemme}%
+ \def\contriblistname{Liste des contributeurs}%
+ \def\listfigurename{Liste des figures}%
+ \def\listtablename{Liste des tables}%
+ \def\mailname{{\itshape Correspondence to\/}:}%
+ \def\noteaddname{Note ajout\'ee \`a l'\'epreuve}%
+ \def\notename{Remarque}%
+ \def\partname{Partie}%
+ \def\problemname{Probl\`eme}%
+ \def\proofname{Preuve}%
+ \def\propertyname{Caract\'eristique}%
+%\def\propositionname{Proposition}%
+ \def\questionname{Question}%
+ \def\refname{Bibliographie}%
+ \def\remarkname{Remarque}%
+ \def\seename{voyez}%
+ \def\solutionname{Solution}%
+%\def\subclassname{{\it Subject Classifications\/}:}%
+ \def\tablename{Tableau}%
+ \def\theoremname{Th\'eor\`eme}%
+}
+%
+% German section
+\def\switcht@deutsch{\svlanginfo
+%\typeout{Man spricht deutsch.}%
+ \def\abstractname{Zusammenfassung\runinend}%
+ \def\ackname{Danksagung\runinend}%
+ \def\andname{und}%
+ \def\lastandname{ und}%
+ \def\appendixname{Anhang}%
+ \def\chaptername{Kapitel}%
+ \def\claimname{Behauptung}%
+ \def\conjecturename{Hypothese}%
+ \def\contentsname{Inhaltsverzeichnis}%
+ \def\corollaryname{Korollar}%
+%\def\definitionname{Definition}%
+ \def\emailname{E-Mail}%
+ \def\examplename{Beispiel}%
+ \def\exercisename{\"Ubung}%
+ \def\figurename{Abb.}%
+ \def\keywordname{{\bfseries Schl\"usselw\"orter\runinend}}%
+ \def\indexname{Index}%
+%\def\lemmaname{Lemma}%
+ \def\contriblistname{Mitarbeiter}%
+ \def\listfigurename{Abbildungsverzeichnis}%
+ \def\listtablename{Tabellenverzeichnis}%
+ \def\mailname{{\itshape Correspondence to\/}:}%
+ \def\noteaddname{Nachtrag}%
+ \def\notename{Anmerkung}%
+ \def\partname{Teil}%
+%\def\problemname{Problem}%
+ \def\proofname{Beweis}%
+ \def\propertyname{Eigenschaft}%
+%\def\propositionname{Proposition}%
+ \def\questionname{Frage}%
+ \def\refname{Literatur}%
+ \def\remarkname{Anmerkung}%
+ \def\seename{siehe}%
+ \def\solutionname{L\"osung}%
+%\def\subclassname{{\it Subject Classifications\/}:}%
+ \def\tablename{Tabelle}%
+%\def\theoremname{Theorem}%
+}
+\newcommand\today{}
+\edef\today{\ifcase\month\or
+  January\or February\or March\or April\or May\or June\or
+  July\or August\or September\or October\or November\or December\fi
+  \space\number\day, \number\year}
+\setlength\columnsep{1.5cc}
+\setlength\columnseprule{0\p@}
+%
+\frenchspacing
+\clubpenalty=10000
+\widowpenalty=10000
+\def\thisbottomragged{\def\@textbottom{\vskip\z@ plus.0001fil
+\global\let\@textbottom\relax}}
+\pagestyle{headings}
+\pagenumbering{arabic}
+\if@twocolumn
+   \twocolumn
+\fi
+%\if@avier
+%   \onecolumn
+%   \setlength{\textwidth}{156mm}
+%   \setlength{\textheight}{226mm}
+%\fi
+\if@referee
+   \makereferee
+\fi
+\flushbottom
+\endinput
+%%
+%% End of file `svjour3.cls'.
+\end{filecontents*}
+\begin{filecontents*}{svglov3.clo}
+% SVJour3 DOCUMENT CLASS OPTION SVGLOV3 -- for standardised journals
+%
+% This is an enhancement for the LaTeX
+% SVJour3 document class for Springer journals
+%
+%%
+%%
+%% \CharacterTable
+%%  {Upper-case    \A\B\C\D\E\F\G\H\I\J\K\L\M\N\O\P\Q\R\S\T\U\V\W\X\Y\Z
+%%   Lower-case    \a\b\c\d\e\f\g\h\i\j\k\l\m\n\o\p\q\r\s\t\u\v\w\x\y\z
+%%   Digits        \0\1\2\3\4\5\6\7\8\9
+%%   Exclamation   \!     Double quote  \"     Hash (number) \#
+%%   Dollar        \$     Percent       \%     Ampersand     \&
+%%   Acute accent  \'     Left paren    \(     Right paren   \)
+%%   Asterisk      \*     Plus          \+     Comma         \,
+%%   Minus         \-     Point         \.     Solidus       \/
+%%   Colon         \:     Semicolon     \;     Less than     \<
+%%   Equals        \=     Greater than  \>     Question mark \?
+%%   Commercial at \@     Left bracket  \[     Backslash     \\
+%%   Right bracket \]     Circumflex    \^     Underscore    \_
+%%   Grave accent  \`     Left brace    \{     Vertical bar  \|
+%%   Right brace   \}     Tilde         \~}
+\ProvidesFile{svglov3.clo}
+              [2009/12/18 v3.2
+      style option for standardised journals]
+\typeout{SVJour Class option: svglov3.clo for standardised journals}
+\def\validfor{svjour3}
+\global\let\if@runhead\iftrue
+\ExecuteOptions{final,10pt}
+% No size changing allowed, hence a "copy" of size10.clo is included
+\DeclareFontShape{OT1}{cmr}{m}{n}{
+        <-6>    cmr5
+        <6-7>   cmr6
+        <7-8>   cmr7
+        <8-9>   cmr8
+        <9-10>  cmr9
+        <10-12> cmr10
+        <12-17> cmr12
+        <17->   cmr17
+      }{}
+%
+\renewcommand\normalsize{%
+\if@twocolumn
+   \@setfontsize\normalsize\@xpt{12.5pt}%
+\else
+   \if@smallext
+      \@setfontsize\normalsize\@xpt\@xiipt
+   \else
+      \@setfontsize\normalsize{9.5pt}{11.5pt}%
+   \fi
+\fi
+   \abovedisplayskip=3 mm plus6pt minus 4pt
+   \belowdisplayskip=3 mm plus6pt minus 4pt
+   \abovedisplayshortskip=0.0 mm plus6pt
+   \belowdisplayshortskip=2 mm plus4pt minus 4pt
+   \let\@listi\@listI}
+\normalsize
+\newcommand\small{%
+\if@twocolumn
+   \@setfontsize\small{8.5pt}\@xpt
+\else
+   \if@smallext
+      \@setfontsize\small\@viiipt{9.5pt}%
+   \else
+      \@setfontsize\small\@viiipt{9.25pt}%
+   \fi
+\fi
+   \abovedisplayskip 8.5\p@ \@plus3\p@ \@minus4\p@
+   \abovedisplayshortskip \z@ \@plus2\p@
+   \belowdisplayshortskip 4\p@ \@plus2\p@ \@minus2\p@
+   \def\@listi{\leftmargin\leftmargini
+               \parsep 0\p@ \@plus1\p@ \@minus\p@
+               \topsep 4\p@ \@plus2\p@ \@minus4\p@
+               \itemsep0\p@}%
+   \belowdisplayskip \abovedisplayskip
+}
+\let\footnotesize\small
+\newcommand\scriptsize{\@setfontsize\scriptsize\@viipt\@viiipt}
+\newcommand\tiny{\@setfontsize\tiny\@vpt\@vipt}
+\if@twocolumn
+   \newcommand\large{\@setfontsize\large\@xiipt\@xivpt}
+   \newcommand\LARGE{\@setfontsize\LARGE{16pt}{18pt}}
+\else
+   \newcommand\large{\@setfontsize\large\@xipt\@xiipt}
+   \newcommand\LARGE{\@setfontsize\LARGE{13pt}{15pt}}
+\fi
+\newcommand\Large{\@setfontsize\Large\@xivpt{16dd}}
+\newcommand\huge{\@setfontsize\huge\@xxpt{25}}
+\newcommand\Huge{\@setfontsize\Huge\@xxvpt{30}}
+%
+\def\runheadhook{\rlap{\smash{\lower6.5pt\hbox to\textwidth{\hrulefill}}}}
+\if@twocolumn
+\setlength{\textwidth}{17.4cm}
+\setlength{\textheight}{234mm}
+\AtEndOfClass{\setlength\columnsep{6mm}}
+\else
+   \if@smallext
+      \setlength{\textwidth}{11.9cm}
+      \setlength{\textheight}{19.4cm}
+   \else
+      \setlength{\textwidth}{12.2cm}
+      \setlength{\textheight}{19.8cm}
+   \fi
+\fi
+%
+\AtBeginDocument{%
+\@ifundefined{@journalname}
+ {\typeout{Unknown journal: specify \string\journalname\string{%
+<name of your journal>\string} in preambel^^J}}{}}
+%
+\endinput
+%%
+%% End of file `svglov3.clo'.
+\end{filecontents*}
+
+% Minimal major revision for IJIT-D-26-00620.
+% Compile with: pdflatex MAIN.tex (twice)
+\RequirePackage{fix-cm}
+\documentclass[twocolumn]{svjour3}
+\smartqed
+
+\usepackage{graphicx}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage{subcaption}
+\usepackage{cuted}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage{textcomp}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+
+\graphicspath{{IMAGES/}}
+\providecommand{\degree}{\ensuremath{^\circ}}
+\newcommand{\rone}{recall-aware IoU}
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{1pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{0.98}
+
+\journalname{International Journal of Intelligent Transportation Systems Research}
+
+\begin{document}
+
+\title{STRIDE: A Statistical Framework for Lane Structure Inference and Direction Estimation in Traffic Surveillance}
+\titlerunning{STRIDE: Statistical Lane-Structure Inference}
+
+\author{Vignesh Balamurugan M.B. \and
+        Manipriya Sankaranarayanan}
+\authorrunning{Vignesh Balamurugan M.B. and Manipriya Sankaranarayanan}
+
+\institute{Vignesh Balamurugan M.B. \at
+              Department of Artificial Intelligence and Data Science,
+              Indian Institute of Information Technology Sri City,
+              Sri City, Andhra Pradesh 517646, India \\
+              ORCID: 0009-0009-3424-5026 \\
+              \email{vigneshbalamurugan.m23@iiits.in}
+           \and
+           Manipriya Sankaranarayanan \at
+              Department of Artificial Intelligence and Data Science,
+              Indian Institute of Information Technology, Sri City,
+              Sri City, Andhra Pradesh 517646, India \\
+              \email{manipriya.s@iiits.in}}
+
+\date{Received: date / Accepted: date}
+\maketitle
+
+\begin{strip}
+\vspace{-1.4em}
+\noindent\begin{minipage}{0.96\textwidth}
+\normalsize
+\noindent\textbf{Abstract.}
+Fixed roadside cameras observe repeated vehicle motion from an oblique,
+stationary viewpoint, whereas most modern lane detectors estimate painted
+lane curves from a camera mounted on a moving vehicle. A narrower task is
+studied here: inference of image-plane traffic direction and
+ direction-conditioned road-use regions from observed motion. The
+ Spatio-Temporal Rule-based Identification and Direction Extraction (STRIDE)
+ framework uses a pretrained vehicle detector but requires neither camera-specific lane
+labels nor lane-model fitting. Two proposed operations are coupled in a fixed
+order. First, vehicle-width motion is accumulated in separate circular
+direction layers before spatial aggregation. Second, region candidates are
+formed by dominant direction and filtered using local directional purity. On
+47 annotated UA-DETRAC scenes, the complete configuration obtains a mean
+recall-aware intersection-over-union of 0.569, region F1@0.05 of 0.842, and
+region-count mean absolute error of 0.70. Mean directed error is
+5.94\degree{} over 45 scenes with at least one covered reference; pooled
+reference coverage is 79/85 (92.9\%). A two-by-two control study varies the
+sweep width (0.16 versus 0.65 of observed vehicle width) and the local-purity
+threshold (0 versus 0.60). For learned-method context, a
+public Polar R-CNN checkpoint is evaluated on the same 47 scenes after a
+documented boundary conversion. Because the checkpoint is used zero-shot
+outside its native vehicle-front domain, the result is interpreted as a
+cross-view transfer diagnostic rather than a native-task ranking.
+Weather-stratified results, video-length and resolution studies, runtime
+decomposition, failure cases, and an explicit operational boundary define the
+supported use of the method.
+
+\medskip
+\noindent\textbf{Keywords:} fixed traffic camera; traffic-flow direction;
+road-use region; motion evidence; circular statistics; intelligent
+transportation systems
+\end{minipage}
+\vspace{0.8em}
+\end{strip}
+
+\section{Introduction}\label{sec:intro}
+
+Fixed-camera video is widely used for traffic monitoring, flow measurement,
+and infrastructure-side analysis~\cite{sivaraman2013looking,buch2011review}.
+Its geometry differs fundamentally from the forward-facing view used in
+driver-assistance lane detection. A roadside camera may observe opposing
+carriageways, turning movements, crossing flows, and road surfaces with weak
+or absent paint. In this setting, repeated vehicle motion can provide useful
+evidence about \emph{where traffic has been observed and in which direction},
+even when a surveyed physical lane map is unavailable.
+
+The target considered here is therefore not painted-line segmentation or
+three-dimensional lane reconstruction. It is an image-plane set
+$\mathcal{R}=\{(R_i,\theta_i)\}$, where $R_i$ is a direction-conditioned
+road-use region supported by motion and $\theta_i\in[0,2\pi)$ is its directed
+traffic heading. An inactive physical lane is unobservable under this target
+because it contributes no motion. Likewise, the reported region count is not
+asserted to be a surveyed physical-lane count.
+
+Direct trajectory accumulation is attractive but produces two characteristic
+errors. First, bottom-centre trajectories are thin and under-cover the surface
+occupied by vehicles. Second, spatial aggregation performed before direction
+separation can merge opposing or crossing flows and can produce parallel
+duplicate regions after smoothing. The proposed framework, denoted STRIDE in
+the implementation outputs, addresses these paired errors without fitting a
+lane model for each camera. A pretrained YOLOv8n detector~\cite{yolov8}
+provides vehicle boxes; ``without lane-specific training'' does not mean that
+the vehicle detector is untrained or that inference has zero cost.
+
+The contributions are as follows.
+\begin{itemize}
+\item \textbf{N1 -- vehicle-width direction-layered swept evidence.} Each
+short road-contact displacement is expanded by the observed vehicle width
+inside adjacent circular direction channels before any spatial region is
+formed.
+\item \textbf{N2 -- local directional-purity rejection.} After candidates are
+constructed separately for each dominant flow, a proposed local statistic
+retains a candidate only when its assigned flow dominates competing
+directional evidence.
+\item A two-by-two control study varies the sweep-width fraction and the purity
+threshold while holding detection, association, direction grouping, and
+matching fixed. A fully oriented protocol uses official vehicle tracks rather
+than treating traffic direction as an unoriented axis.
+\item A common-annotation learned-method diagnostic, weather-stratified results,
+scalability studies, runtime decomposition, failure analysis, and an explicit
+operational boundary are reported.
+\end{itemize}
+The proposed contribution is the ordered placement and coupling of N1 and N2
+for fixed-camera observed-use inference. No first-use claim is made for line
+rasterization, circular binning, peak finding, or a purity ratio individually.
+Vehicle detection, short association, circular peak grouping, Gaussian
+smoothing, thresholding, morphology, connected components, duplicate merging,
+and circular means are established operations and are not claimed as new.
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[
+x=1cm,y=1cm,
+stage/.style={draw,rounded corners=2pt,minimum height=1.15cm,text width=1.98cm,
+align=center,font=\scriptsize,inner sep=3.2pt,line width=.8pt},
+adapt/.style={stage,fill=gray!8,draw=gray!65},
+nOne/.style={stage,fill=blue!7,draw=blue!60!black,line width=1.0pt},
+shared/.style={stage,fill=orange!7,draw=orange!65!black,line width=.9pt},
+nTwo/.style={stage,fill=green!8,draw=green!45!black,line width=1.0pt},
+output/.style={stage,fill=yellow!12,draw=black!65,line width=.9pt},
+arr/.style={-{Stealth[length=1.7mm]},line width=.8pt,draw=gray!75},
+group/.style={draw,dashed,rounded corners=3pt,inner sep=4.0pt},
+tag/.style={font=\tiny\sffamily\bfseries,align=center}]
+\node[adapt] (det) at (0,0) {\textbf{S1 Detection}\\YOLOv8n vehicle boxes\\sampled frames};
+\node[adapt] (assoc) at (2.42,0) {\textbf{S2 Association}\\box overlap + centre proximity\\short displacement};
+\node[nOne] (sweep) at (4.84,0) {\textbf{S3 Width sweep}\\confidence-speed weight\\vehicle-scale corridor};
+\node[nOne] (layers) at (7.26,0) {\textbf{S4 Direction layers}\\12 circular channels\\soft two-bin vote};
+\node[shared] (grouping) at (9.68,0) {\textbf{S5 Flow-wise regions}\\peak grouping\\adaptive support};
+\node[nTwo] (purity) at (12.10,0) {\textbf{S6 Local purity}\\$P(R,k)\geq0.60$\\reject mixed regions};
+\node[output] (map) at (14.52,0) {\textbf{S7 Output}\\strict duplicate merge\\mask + circular mean};
+\draw[arr] (det)--(assoc);
+\draw[arr] (assoc)--(sweep);
+\draw[arr] (sweep)--(layers);
+\draw[arr] (layers)--(grouping);
+\draw[arr] (grouping)--(purity);
+\draw[arr] (purity)--(map);
+\begin{scope}[on background layer]
+\node[group,draw=gray!55,fill=gray!3,
+fit=(det)(assoc),label={[tag,text=gray!70]above:ADAPTED FRONT END}] {};
+\node[group,draw=blue!60!black,fill=blue!2,
+fit=(sweep)(layers),label={[tag,text=blue!55!black]above:PROPOSED N1}] {};
+\node[group,draw=orange!65!black,fill=orange!2,
+fit=(grouping),label={[tag,text=orange!65!black]above:SHARED FLOW FORMATION}] {};
+\node[group,draw=green!45!black,fill=green!2,
+fit=(purity),label={[tag,text=green!35!black]above:PROPOSED N2}] {};
+\node[group,draw=black!55,fill=yellow!3,
+fit=(map),label={[tag,text=black!65]above:OUTPUT}] {};
+\end{scope}
+\end{tikzpicture}
+\caption{Seven-stage end-to-end architecture and component provenance. The
+proposed operations are N1 (vehicle-width evidence accumulated within S3--S4
+direction layers) and N2 (the S6 local-purity test). S5 flow grouping is shared
+by every control; adapted and output stages are identified separately.}
+\label{fig:pipeline}
+\end{figure*}
+
+\section{Related Work}\label{sec:related}
+
+\subsection{Vehicle-front lane perception}
+LaneNet, SCNN, Ultra-Fast, LaneATT, LSTR, CondLaneNet, and CLRNet represent
+lanes through segmentation, row classification, anchors, keypoints, or
+curves~\cite{lanenet,scnn,ultrafast,laneatt,lstr,condlanenet,clrnet}. Recent
+systems continue to strengthen accuracy and efficiency. SRLane combines a
+fast direction sketch with proposal refinement~\cite{srlane}; Lane2Seq casts
+multiple lane tasks as sequence generation~\cite{lane2seq}; CLRerNet improves
+confidence using LaneIoU~\cite{clrernet}; and Polar R-CNN uses a compact polar
+proposal set with an end-to-end head~\cite{polarrcnn}. These are strong methods
+for painted lane curves in a vehicle-front image.
+
+Three-dimensional approaches predict vehicle-frame or bird's-eye-view lane
+geometry. PersFormer and BEV-LaneDet use perspective/BEV representations,
+LaneCPP introduces physical priors for continuous 3-D lanes, and GLane3D
+constructs a graph of 3-D keypoints~\cite{persformer,bevlane,lanecpp,glane3d}.
+ReManNet further models monocular 3-D lane geometry on a Riemannian
+manifold~\cite{remannet}. Their native inputs, coordinate systems, supervision,
+and outputs differ from direction-conditioned polygons accumulated from a
+stationary CCTV video. Consequently, published CULane, OpenLane, or Apollo
+scores are literature context rather than interchangeable measurements for the
+present task.
+
+\subsection{Fixed-camera structure and ITS learning}
+Spatio-temporal vehicle clustering has been used to infer lane structure from
+continuous traffic scenes~\cite{vstc}. Road-score-map methods combine visual
+evidence with active contours~\cite{rsmap}. MRLL is closer to the present
+viewpoint: it applies adaptive learning to lane centres, boundaries, and
+directions in multiple regions of surveillance video~\cite{mrll}. It is not
+training-free in the present sense, and its published annotations and metrics
+are not pooled with ours. At a later ITS decision layer, spatio-temporal graph
+attention and multi-agent reinforcement learning have been used for aircraft
+boarding optimization~\cite{dong2026}; that work optimizes actions from a
+structured state and is not a perception baseline for road-use inference.
+In a separate learned mapping setting, TrailTR aggregates trails from an ego
+vehicle and other traffic participants to infer global HD-map centrelines with
+a transformer~\cite{trailtr}. Its global coordinates, map supervision, and
+mobile sensing setup differ from fixed-camera image-plane road-use regions.
+
+The comparison boundary is summarized in Table~\ref{tab:scope}. VSTC and
+RSmap are discussed but are not assigned polygon-IoU values because their
+available line/score-map outputs were not converted into validated
+direction-conditioned polygons. Section~\ref{sec:learned} instead evaluates
+an executable learned method under a documented common boundary conversion.
+Published scores based on different targets and annotations are retained only
+as external context.
+
+\begin{table}[t]
+\centering
+\caption{Task and comparison boundary. Native benchmark scores are comparable
+only within the corresponding target definition.}
+\label{tab:scope}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.19\columnwidth}
+                >{\raggedright\arraybackslash}p{.20\columnwidth}
+                >{\raggedright\arraybackslash}p{.31\columnwidth}
+                >{\raggedright\arraybackslash}p{.20\columnwidth}}
+\toprule
+\textbf{Family} & \textbf{View} & \textbf{Native output} & \textbf{Learning} \\
+\midrule
+2-D DL~\cite{srlane,lane2seq,polarrcnn}
+& Vehicle-front & Painted lane curves & Labeled lane curves \\
+3-D DL~\cite{lanecpp,glane3d,remannet}
+& Vehicle-front & Vehicle/BEV 3-D lanes & Labeled 3-D lanes \\
+MRLL~\cite{mrll}
+& Fixed CCTV & Centres, boundaries, direction & Adaptive learning \\
+Proposed framework
+& Fixed CCTV video & Observed-use regions and heading & No camera-specific lane fitting \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Methods}\label{sec:methods}
+
+\subsection{Task definition and full sequence}
+For image size $W\times H$, the input is a fixed-camera frame sequence and the
+output is a set of masks and directed headings. Figure~\ref{fig:pipeline}
+shows all seven stages. S1 detects COCO vehicle classes using YOLOv8n at
+confidence 0.25 and detector input size 640. Frames are sampled with stride
+1, 2, or 3 for sequences containing fewer than 2000, 2000--5000, or more than
+5000 frames, respectively. S2 performs greedy one-to-one association only
+between consecutive processed frames. For boxes $a$ and $b$, a simple
+box-overlap and centre-proximity score is
+\begin{equation}
+s(a,b)=0.6\operatorname{IoU}(a,b)+0.4\max\left(0,1-
+\frac{\lVert c_a-c_b\rVert_2}{2m_{ab}}\right),
+\label{eq:association}
+\end{equation}
+where $c$ is the box centre and $m_{ab}$ is the largest box dimension.
+Greedy matches with $s>0.05$ are retained; no long-term identity is required.
+This short association is an implementation component rather than a proposed
+contribution.
+
+S3--S4 implement proposed N1. Established Gaussian smoothing is then applied
+independently to each direction channel. S5 uses a shared circular-histogram
+peak grouping to form candidates within each flow; S6 applies proposed N2 to
+reject locally mixed candidates. S7 merges direction-compatible duplicates and
+reports each retained mask with an evidence-weighted circular mean heading.
+For all quantitative results, the fixed post-processing described in
+Section~\ref{sec:flow} is applied before matching. Figure~\ref{fig:evidence}
+visualizes intermediate evidence from
+the complete N1+N2 configuration on representative scene MVI\_40192.
+
+\begin{figure*}[!t]
+\centering
+\begin{subfigure}[b]{.32\textwidth}
+\centering
+\includegraphics[width=\linewidth]{heatmap.png}
+\caption{accumulated motion support}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{.32\textwidth}
+\centering
+\includegraphics[width=\linewidth]{coherence_map.png}
+\caption{directional concentration}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{.32\textwidth}
+\centering
+\includegraphics[width=\linewidth]{joint_mask.png}
+\caption{candidate support mask}
+\end{subfigure}
+\caption{Intermediate outputs generated by the complete N1+N2 configuration:
+accumulated swept support, local directional concentration, and the retained
+candidate support. These panels explain the inference sequence; quantitative
+evaluation uses the final direction-conditioned region output.}
+\label{fig:evidence}
+\end{figure*}
+
+\subsection{N1: vehicle-width direction-layered swept evidence}
+For a detection box $b_t=(x_1,y_1,x_2,y_2,c_t)$, the bottom centre
+$p_t=((x_1+x_2)/2,y_2)$ is used as an image-space road-contact proxy. A valid
+short association produces $d_t=p_t-p_{t-1}$ and the directed angle
+$\theta_t=\operatorname{atan2}(d_y,d_x)\bmod2\pi$. Its evidence weight is
+\begin{equation}
+w_t=\bar c_t\tanh\left(
+\frac{\lVert d_t\rVert_2}{\Delta t\,\bar h_t\,s_v}\right),
+\qquad s_v=0.025,
+\label{eq:weight}
+\end{equation}
+where $\bar c_t$ is mean detector confidence, $\bar h_t$ is mean observed box
+height, and $\Delta t$ is the processed-frame interval. Normalization by
+height and frame interval reduces, but does not eliminate, perspective and
+sampling sensitivity.
+
+The evidence grid has scale $r=0.5$ and $B=12$ circular channels with centres
+$\phi_b=2\pi b/B$. Direction is linearly divided between the two adjacent
+bins. Rather than adding only the centreline, the segment from $p_{t-1}$ to
+$p_t$ is rasterized with thickness
+\begin{equation}
+q_t=\max\left(1,\operatorname{round}(0.65\,r\,\bar w_t)\right),
+\label{eq:width}
+\end{equation}
+where $\bar w_t$ is mean observed vehicle width. The complete configuration
+uses 0.65; the narrow-trace control uses 0.16 while retaining the same
+direction-layer construction. If $\alpha_{tb}$ is the
+two-bin circular interpolation weight, the update is
+\begin{equation}
+E_b \leftarrow E_b+w_t\alpha_{tb}
+\mathcal{L}(rp_{t-1},rp_t,q_t),
+\label{eq:evidence}
+\end{equation}
+where $\mathcal{L}$ is an anti-aliased line footprint. The distinctive step is
+the order: the vehicle-scale sweep is performed \emph{inside separated
+direction channels before spatial region formation}. This increases
+occupied-road support without first averaging incompatible directions.
+
+\subsection{Flow-wise candidates and N2 local-purity rejection}\label{sec:flow}
+Let $\widetilde E_b$ denote channels independently Gaussian-smoothed with
+$\sigma=\max(1.2,0.0075\sqrt{W_g^2+H_g^2})$ grid pixels and no smoothing across
+the direction axis. The global histogram
+$h_b=\sum_{x,y}\widetilde E_b(x,y)$ is circularly smoothed with weights
+$(0.25,0.50,0.25)$ and used to retain
+up to six local maxima separated by at least two bins and carrying at least
+8\% of the maximum histogram evidence. Every channel is assigned to its
+nearest retained peak, giving a flow-group map
+\begin{equation}
+G_k(x,y)=\sum_{b\in\mathcal{B}_k}\widetilde E_b(x,y).
+\label{eq:group}
+\end{equation}
+Each $G_k$ is thresholded by the larger of 10\% of its maximum and 60\% of its
+positive-value 65th percentile. One closing iteration uses an elliptical
+kernel of odd side
+$\max(3,\operatorname{round}(0.008\sqrt{W_g^2+H_g^2}))$ (5 grid pixels at the
+native resolution); connected components then produce candidates within that
+flow only. Components smaller than
+0.15\% of the full image area after scale correction are discarded.
+
+The direction grouping above is common to all four control configurations and
+is not itself isolated by the ablation. For candidate $R$ assigned to flow
+group $k$, the proposed local directional motion-coherence statistic is
+\begin{equation}
+P(R,k)=\frac{\sum_{(x,y)\in R}G_k(x,y)}
+{\sum_{(x,y)\in R}\sum_jG_j(x,y)+\epsilon}.
+\label{eq:purity}
+\end{equation}
+The complete configuration rejects candidates with $P(R,k)<0.60$; the
+no-purity control sets this threshold to zero. Retained candidates are merged
+only if their directed headings differ by at most 25\degree{} and either mask
+IoU is at least 0.25 or smaller-mask containment is at least 0.55. The heading
+reported for each output is the circular mean of its local grouped evidence.
+This direction-first construction permits crossing or opposing flows to
+overlap spatially while the purity test suppresses mixed fragments and
+parallel duplicates. Before quantitative matching, a shared residual-duplicate
+normalization repeats the compatibility check using 45\degree{}, mask IoU
+0.15, and smaller-mask containment 0.60. This fixed pass changed one of the
+188 scene--configuration outputs (the wide-sweep/no-purity control) and none of
+the 47 complete-configuration outputs; it is reported here because it is part
+of the executed evaluation path.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=.85\columnwidth]{direction_field.png}
+\caption{Direction field generated by the complete N1+N2 configuration.
+Arrow orientation denotes the dominant local traffic heading; arrows are
+shown only within retained direction-conditioned support.}
+\label{fig:directionfield}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Component provenance and role in the evaluated configuration.}
+\label{tab:origin}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.28\columnwidth}
+                >{\raggedright\arraybackslash}p{.17\columnwidth}
+                >{\raggedright\arraybackslash}p{.45\columnwidth}}
+\toprule
+\textbf{Component} & \textbf{Origin} & \textbf{Role/evidence} \\
+\midrule
+Vehicle detection and short association & Adapted & Shared unchanged by every ablation \\
+N1: width-aware directional sweep & Proposed & Recovers occupied-road support before region formation \\
+Smoothing, thresholding, morphology & Adapted & Converts each flow field into candidates \\
+Flow-wise peak grouping & Shared & Forms direction-specific candidates in every control \\
+N2: local directional purity & Proposed & Rejects locally mixed fragments and duplicates \\
+Components, duplicate merging, circular mean & Adapted & Constructs masks and directed headings \\
+Two-by-two control study & Evaluation & Varies width fraction and purity threshold \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results}\label{sec:results}
+
+\subsection{Experimental setup}\label{sec:protocol}
+The evaluation uses 47 fixed-camera UA-DETRAC sequences at
+$960\times540$ pixels~\cite{detrac}: 21 cloudy, 13 night, 4 rainy, and 9
+sunny scenes according to the official metadata. Direction-conditioned
+road-use polygons and line axes were stored in LabelMe JSON~\cite{labelme};
+Fig.~\ref{fig:annotation} shows the annotation and serialized geometry.
+These annotations serve only as ground truth for the present study.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{annotation_workflow_stacked.png}
+\caption{Annotation workflow: source frame, LabelMe road-use polygons and
+flow axes, and the corresponding serialized geometry. Only one polygon
+geometry set was retained, so spatial agreement between independent
+annotators could not be assessed.}
+\label{fig:annotation}
+\end{figure}
+
+Manual line endpoint order was inconsistent and could not support an oriented
+traffic metric. Direction sign was therefore reconstructed from official
+UA-DETRAC track identities. Consecutive bottom-centre points were assigned to
+a polygon only when exactly one polygon contained the point. For each
+contiguous within-polygon track segment, robust start and end locations were
+obtained from the median of its first and last 20\% of points. A segment was
+retained only with at least five points, a four-frame span, and two pixels of
+displacement; displacement weights were capped at 150 pixels. A polygon was
+given an oriented reference only when at least three valid track segments were
+available and their displacement-weighted circular resultant length was at
+least 0.80. This produced 85 high-confidence directed references. Thus a
+180\degree{} reversal is penalized rather than treated as the same axis.
+
+The 47 scenes form one evaluation corpus. No lane model is trained on these
+scenes and no scene-specific fitting is performed. The width and purity
+settings were selected during exploratory development and then held fixed for
+all reported scenes; there is no independent held-out test split. The reported
+intervals consequently characterize scene variation under this fixed
+configuration but do not include configuration-selection uncertainty.
+
+\subsection{Matching, metrics, and statistical analysis}
+Predicted and annotated masks are associated by Hungarian assignment that
+maximizes the complete region-IoU matrix. Assigned pairs with IoU below 0.05
+are rejected. Recall-aware IoU averages matched IoU over all annotated regions
+and assigns zero to unmatched annotations. Region precision, recall, and F1
+use the same explicitly coarse 0.05 correspondence threshold and are labeled
+F1@0.05. This threshold decides only whether two coarse motion-supported
+regions correspond; overlap quality is reported separately by recall-aware
+IoU. Region-count mean absolute error (MAE) is also reported separately.
+
+For each accepted pair that also has a high-confidence oriented reference,
+directed error is
+\begin{equation}
+e_\theta=\left|\left((\widehat\theta-\theta^{*}+180\degree{})
+\bmod360\degree{}\right)-180\degree{}\right|.
+\label{eq:directionerror}
+\end{equation}
+Unmatched or direction-unverified annotations are not assigned an artificial
+angular value; conditional mean error is therefore always accompanied by
+directed-reference coverage.
+
+The scene is the analysis unit and all controls are paired on the same $n=47$
+scenes. Because some sequences may share a camera location, the inferential
+statistics are treated as exploratory within-corpus summaries rather than as
+confirmatory evidence of camera-disjoint generalization. Mean differences use
+10,000 percentile scene-bootstrap samples (random seed 20260728)
+for 95\% confidence intervals (CIs). Shapiro--Wilk tests assess normality of
+paired differences. Because the principal differences are non-normal, the
+two-sided Wilcoxon signed-rank test, with null hypothesis of zero median paired
+difference, is primary. Paired $t$-tests are sensitivity checks. To account for
+multiplicity conservatively, Holm adjustment is applied over the ten paired
+comparisons calculated by the frozen development audit: submitted versus
+stabilized control (R-IoU); narrow versus wide support (R-IoU); purity off
+versus on (F1, directed error, and count error); purity versus a discarded
+persistence control (directed error, coverage, and R-IoU); and a discarded
+continuity control (count error and R-IoU). Only contrasts involving the two
+retained factors are interpreted as component evidence. Cohen's $d_z$ and
+matched rank-biserial correlation quantify effect magnitude.
+
+\subsection{Baselines and controlled studies}
+Four frozen configurations form a two-by-two control design: evidence-corridor
+width is either 0.16 (narrow trace) or 0.65 (vehicle-width sweep), and the local
+purity threshold is either 0 (disabled) or 0.60 (active). Detection,
+association, direction grouping, annotations, duplicate normalization, and
+matching are shared. The design therefore estimates the effects of width
+expansion and purity rejection without depending on one cumulative insertion
+order; it does not claim to disable the shared flow-grouping machinery.
+
+For learned-method context, the public Polar R-CNN ResNet-18 CULane checkpoint
+is run without CCTV fine-tuning on frames at 10, 30, 50, 70, and 90\% of every
+sequence. In-bounds normalized curve points are scaled to the annotation size
+and rasterized as open, anti-aliased two-pixel polylines; the five masks are
+unioned. Annotation polygons use closed two-pixel polylines, and the complete
+method's region boundary is a $3\times3$ morphological gradient. Euclidean
+distance transforms then give boundary precision, recall, and F1 at 10- and
+20-pixel tolerances. This conversion is not a native CULane benchmark.
+
+The official NMS-free configuration (confidence threshold 0.46,
+$800\times320$ input) is used from repository commit
+\texttt{7cc0c094 ebd18799 2ab475d9 3baf4a44 69ffdddc}. The checkpoint SHA-256,
+shown in eight-character groups, is \texttt{7c537ab1 dded83ea 9bace02d
+3b6f79d6 b44e36b2 768f4fe9 19a47996 a540dd05}.
+
+Scalability is studied in three controlled ways: cached-detection prefixes at
+25, 50, 75, and 100\% video length on a 12-scene activity-stratified panel;
+fresh detection after resizing actual frames to 0.50, 0.75, and 1.00 scale on
+low/medium/high-activity scenes; and association with mean detections per
+processed frame on all 47 scenes. This proxy describes observed vehicle
+activity, not queue occupancy or severe congestion. Weather groups use official
+metadata rather than visual reassignment.
+
+\subsection{Overall performance and two-factor controls}\label{sec:ablation}
+Increasing the corridor-width fraction from 0.16 to 0.65 increases \rone{} by
+0.201 without purity rejection (95\% CI [0.164, 0.242]) and by 0.193 with it
+([0.153, 0.236]). It also increases F1 by 0.123 and 0.124 in those two
+contexts. Activating the 0.60 purity threshold increases F1 by 0.177 with the
+narrow trace ([0.118, 0.240]) and by 0.178 with the wide sweep
+([0.124, 0.234]); the corresponding count-MAE reductions are 2.47 and 2.00
+regions. Purity rejection causes a small support-area trade-off: its R-IoU
+change is $-0.004$ under the narrow trace (CI [$-0.013$, 0]) and $-0.012$
+under the wide sweep ([$-0.026$, $-0.002$]). The near-equal effects across both
+contexts show that
+the conclusions do not depend on one cumulative ordering: width expansion
+primarily recovers spatial support, whereas purity rejection primarily improves
+region identity and count. The difference-in-differences interaction is 0.001
+for F1 (95\% CI [$-0.049$, 0.048]) and $-0.008$ for R-IoU
+([$-0.018$, $-0.001$]), indicating an approximately additive F1 effect and a
+small support trade-off.
+
+\begin{figure}[!b]
+\centering
+\begin{subfigure}[b]{\columnwidth}
+\centering
+\includegraphics[width=\linewidth]{lane_regions.png}
+\caption{extracted road-use regions}
+\end{subfigure}
+\begin{subfigure}[b]{\columnwidth}
+\centering
+\includegraphics[width=\linewidth]{combined_output.png}
+\caption{regions with directed headings}
+\end{subfigure}
+\caption{Representative output of the complete N1+N2 configuration on
+MVI\_40192. The panels show two direction-conditioned road-use regions and
+their estimated headings; aggregate claims are based on all 47 scenes.}
+\label{fig:output}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{ablation_barchart.png}
+\caption{Two-by-two control study on all 47 scenes. Narrow and wide denote
+0.16 and 0.65 of observed vehicle width; purity denotes thresholds 0 and 0.60.
+Whiskers are scene-bootstrap 95\% CIs; lower region-count MAE is better.}
+\label{fig:ablation}
+\end{figure}
+
+\begin{table*}[t]
+\centering
+\caption{Control-study means on all 47 scenes. Coverage is the macro scene
+mean; direction error is conditional on covered high-confidence references.}
+\label{tab:ablation}
+\scriptsize
+\setlength{\tabcolsep}{6.0pt}
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Configuration} & \textbf{Width} & \textbf{Purity} & \textbf{R-IoU} &
+\textbf{F1@0.05} & \textbf{Count MAE} & \textbf{Dir. coverage} & \textbf{Dir. error} \\
+\midrule
+Narrow trace & .16 & 0 & .381 & .541 & 3.79 & .856 & 5.93\degree{} \\
+Narrow + purity & .16 & .60 & .377 & .718 & 1.32 & .846 & 6.15\degree{} \\
+Wide sweep & .65 & 0 & .582 & .664 & 2.70 & .947 & 7.17\degree{} \\
+Complete configuration & .65 & .60 & .569 & .842 & .70 & .908 & 5.94\degree{} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+For the complete configuration, 0.908 is the unweighted mean of the 47
+scene-level coverage fractions; two scenes contain no retained directed
+reference and contribute zero to that macro mean. The pooled reference-level
+coverage is 79/85 (0.929). The 5.94\degree{} conditional error is the mean of
+45 scene-level errors for scenes with at least one covered reference; these
+different denominators are not combined into one score.
+
+For the primary narrow-to-wide R-IoU contrast, $d_z=1.45$, matched
+rank-biserial correlation is 1.00, and Holm-adjusted Wilcoxon
+$p=1.42\times10^{-13}$. For the wide-sweep-to-complete F1 contrast,
+$d_z=0.92$, rank-biserial correlation is 0.96, and adjusted
+$p=3.40\times10^{-5}$. For its count-MAE change, $d_z=-0.92$,
+rank-biserial correlation is $-0.98$, and adjusted
+$p=2.03\times10^{-5}$. The corresponding Shapiro--Wilk $p$-values are
+$1.32\times10^{-4}$, 0.00199, and $1.01\times10^{-4}$; hence the
+Wilcoxon test is primary. Holm-adjusted paired-$t$ sensitivity values are
+$4.53\times10^{-12}$, $7.64\times10^{-7}$, and
+$7.64\times10^{-7}$, respectively. Threshold sensitivity further gives
+complete-configuration region F1 values of 0.830, 0.806, and 0.664 at
+correspondence IoU thresholds 0.10, 0.25, and 0.50, respectively. Thus the
+region-identity result is not confined to the reported 0.05 threshold, while
+R-IoU remains the principal localization measure.
+
+\subsection{Quantitative learned-method context}\label{sec:learned}
+Table~\ref{tab:dl} reports the common-annotation cross-view stress test on all 47
+scenes. At 20 pixels, the complete motion-based configuration gives boundary
+F1 0.421 (95\% CI [0.378, 0.462]) and zero-shot Polar R-CNN gives 0.050
+([0.032, 0.069]). At 10 pixels the values are 0.234 ([0.203, 0.265]) and
+0.024 ([0.014, 0.036]). Thus, within this explicitly defined CCTV conversion,
+the complete N1+N2 configuration has mean boundary-F1 advantages of 0.371 at
+20 pixels and 0.210 at 10 pixels; the corresponding bootstrap CIs do not
+overlap. This supports stronger transfer to the present fixed-camera
+region-boundary target, not general superiority on lane detection.
+
+\begin{table}[t]
+\centering
+\caption{Common-annotation cross-view boundary stress test on all 47 CCTV
+scenes after a documented output conversion. Polar R-CNN uses its public
+CULane checkpoint zero-shot; complete N1+N2 uses fixed-camera video. P/R/F1
+are scene means, not native benchmark scores.}
+\label{tab:dl}
+\scriptsize
+\setlength{\tabcolsep}{2.1pt}
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{\textbf{10-pixel tolerance}} &
+\multicolumn{3}{c}{\textbf{20-pixel tolerance}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\textbf{Method} & \textbf{P} & \textbf{R} & \textbf{F1} &
+\textbf{P} & \textbf{R} & \textbf{F1} \\
+\midrule
+Polar R-CNN & .087 & .015 & .024 & .169 & .031 & .050 \\
+Complete N1+N2 & .253 & .228 & .234 & .444 & .415 & .421 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.92\textwidth]{cross_view_boundary_example.png}
+\caption{Representative same-scene counterpart to the all-47-scene results in
+Table~\ref{tab:dl} (MVI\_40213). Left: annotated road-use-region boundaries.
+Centre: zero-shot Polar R-CNN curves from its public vehicle-front CULane
+checkpoint. Right: boundaries from the complete N1+N2 fixed-camera
+configuration. In this scene the zero-shot curves are sparse under the CCTV
+view, whereas the motion-derived boundaries follow both annotated carriageways.
+The figure illustrates cross-view transfer and output mismatch; it does not
+imply failure on Polar R-CNN's native lane-curve task.}
+\label{fig:crossview}
+\end{figure*}
+
+These values should not be interpreted as a fair native-task ranking or as
+evidence of general superiority. Polar R-CNN
+receives single vehicle-front images and is supervised for thin painted
+curves, whereas the proposed method integrates fixed-camera video and outputs
+boundaries around observed road use. The common conversion measures cross-view
+transfer while preserving this task distinction.
+MRLL is closer in view and objective; it reports lane-centre F1 above 0.79,
+boundary F1 above 0.88, and 94\% direction accuracy on 45 surveillance
+videos~\cite{mrll}. These values remain external context because its adaptive
+learning protocol, annotations, and metric definitions are different. A fully
+supervised common-CCTV benchmark remains future work.
+
+\subsection{Weather and scalability}\label{sec:scale}
+\begin{table*}[t]
+\centering
+\caption{Complete-configuration results by official UA-DETRAC weather label.
+Brackets are scene-bootstrap 95\% CIs. Rainy estimates are descriptive because
+$n=4$.}
+\label{tab:weather}
+\scriptsize
+\setlength{\tabcolsep}{5.0pt}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Condition} & \textbf{$n$} & \textbf{R-IoU [95\% CI]} &
+\textbf{F1@0.05 [95\% CI]} & \textbf{Count MAE} &
+\textbf{Dir. coverage} & \textbf{Dir. error} \\
+\midrule
+Cloudy & 21 & .591 [.499,.674] & .840 [.761,.910] & .76 & .952 & 5.34\degree{} \\
+Night & 13 & .510 [.438,.584] & .851 [.769,.933] & .54 & .821 & 7.51\degree{} \\
+Rainy & 4 & .730 [.655,.780] & .875 [.625,1.000] & .50 & 1.000 & 4.24\degree{} \\
+Sunny & 9 & .532 [.398,.658] & .819 [.708,.926] & .89 & .889 & 6.02\degree{} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Mean region F1 ranges from 0.819 to 0.875 across the four observed labels.
+Night scenes have lower directed coverage and higher conditional angular
+error than cloudy scenes. Unequal group sizes and overlapping intervals do not
+support a general claim of weather invariance; in particular, four rainy
+scenes cannot establish rain robustness.
+
+\begin{table}[t]
+\centering
+\caption{Controlled video-length and fresh-detector resolution means.}
+\label{tab:scale}
+\scriptsize
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Control} & \textbf{Level} & \textbf{R-IoU} &
+\textbf{F1@.05} & \textbf{Dir. cov.} & \textbf{Dir. err.} & \textbf{MAE} \\
+\midrule
+\multirow{4}{*}{Video fraction}
+& .25 & .359 & .664 & .708 & 3.74\degree{} & .92 \\
+& .50 & .401 & .658 & .708 & 4.71\degree{} & .75 \\
+& .75 & .425 & .713 & .708 & 5.28\degree{} & .58 \\
+& 1.00 & .523 & .802 & .864 & 13.84\degree{} & .83 \\
+\midrule
+\multirow{3}{*}{Frame scale}
+& .50 & .336 & .667 & .833 & 5.89\degree{} & 1.33 \\
+& .75 & .345 & .667 & .833 & 5.89\degree{} & 1.33 \\
+& 1.00 & .343 & .667 & .833 & 5.60\degree{} & 1.33 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Increasing the available clip prefix from 25 to 100\% raises F1 from 0.664
+to 0.802 and directed coverage from 0.708 to 0.864 on the controlled panel,
+but conditional directed error also rises from 3.74\degree{} to
+13.84\degree{}. Because coverage changes simultaneously, this conditional-error
+increase may reflect newly covered difficult references rather than degradation
+on an identical reference set; not every intermediate increment is monotonic.
+In the separate
+fresh-detector pilot, frames were resized to $480\times270$, $720\times405$,
+and the native $960\times540$ before YOLO inference. F1, directed coverage,
+and count MAE are unchanged across these three scenes; R-IoU varies from 0.336
+to 0.345. This is a real detector-input experiment, but its three-scene scope
+does not establish dataset-wide resolution invariance.
+
+Across all 47 scenes, R-IoU is not monotonically associated with mean
+detections per processed frame (Spearman $\rho=-0.186$, $p=0.211$). This is an
+observed-vehicle-activity proxy, not a direct measure of stationary queues or
+heavy congestion. The high-activity group has a lower mean, but intervals
+overlap.
+For the 45 scenes with complete cached-stage timings, post-detection runtime
+is strongly associated with this activity proxy ($\rho=0.870$,
+$p=8.14\times10^{-15}$). These results describe sensitivity rather than
+invariance.
+
+\subsection{Runtime and storage}\label{sec:runtime}
+Timing was performed on an Intel Core i5-13500H system with 15.7~GB RAM and an
+NVIDIA RTX 3050 Laptop GPU with 4~GB memory. PyTorch 2.5.1+cu121 and CUDA were
+used. Table~\ref{tab:runtime} reports the 0.75-scale fresh-detector runs for
+the same low/medium/high-activity scenes used in the resolution pilot. YOLOv8n
+processed batches of 16 selected frames under the stated frame-skip policy;
+``source-video-equivalent throughput'' is total source frames divided by detector plus post-detection
+time. This definition includes fresh frame reading, resizing, vehicle
+detection, association, evidence construction, and output formation for the
+processed frames, but not file export or visualization.
+
+\begin{table}[t]
+\centering
+\caption{Fresh-detector timing at $720\times405$. Source-equivalent FPS uses
+all source frames; selected frames reflect the sampling policy.}
+\label{tab:runtime}
+\scriptsize
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Scene} & \textbf{Source} & \textbf{Selected} & \textbf{Det. s} & \textbf{Post s} &
+\textbf{Total s} & \textbf{Src-eq. FPS} \\
+\midrule
+MVI\_39051 & 1120 & 1120 & 18.64 & .54 & 19.18 & 58.4 \\
+MVI\_40192 & 2195 & 1098 & 18.74 & 4.25 & 22.99 & 95.5 \\
+MVI\_40793 & 1960 & 1960 & 33.65 & 3.79 & 37.44 & 52.3 \\
+\midrule
+Aggregate & 5275 & 4178 & 71.03 & 8.58 & 79.61 & 66.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The aggregate source-video-equivalent throughput is 66.3 fps; throughput over
+the 4,178 frames actually selected for detection is 52.5 fps. Neither value is
+claimed as an unskipped detector benchmark. The principal direction tensor contains $BHW r^2$ float32 values. For
+$B=12$, $W=960$, $H=540$, and $r=0.5$, this is 6,220,800 bytes (5.93~MiB).
+Additional masks and detector tensors are required; process-wide peak memory
+was not instrumented and is not inferred from this tensor size. Accumulation
+cost is linear in accepted motion segments and their rasterized length, while
+the fixed evidence field is $O(BHW)$.
+
+\subsection{Failure modes and operational criticality}\label{sec:criticality}
+Qualitative inspection identified an omitted region, the merger of three
+annotated regions into one, fragmentation into five regions, and a duplicate
+region.
+Congestion or overlapping evidence can bridge adjacent flows; sparse motion
+can omit a region. Camera motion, a changed pose, detector failure, and
+inactive lanes remain outside the supported assumptions.
+
+The intended use is offline traffic-configuration analysis with a human able
+to inspect retained evidence. The output is not validated for autonomous
+control, enforcement, wrong-way alerts, or unattended safety decisions. No
+wrong-way-detection performance is claimed because dedicated event data were
+not available.
+An operational implementation should preserve the camera identity and input
+interval, present the provisional map with supporting evidence, withhold an
+update when retained motion evidence is insufficient or detection is visibly
+unreliable, and invalidate accumulated
+evidence after camera movement. These actions define a safety boundary; they
+do not imply automatic recognition of every incorrect output.
+
+\begin{table}[!ht]
+\centering
+\caption{Operational action boundary supported by the present evidence.}
+\label{tab:operations}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.30\columnwidth}
+                >{\raggedright\arraybackslash}p{.60\columnwidth}}
+\toprule
+\textbf{Observed condition} & \textbf{Permitted interpretation/action} \\
+\midrule
+Repeated motion; fixed camera & Present provisional map and evidence for human review \\
+Insufficient motion evidence or visibly unreliable detection & Withhold update and request inspection \\
+Camera pose or scene changed & Invalidate evidence and reprocess a verified interval \\
+Unused physical lane & Mark unobserved; do not infer non-existence from absent motion \\
+Control, enforcement, safety action & Outside this study; require an independently validated system \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}\label{sec:discussion}
+The controlled results clarify the role of each proposed operation. N1 differs
+from dilation after segmentation because observed vehicle width is introduced
+while each displacement is still separated by circular direction, before any
+region exists. N2 differs from a global coherence threshold because each
+flow-specific candidate is tested against competing local directional
+evidence. The control study directly varies sweep width and the purity
+threshold; flow-wise peak grouping remains common to every setting. The
+measured effects are complementary, but the experiment does not claim that
+every shared processing operation was independently removed.
+
+The intended contribution is complementary to modern learned lane detectors.
+It addresses a distinct operating point: fixed-camera video, motion-supported
+image regions, no camera-specific lane labels, and an inspectable accumulation
+process. Learned vehicle-front methods remain more appropriate when the
+desired output is a painted 2-D curve or metric 3-D lane geometry. MRLL shows
+that adaptive learning can address a closer CCTV task when annotated or
+learned adaptation is available. The Polar R-CNN diagnostic measures
+zero-shot transfer under a common conversion, rather than native-benchmark
+performance or supervised CCTV learning.
+
+Several limitations remain. The annotation archive contains one retained
+polygon geometry set, so spatial inter-annotator IoU cannot be reported.
+Official tracks resolve direction sign but do not replace independent polygon
+annotation. Configuration settings were held fixed but were not assessed on a
+nested independent camera split. The dataset represents one benchmark and may
+contain shared-location correlation. Resolution sensitivity uses three scenes;
+weather groups are unequal, especially rain. Peak process memory was not
+instrumented. Finally, motion evidence cannot reveal an unused lane, and
+camera movement invalidates accumulated geometry. These limits preclude claims
+of camera invariance, universal weather robustness, real-time safety use, or
+automatic failure awareness.
+
+\section{Conclusion}\label{sec:conclusion}
+A fixed-camera method for directed traffic-flow and observed road-use inference
+has been presented. The proposed contribution couples vehicle-width
+direction-layered swept evidence with local directional-purity rejection after
+flow-wise candidate formation, with adapted stages identified separately. On
+47 UA-DETRAC scenes, the complete configuration obtains R-IoU 0.569,
+F1@0.05 0.842, region-count MAE 0.70, and 5.94\degree{} mean directed error
+across 45 covered scenes (pooled coverage 79/85). Factorial controls,
+confidence intervals, effect sizes, a common-annotation learned-method
+diagnostic, condition/scalability analyses, and operational limits define the
+supported interpretation: an interpretable lane-training-free baseline for
+offline fixed-camera analysis, complementary to learned lane-curve systems.
+\textbf{Future work} will add a second annotator for condition-stratified
+re-annotation, with inter-annotator polygon IoU and circular direction-angle
+agreement, camera-disjoint
+evaluation, broader resolution and camera-motion testing, and a shared
+supervised CCTV benchmark.
+
+\noindent\textbf{Abbreviations.} BEV: bird's-eye view; CCTV: closed-circuit
+television; CI: confidence interval; DL: deep learning; IoU:
+intersection-over-union; ITS: intelligent transportation systems; MAE: mean
+absolute error; N1: width-aware directional sweep; N2: local directional-purity
+rejection.
+
+\begingroup\small
+\begin{acknowledgements}
+The authors thank the Department of Artificial Intelligence and Data Science,
+Indian Institute of Information Technology Sri City, for computational
+resources. The creators of UA-DETRAC are acknowledged for making the traffic
+video and official tracking annotations available for research.
+\end{acknowledgements}
+
+\section*{Statements and Declarations}
+\noindent\textbf{Funding.} No funding was received for this work or manuscript.
+
+\noindent\textbf{Competing Interests.} The authors have no relevant financial
+or non-financial interests to disclose.
+
+\noindent\textbf{Ethics Approval.} Not applicable. This study uses a publicly
+available traffic-video benchmark and does not involve human participants or
+animals.
+
+\noindent\textbf{Consent to Participate.} Not applicable.
+
+\noindent\textbf{Data Availability.} UA-DETRAC is publicly available from its
+benchmark providers. The 47 annotation files, per-scene evaluation records,
+and analysis/configuration files are available from the corresponding author
+for peer-review verification and will be released publicly upon acceptance,
+subject to the dataset's redistribution terms.
+
+\noindent\textbf{Author Contributions.} \textbf{Vignesh Balamurugan M.B.}:
+conceptualization, methodology, software, validation, analysis, data curation,
+drafting, and visualization. \textbf{Manipriya Sankaranarayanan}: supervision
+and review/editing.
+\endgroup
+
+\begingroup
+\begin{thebibliography}{99}
+\scriptsize
+\setlength{\itemsep}{0pt}
+\setlength{\parsep}{0pt}
+
+\bibitem{sivaraman2013looking}
+Sivaraman, S., Trivedi, M.M.: Looking at vehicles on the road: a survey
+of vision-based vehicle detection, tracking, and behavior analysis. IEEE
+Trans. Intell. Transp. Syst. \textbf{14}(4), 1773--1795 (2013)
+
+\bibitem{buch2011review}
+Buch, N., Velastin, S.A., Orwell, J.: A review of computer vision
+techniques for the analysis of urban traffic. IEEE Trans. Intell. Transp.
+Syst. \textbf{12}(3), 920--939 (2011)
+
+\bibitem{lanenet}
+Neven, D., De~Brabandere, B., Proesmans, S., Van~Gool, L.: Towards
+end-to-end lane detection: an instance segmentation approach. In: Proc.
+IEEE Intelligent Vehicles Symposium, pp. 286--291 (2018)
+
+\bibitem{scnn}
+Pan, X., Shi, J., Luo, P., Wang, X., Tang, X.: Spatial as deep: spatial
+CNN for traffic scene understanding. In: Proc. AAAI Conf. Artif. Intell.,
+pp. 7276--7283 (2018)
+
+\bibitem{ultrafast}
+Qin, Z., Wang, H., Li, X.: Ultra fast structure-aware deep lane
+detection. In: Proc. ECCV, pp. 276--291 (2020)
+
+\bibitem{laneatt}
+Tabelini, L., Berriel, R., Paix\~{a}o, T.M., Badue, C., De~Souza, A.F.,
+Oliveira-Santos, T.: Keep your eyes on the lane: real-time
+attention-guided lane detection. In: Proc. IEEE/CVF CVPR, pp. 294--302
+(2021)
+
+\bibitem{lstr}
+Liu, R., Yuan, Z., Liu, T., Xiong, Z.: End-to-end lane shape prediction
+with transformers. In: Proc. IEEE/CVF WACV, pp. 3694--3702 (2021)
+
+\bibitem{condlanenet}
+Liu, L., Chen, X., Zhu, S., Tan, P.: CondLaneNet: a top-to-down lane
+detection framework based on conditional convolution. In: Proc. IEEE/CVF
+ICCV, pp. 3773--3782 (2021)
+
+\bibitem{clrnet}
+Zheng, T., Fang, Y., Zhang, Y., Huang, W., Yang, X., Yan, S.: CLRNet:
+cross layer refinement network for lane detection. In: Proc. IEEE/CVF
+CVPR, pp. 898--907 (2022)
+
+\bibitem{srlane}
+Chen, C., Liu, J., Zhou, C., Tang, J., Wu, G.: Sketch and refine: towards
+fast and accurate lane detection. Proc. AAAI Conf. Artif. Intell.
+\textbf{38}(2), 1001--1009 (2024). https://doi.org/10.1609/aaai.v38i2.27860
+
+\bibitem{lane2seq}
+Zhou, K., et al.: Lane2Seq: towards unified lane detection via sequence
+generation. In: Proc. IEEE/CVF CVPR, pp. 16944--16953 (2024)
+
+\bibitem{clrernet}
+Honda, H., Uchida, Y.: CLRerNet: improving confidence of lane detection
+with LaneIoU. In: Proc. IEEE/CVF WACV, pp. 1176--1185 (2024)
+
+\bibitem{polarrcnn}
+Wang, S., Liu, J., Cao, X., Song, Z., Sun, K.: Polar R-CNN: end-to-end
+lane detection with fewer anchors. IEEE Trans. Intell. Transp. Syst.
+\textbf{26}(9), 13967--13979 (2025).
+https://doi.org/10.1109/TITS.2025.3564979
+
+\bibitem{persformer}
+Chen, L., et al.: PersFormer: 3D lane detection via perspective
+transformer and the OpenLane benchmark. In: Proc. ECCV, pp. 550--567
+(2022)
+
+\bibitem{bevlane}
+Wang, R., et al.: BEV-LaneDet: an efficient 3D lane detection based on
+virtual camera via key-points. In: Proc. IEEE/CVF CVPR, pp. 1002--1011
+(2023)
+
+\bibitem{lanecpp}
+Pittner, M., Janai, J., Condurache, A.P.: LaneCPP: continuous 3D lane
+detection using physical priors. In: Proc. IEEE/CVF CVPR,
+pp. 10639--10648 (2024)
+
+\bibitem{glane3d}
+Ozturk, H.I., Kalfaoglu, M.E., Kilinc, O.: GLane3D: detecting lanes with
+graph of 3D keypoints. In: Proc. IEEE/CVF CVPR, pp. 27508--27518 (2025)
+
+\bibitem{remannet}
+Hong, C., Li, B.: ReManNet: a Riemannian manifold network for monocular
+3D lane detection. In: Proc. IEEE/CVF CVPR, pp. 33046--33056 (2026)
+
+\bibitem{vstc}
+Zhang, Z., Li, M., Huang, K., Tan, T.: Robust lane detection from
+continuous driving scenes using spatio-temporal vehicle clustering. IEEE
+Trans. Veh. Technol. \textbf{66}(1), 223--237 (2017)
+
+\bibitem{rsmap}
+Kim, J., Lee, M.: Road lane detection using road score map and active
+contour model. J. KIISE Softw. Appl. \textbf{40}(3), 187--195 (2013)
+
+\bibitem{mrll}
+Qiu, M., Christopher, L., Chien, S.Y.-P., Chen, Y.: Intelligent highway
+adaptive lane learning system in multiple ROIs of surveillance camera
+video. IEEE Trans. Intell. Transp. Syst. \textbf{25}(8), 8591--8601
+(2024). https://doi.org/10.1109/TITS.2024.3358732
+
+\bibitem{dong2026}
+Dong, X., Tang, T., Dong, Y., Zhao, X.: Research on boarding strategy
+optimization using multi-agent reinforcement learning based on
+spatio-temporal graph attention. Simul. Model. Pract. Theory \textbf{150},
+103296 (2026). https://doi.org/10.1016/j.simpat.2026.103296
+
+\bibitem{trailtr}
+Hubbertz, M., Colling, P., Han, Q., Meisen, T.: Inferring driving maps by
+deep learning-based trail map extraction. In: Proc. IEEE/CVF CVPR Workshops,
+pp. 2450--2459 (2025)
+
+\bibitem{yolov8}
+Jocher, G., Chaurasia, A., Qiu, J.: Ultralytics YOLOv8 (2023).
+\url{https://github.com/ultralytics/ultralytics}
+
+\bibitem{detrac}
+Wen, L., Du, D., Cai, Z., Lei, Z., Chang, M.-C., Qi, H., Lim, J., Yang,
+M.-H., Lyu, S.: UA-DETRAC: a new benchmark and protocol for multi-object
+detection and tracking. Comput. Vis. Image Understand. \textbf{193},
+102907 (2020)
+
+\bibitem{labelme}
+Russell, B.C., Torralba, A., Murphy, K.P., Freeman, W.T.: LabelMe: a
+database and web-based tool for image annotation. Int. J. Comput. Vis.
+\textbf{77}(1--3), 157--173 (2008)
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

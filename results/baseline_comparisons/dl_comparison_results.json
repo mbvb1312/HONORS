@@ -1,0 +1,1160 @@
+{
+  "experiment": "DL vs STRIDE cross-paradigm comparison",
+  "num_scenes": 47,
+  "models": [
+    "Ultra-Fast",
+    "LaneATT",
+    "CLRNet"
+  ],
+  "results": {
+    "Ultra-Fast": {
+      "mean_iou": 0.0,
+      "max_iou": 0.0,
+      "detection_rate": 0.0,
+      "per_scene": {
+        "MVI_20011": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 3,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_20034": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_20051": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39051": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39271": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39361": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39371": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39401": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 3,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39501": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 3,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39781": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39821": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39851": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 1,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39861": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39931": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 3,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40141": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40152": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40161": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40162": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40171": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40172": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40181": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40191": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40192": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40201": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40204": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40211": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40212": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40213": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40241": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40243": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40244": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40711": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 3,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40714": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 4,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40742": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40751": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 3,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40752": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 3,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40761": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 3,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40793": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40863": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 1,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40962": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40963": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40991": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40992": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_41063": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_63521": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_63552": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_63563": {
+          "model": "Ultra-Fast",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        }
+      }
+    },
+    "LaneATT": {
+      "mean_iou": 0.0,
+      "max_iou": 0.0,
+      "detection_rate": 0.0,
+      "per_scene": {
+        "MVI_20011": {
+          "model": "LaneATT",
+          "gt_lane_count": 3,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_20034": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_20051": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39051": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39271": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39361": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39371": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39401": {
+          "model": "LaneATT",
+          "gt_lane_count": 3,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39501": {
+          "model": "LaneATT",
+          "gt_lane_count": 3,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39781": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39821": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39851": {
+          "model": "LaneATT",
+          "gt_lane_count": 1,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39861": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39931": {
+          "model": "LaneATT",
+          "gt_lane_count": 3,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40141": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40152": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40161": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40162": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40171": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40172": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40181": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40191": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40192": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40201": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40204": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40211": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40212": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40213": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40241": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40243": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40244": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40711": {
+          "model": "LaneATT",
+          "gt_lane_count": 3,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40714": {
+          "model": "LaneATT",
+          "gt_lane_count": 4,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40742": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40751": {
+          "model": "LaneATT",
+          "gt_lane_count": 3,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40752": {
+          "model": "LaneATT",
+          "gt_lane_count": 3,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40761": {
+          "model": "LaneATT",
+          "gt_lane_count": 3,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40793": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40863": {
+          "model": "LaneATT",
+          "gt_lane_count": 1,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40962": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40963": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40991": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40992": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_41063": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_63521": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_63552": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_63563": {
+          "model": "LaneATT",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        }
+      }
+    },
+    "CLRNet": {
+      "mean_iou": 0.0,
+      "max_iou": 0.0,
+      "detection_rate": 0.0,
+      "per_scene": {
+        "MVI_20011": {
+          "model": "CLRNet",
+          "gt_lane_count": 3,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_20034": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_20051": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39051": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39271": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39361": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39371": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39401": {
+          "model": "CLRNet",
+          "gt_lane_count": 3,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39501": {
+          "model": "CLRNet",
+          "gt_lane_count": 3,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39781": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39821": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39851": {
+          "model": "CLRNet",
+          "gt_lane_count": 1,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39861": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_39931": {
+          "model": "CLRNet",
+          "gt_lane_count": 3,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40141": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40152": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40161": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40162": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40171": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40172": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40181": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40191": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40192": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40201": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40204": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40211": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40212": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40213": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40241": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40243": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40244": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40711": {
+          "model": "CLRNet",
+          "gt_lane_count": 3,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40714": {
+          "model": "CLRNet",
+          "gt_lane_count": 4,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40742": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40751": {
+          "model": "CLRNet",
+          "gt_lane_count": 3,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40752": {
+          "model": "CLRNet",
+          "gt_lane_count": 3,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40761": {
+          "model": "CLRNet",
+          "gt_lane_count": 3,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40793": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40863": {
+          "model": "CLRNet",
+          "gt_lane_count": 1,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40962": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40963": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40991": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_40992": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_41063": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_63521": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_63552": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        },
+        "MVI_63563": {
+          "model": "CLRNet",
+          "gt_lane_count": 2,
+          "predicted_lane_count": 0,
+          "lane_count_correct": false,
+          "mean_region_iou": 0.0,
+          "direction_error": Infinity
+        }
+      }
+    }
+  }
+}

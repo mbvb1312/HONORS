@@ -1,0 +1,189 @@
+{
+  "scope": "Three-scene density-stratified end-to-end pilot. Real source frames are resized before fresh YOLO detection.",
+  "selection": {
+    "scenes": [
+      "MVI_39051",
+      "MVI_40793",
+      "MVI_40192"
+    ],
+    "rationale": "low, medium, and high native detection density"
+  },
+  "scales": {
+    "0.50": {
+      "mean_region_iou": {
+        "mean": 0.45436666666666675,
+        "min": 0.3703,
+        "max": 0.5724
+      },
+      "region_f1": {
+        "mean": 0.7111333333333333,
+        "min": 0.6667,
+        "max": 0.8
+      },
+      "directed_direction_coverage": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "mean_direction_error_directed_deg": {
+        "mean": 5.963333333333334,
+        "min": 3.33,
+        "max": 9.77
+      },
+      "lane_count_error": {
+        "mean": 1.3333333333333333,
+        "min": 1.0,
+        "max": 2.0
+      },
+      "mean_detections_per_processed_frame": {
+        "mean": 11.400622653432956,
+        "min": 2.825,
+        "max": 19.87431693989071
+      }
+    },
+    "0.75": {
+      "mean_region_iou": {
+        "mean": 0.4663,
+        "min": 0.379,
+        "max": 0.5991
+      },
+      "region_f1": {
+        "mean": 0.7778,
+        "min": 0.6667,
+        "max": 1.0
+      },
+      "directed_direction_coverage": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "mean_direction_error_directed_deg": {
+        "mean": 5.826666666666667,
+        "min": 3.23,
+        "max": 9.67
+      },
+      "lane_count_error": {
+        "mean": 1.0,
+        "min": 0.0,
+        "max": 2.0
+      },
+      "mean_detections_per_processed_frame": {
+        "mean": 11.530725081471568,
+        "min": 2.8633928571428573,
+        "max": 20.12112932604736
+      }
+    },
+    "1.00": {
+      "mean_region_iou": {
+        "mean": 0.4640666666666666,
+        "min": 0.3731,
+        "max": 0.6001
+      },
+      "region_f1": {
+        "mean": 0.7778,
+        "min": 0.6667,
+        "max": 1.0
+      },
+      "directed_direction_coverage": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "mean_direction_error_directed_deg": {
+        "mean": 5.613333333333333,
+        "min": 3.33,
+        "max": 9.27
+      },
+      "lane_count_error": {
+        "mean": 1.0,
+        "min": 0.0,
+        "max": 2.0
+      },
+      "mean_detections_per_processed_frame": {
+        "mean": 11.678269085411943,
+        "min": 2.875,
+        "max": 20.38888888888889
+      }
+    }
+  },
+  "per_scene": {
+    "MVI_39051": {
+      "0.50": {
+        "mean_region_iou": 0.3703,
+        "region_f1": 0.6667,
+        "directed_direction_coverage": 1.0,
+        "mean_direction_error_directed_deg": 9.77,
+        "lane_count_error": 1,
+        "mean_detections_per_processed_frame": 2.825
+      },
+      "0.75": {
+        "mean_region_iou": 0.379,
+        "region_f1": 0.6667,
+        "directed_direction_coverage": 1.0,
+        "mean_direction_error_directed_deg": 9.67,
+        "lane_count_error": 1,
+        "mean_detections_per_processed_frame": 2.8633928571428573
+      },
+      "1.00": {
+        "mean_region_iou": 0.3731,
+        "region_f1": 0.6667,
+        "directed_direction_coverage": 1.0,
+        "mean_direction_error_directed_deg": 9.27,
+        "lane_count_error": 1,
+        "mean_detections_per_processed_frame": 2.875
+      }
+    },
+    "MVI_40793": {
+      "0.50": {
+        "mean_region_iou": 0.5724,
+        "region_f1": 0.8,
+        "directed_direction_coverage": 1.0,
+        "mean_direction_error_directed_deg": 4.79,
+        "lane_count_error": 1,
+        "mean_detections_per_processed_frame": 11.502551020408163
+      },
+      "0.75": {
+        "mean_region_iou": 0.5991,
+        "region_f1": 1.0,
+        "directed_direction_coverage": 1.0,
+        "mean_direction_error_directed_deg": 4.58,
+        "lane_count_error": 0,
+        "mean_detections_per_processed_frame": 11.60765306122449
+      },
+      "1.00": {
+        "mean_region_iou": 0.6001,
+        "region_f1": 1.0,
+        "directed_direction_coverage": 1.0,
+        "mean_direction_error_directed_deg": 4.24,
+        "lane_count_error": 0,
+        "mean_detections_per_processed_frame": 11.770918367346939
+      }
+    },
+    "MVI_40192": {
+      "0.50": {
+        "mean_region_iou": 0.4204,
+        "region_f1": 0.6667,
+        "directed_direction_coverage": 1.0,
+        "mean_direction_error_directed_deg": 3.33,
+        "lane_count_error": 2,
+        "mean_detections_per_processed_frame": 19.87431693989071
+      },
+      "0.75": {
+        "mean_region_iou": 0.4208,
+        "region_f1": 0.6667,
+        "directed_direction_coverage": 1.0,
+        "mean_direction_error_directed_deg": 3.23,
+        "lane_count_error": 2,
+        "mean_detections_per_processed_frame": 20.12112932604736
+      },
+      "1.00": {
+        "mean_region_iou": 0.419,
+        "region_f1": 0.6667,
+        "directed_direction_coverage": 1.0,
+        "mean_direction_error_directed_deg": 3.33,
+        "lane_count_error": 2,
+        "mean_detections_per_processed_frame": 20.38888888888889
+      }
+    }
+  }
+}

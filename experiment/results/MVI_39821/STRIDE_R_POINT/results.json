@@ -1,0 +1,230 @@
+{
+  "method": "STRIDE_R_POINT",
+  "lane_count": 7,
+  "lanes": [
+    {
+      "lane_id": 0,
+      "centroid": [
+        219.29012345679013,
+        137.220987654321
+      ],
+      "bbox": [
+        192,
+        116,
+        52,
+        44
+      ],
+      "area": 1620,
+      "direction_angle": 28.0,
+      "direction_vector": [
+        0.8826052530811331,
+        0.47011484472795456
+      ],
+      "cardinal_direction": "RIGHT",
+      "coherence": 0.941,
+      "confidence": 0.941,
+      "region_label": 1
+    },
+    {
+      "lane_id": 1,
+      "centroid": [
+        612.4649446494465,
+        345.2479704797048
+      ],
+      "bbox": [
+        278,
+        146,
+        644,
+        394
+      ],
+      "area": 86720,
+      "direction_angle": 26.2,
+      "direction_vector": [
+        0.8974078009673048,
+        0.4412020384846679
+      ],
+      "cardinal_direction": "RIGHT",
+      "coherence": 0.984,
+      "confidence": 0.984,
+      "region_label": 2
+    },
+    {
+      "lane_id": 2,
+      "centroid": [
+        627.3225108225108,
+        144.47402597402598
+      ],
+      "bbox": [
+        610,
+        126,
+        34,
+        38
+      ],
+      "area": 924,
+      "direction_angle": 16.2,
+      "direction_vector": [
+        0.9601421808116233,
+        0.27951206168303383
+      ],
+      "cardinal_direction": "RIGHT",
+      "coherence": 0.489,
+      "confidence": 0.489,
+      "region_label": 3
+    },
+    {
+      "lane_id": 3,
+      "centroid": [
+        664.6370212765958,
+        197.74283687943262
+      ],
+      "bbox": [
+        336,
+        116,
+        594,
+        168
+      ],
+      "area": 28200,
+      "direction_angle": 194.0,
+      "direction_vector": [
+        -0.9704892002601982,
+        -0.24114458770273245
+      ],
+      "cardinal_direction": "LEFT",
+      "coherence": 0.901,
+      "confidence": 0.901,
+      "region_label": 4
+    },
+    {
+      "lane_id": 4,
+      "centroid": [
+        809.5860033726813,
+        173.68381112984824
+      ],
+      "bbox": [
+        778,
+        146,
+        64,
+        52
+      ],
+      "area": 2372,
+      "direction_angle": 188.9,
+      "direction_vector": [
+        -0.9880562924728479,
+        -0.15409335775694596
+      ],
+      "cardinal_direction": "LEFT",
+      "coherence": 0.486,
+      "confidence": 0.486,
+      "region_label": 5
+    },
+    {
+      "lane_id": 5,
+      "centroid": [
+        839.6873303167421,
+        179.28190045248869
+      ],
+      "bbox": [
+        778,
+        144,
+        130,
+        68
+      ],
+      "area": 4420,
+      "direction_angle": 10.0,
+      "direction_vector": [
+        0.9849432426423006,
+        0.17287801703302294
+      ],
+      "cardinal_direction": "RIGHT",
+      "coherence": 0.516,
+      "confidence": 0.516,
+      "region_label": 6
+    },
+    {
+      "lane_id": 6,
+      "centroid": [
+        888.1100278551532,
+        187.30222841225626
+      ],
+      "bbox": [
+        866,
+        164,
+        42,
+        46
+      ],
+      "area": 1436,
+      "direction_angle": 183.8,
+      "direction_vector": [
+        -0.9977505908444599,
+        -0.06703550156097232
+      ],
+      "cardinal_direction": "LEFT",
+      "coherence": 0.492,
+      "confidence": 0.492,
+      "region_label": 7
+    }
+  ],
+  "operational_lanes": [],
+  "total_displacements": 7096,
+  "global_confidence": 0.4392,
+  "insufficient_data": false,
+  "abstain": true,
+  "reliability": {
+    "status": "unstable",
+    "score": 0.4392,
+    "valid_windows": 6,
+    "pair_count": 15,
+    "spatial_consensus": 0.2356,
+    "direction_consensus": 0.6058,
+    "segments_per_window": [
+      250,
+      250,
+      250,
+      250,
+      250,
+      250
+    ]
+  },
+  "direction_groups": [
+    {
+      "angle_deg": 25.7,
+      "bins": [
+        0,
+        1,
+        2,
+        3,
+        10,
+        11
+      ]
+    },
+    {
+      "angle_deg": 195.2,
+      "bins": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  ],
+  "video_info": {
+    "width": 960,
+    "height": 540,
+    "fps": 25.0,
+    "total_frames": 880,
+    "duration_s": 35.2
+  },
+  "timestamp": "2026-07-28T22:30:05.599922",
+  "parameters": {
+    "evidence_scale": 0.5,
+    "direction_bins": 12,
+    "swept_width_fraction": 0.16,
+    "flow_sigma": 4.130450943904309,
+    "min_direction_purity": 0.0,
+    "window_target_segments": 250,
+    "window_min_segments": 80,
+    "reliability_threshold": 0.5
+  }
+}

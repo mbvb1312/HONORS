@@ -1,0 +1,30 @@
+{
+  "scene": "MVI_40181",
+  "source": "official UA-DETRAC tracked bounding boxes",
+  "method": "robust first-to-last bottom-centre displacement for contiguous track segments uniquely contained by each annotated lane polygon",
+  "xml_path": "C:\\never ever give up\\PAPER\\archive (1)\\DETRAC-Train-Annotations-XML\\DETRAC-Train-Annotations-XML\\MVI_40181.xml",
+  "track_count": 86,
+  "ambiguous_or_outside_track_points": 1107,
+  "lanes": {
+    "1": {
+      "angle_deg": 32.734,
+      "track_segments": 39,
+      "resultant_length": 0.9828,
+      "line_comparison": {
+        "labelme_a_to_b_angle_deg": 21.419,
+        "direct_error_deg": 11.315,
+        "flipped_error_deg": 168.685
+      }
+    },
+    "2": {
+      "angle_deg": 192.198,
+      "track_segments": 47,
+      "resultant_length": 0.9995,
+      "line_comparison": {
+        "labelme_a_to_b_angle_deg": 8.447,
+        "direct_error_deg": 176.248,
+        "flipped_error_deg": 3.752
+      }
+    }
+  }
+}

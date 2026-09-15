@@ -1,0 +1,65 @@
+{
+  "method": "STRIDE_RD-Pro",
+  "timestamp": "2026-04-19T06:07:14.807783",
+  "lane_count": 1,
+  "lanes": [
+    {
+      "lane_id": 0,
+      "centroid": [
+        471.40431319215077,
+        143.22181967793918
+      ],
+      "bbox": [
+        0,
+        85,
+        959,
+        110
+      ],
+      "area": 87499,
+      "direction_angle": 178.3,
+      "direction_vector": [
+        -0.9995756101596281,
+        0.02913073246602463
+      ],
+      "cardinal_direction": "LEFT",
+      "coherence": 0.684,
+      "confidence": 0.684,
+      "region_label": 1
+    }
+  ],
+  "total_displacements": 5753,
+  "global_confidence": 0.698,
+  "insufficient_data": false,
+  "vmm_params": {
+    "K": 1,
+    "means_deg": [
+      178.6
+    ],
+    "kappas": [
+      3.0
+    ],
+    "mixing_weights": [
+      1.0
+    ]
+  },
+  "video_info": {
+    "width": 960,
+    "height": 540,
+    "fps": 25.0,
+    "total_frames": 2030,
+    "duration_s": 81.2
+  },
+  "parameters": {
+    "density_thresh": 0.1,
+    "coherence_thresh": 0.35,
+    "heatmap_sigma": 16,
+    "dir_sigma": 13,
+    "guided_r": 8,
+    "guided_eps": 0.01,
+    "temporal_decay": 1.0,
+    "speed_sigma": 5.0,
+    "vdr_threshold": 0.35,
+    "min_group_fraction": 0.05,
+    "global_confidence_threshold": 0.3
+  }
+}

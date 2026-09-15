@@ -1,0 +1,85 @@
+{
+  "decision_rule": {
+    "prediction_outputs_must_be_unchanged": true,
+    "matched_accepted_scene_count": 40,
+    "minimum_severe_failures_rejected": 5,
+    "minimum_auroc": 0.7179,
+    "maximum_mean_check_runtime_seconds": 0.1
+  },
+  "baseline": {
+    "scene_count": 47,
+    "auroc": 0.7178571428571429,
+    "average_precision": 0.33985871271585555,
+    "matched_coverage": {
+      "accepted": 40,
+      "rejected": 7,
+      "coverage": 0.851063829787234,
+      "severe_failures": 7,
+      "severe_failures_rejected": 4,
+      "rejected_scenes": [
+        "MVI_40141",
+        "MVI_39861",
+        "MVI_39361",
+        "MVI_40152",
+        "MVI_40711",
+        "MVI_40714",
+        "MVI_39781"
+      ],
+      "rejected_severe_scenes": [
+        "MVI_40141",
+        "MVI_39861",
+        "MVI_39361",
+        "MVI_40152"
+      ],
+      "accepted_mean_iou": 0.5889708333333333
+    },
+    "score_iou_spearman": {
+      "rho": 0.4039084181313599,
+      "p": 0.0048694125950325485
+    }
+  },
+  "optional": {
+    "scene_count": 47,
+    "auroc": 0.95,
+    "average_precision": 0.8394357743097239,
+    "matched_coverage": {
+      "accepted": 40,
+      "rejected": 7,
+      "coverage": 0.851063829787234,
+      "severe_failures": 7,
+      "severe_failures_rejected": 5,
+      "rejected_scenes": [
+        "MVI_40761",
+        "MVI_39781",
+        "MVI_40742",
+        "MVI_39501",
+        "MVI_40152",
+        "MVI_40863",
+        "MVI_40141"
+      ],
+      "rejected_severe_scenes": [
+        "MVI_40761",
+        "MVI_39501",
+        "MVI_40152",
+        "MVI_40863",
+        "MVI_40141"
+      ],
+      "accepted_mean_iou": 0.5995916666666667
+    },
+    "score_iou_spearman": {
+      "rho": 0.726295097132285,
+      "p": 7.54786176830685e-09
+    },
+    "mean_check_runtime_seconds": 0.021568893617021277
+  },
+  "auroc_delta_bootstrap": {
+    "mean_delta": 0.23259997978143296,
+    "ci95": [
+      -0.010833333333333327,
+      0.5081300813008129
+    ],
+    "iterations_retained": 9998
+  },
+  "prediction_differences": [],
+  "keep_optional_component": true
+}

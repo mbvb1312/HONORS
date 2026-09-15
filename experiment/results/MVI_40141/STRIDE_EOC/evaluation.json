@@ -1,0 +1,63 @@
+{
+  "architecture": "STRIDE_EOC",
+  "timestamp": "2026-07-29T04:37:23.181862",
+  "gt_lane_count": 2,
+  "predicted_lane_count": 0,
+  "pre_merge_lane_count": 0,
+  "lanes_merged": 0,
+  "lane_count_correct": false,
+  "lane_count_error": 2,
+  "lane_matches": [],
+  "matched_lane_count": 0,
+  "region_precision": 0.0,
+  "region_recall": 0.0,
+  "region_f1": 0.0,
+  "direction_coverage": 0.0,
+  "directed_direction_coverage": 0.0,
+  "mean_direction_error_deg": Infinity,
+  "mean_direction_error_undirected_deg": Infinity,
+  "mean_direction_error_directed_deg": Infinity,
+  "directed_direction_source": "official UA-DETRAC track bottom-centre motion",
+  "max_direction_error_deg": Infinity,
+  "mean_region_iou": 0.0,
+  "mean_region_iou_recall_aware": 0.0,
+  "mean_region_iou_precision_aware": 0.0,
+  "mean_region_iou_symmetric": 0.0,
+  "mean_region_iou_matched": 0.0,
+  "roi_error": 1.0,
+  "mask_source": "bbox fallback",
+  "global_confidence": 0.0,
+  "reliability": {
+    "status": "insufficient_evidence",
+    "score": 0.0,
+    "valid_windows": 6,
+    "spatial_explanation": 0.0,
+    "directional_explanation": 0.0,
+    "baseline_temporal_consensus": 0.4879,
+    "region_confidence": 0.0,
+    "check_runtime_seconds": 4e-06,
+    "note": "Optional score; not a lane-inference accuracy metric."
+  },
+  "abstain": true,
+  "runtime": {
+    "end_to_end_seconds": 16.0156,
+    "processed_fps": 99.903,
+    "yolo_seconds": 0.0,
+    "detection_cache_hit": true
+  },
+  "traffic_evidence": {
+    "mean_detections_per_processed_frame": 19.8969,
+    "max_detections_per_processed_frame": 32,
+    "processed_detection_frames": 1600,
+    "valid_displacements": 10905
+  },
+  "video_info": {
+    "width": 960,
+    "height": 540,
+    "fps": 25.0,
+    "total_frames": 1600,
+    "duration_s": 64.0
+  },
+  "minimum_match_iou": 0.05,
+  "note": "Recall-aware IoU assigns zero to unmatched GT lanes. Undirected error uses the LabelMe flow axis. Directed error uses high-confidence motion derived from official UA-DETRAC tracks."
+}

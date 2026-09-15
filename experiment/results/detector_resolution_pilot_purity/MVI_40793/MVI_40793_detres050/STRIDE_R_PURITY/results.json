@@ -1,0 +1,109 @@
+{
+  "method": "STRIDE_R_PURITY",
+  "lane_count": 1,
+  "lanes": [
+    {
+      "lane_id": 0,
+      "centroid": [
+        276.6191922259338,
+        196.54737321591253
+      ],
+      "bbox": [
+        18,
+        66,
+        456,
+        204
+      ],
+      "area": 52688,
+      "direction_angle": 335.1,
+      "direction_vector": [
+        0.9068863521270917,
+        -0.4213753010388917
+      ],
+      "cardinal_direction": "RIGHT",
+      "coherence": 0.837,
+      "confidence": 0.835,
+      "direction_purity": 0.837,
+      "temporal_persistence": 0.833,
+      "persistence_overlap": 0.528,
+      "region_label": 1
+    }
+  ],
+  "operational_lanes": [],
+  "total_displacements": 13815,
+  "global_confidence": 0.4778,
+  "insufficient_data": false,
+  "abstain": true,
+  "reliability": {
+    "status": "unstable",
+    "score": 0.4778,
+    "valid_windows": 6,
+    "pair_count": 15,
+    "spatial_consensus": 0.3837,
+    "direction_consensus": 0.5548,
+    "segments_per_window": [
+      250,
+      250,
+      250,
+      250,
+      250,
+      250
+    ]
+  },
+  "direction_groups": [
+    {
+      "angle_deg": 157.9,
+      "bins": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "angle_deg": 334.5,
+      "bins": [
+        0,
+        1,
+        9,
+        10,
+        11
+      ]
+    }
+  ],
+  "video_info": {
+    "width": 480,
+    "height": 270,
+    "fps": 25.0,
+    "total_frames": 1960,
+    "duration_s": 78.4
+  },
+  "runtime": {
+    "end_to_end_seconds": 2.4793,
+    "processed_fps": 790.535,
+    "yolo_seconds": 0.0,
+    "detection_cache_hit": true
+  },
+  "traffic_evidence": {
+    "mean_detections_per_processed_frame": 11.5026,
+    "max_detections_per_processed_frame": 25,
+    "processed_detection_frames": 1960,
+    "valid_displacements": 13815
+  },
+  "timestamp": "2026-07-29T14:13:47.183865",
+  "parameters": {
+    "evidence_scale": 0.5,
+    "direction_bins": 12,
+    "swept_width_fraction": 0.65,
+    "flow_sigma": 2.0652254719521546,
+    "min_direction_purity": 0.6,
+    "min_temporal_persistence": 0.25,
+    "use_persistence_filter": false,
+    "window_target_segments": 250,
+    "window_min_segments": 80,
+    "reliability_threshold": 0.5
+  }
+}

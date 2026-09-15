@@ -1,0 +1,103 @@
+{
+  "scope": "Zero-shot cross-view diagnostic on 47 fixed-camera scenes. Polar R-CNN uses its published CULane ResNet-18 checkpoint; no CCTV fine-tuning is performed.",
+  "important_limitation": "Polar R-CNN predicts painted lane curves from individual in-car images; STRIDE predicts observed road-use region boundaries from fixed-camera video. This shared boundary diagnostic is not a replacement for either method's native benchmark metric.",
+  "device": "cuda",
+  "scene_count": 47,
+  "sample_fractions": [
+    0.1,
+    0.3,
+    0.5,
+    0.7,
+    0.9
+  ],
+  "metrics": {
+    "polar_precision_at_10px": {
+      "mean": 0.08701659905414086,
+      "ci95": [
+        0.05260140364271913,
+        0.12760857571738218
+      ]
+    },
+    "polar_recall_at_10px": {
+      "mean": 0.014682681913687592,
+      "ci95": [
+        0.008315669259330657,
+        0.022543660579162173
+      ]
+    },
+    "polar_f1_at_10px": {
+      "mean": 0.023870851815587225,
+      "ci95": [
+        0.01380816432621973,
+        0.03639663820256197
+      ]
+    },
+    "stride_precision_at_10px": {
+      "mean": 0.30296289654650604,
+      "ci95": [
+        0.26045437378705655,
+        0.3448109169995355
+      ]
+    },
+    "stride_recall_at_10px": {
+      "mean": 0.22404784295867533,
+      "ci95": [
+        0.18992817853678415,
+        0.25954254277978006
+      ]
+    },
+    "stride_f1_at_10px": {
+      "mean": 0.2528988709852943,
+      "ci95": [
+        0.2168201399452281,
+        0.28915347172250383
+      ]
+    },
+    "polar_precision_at_20px": {
+      "mean": 0.16934253912836755,
+      "ci95": [
+        0.1074528673260509,
+        0.24119754156802295
+      ]
+    },
+    "polar_recall_at_20px": {
+      "mean": 0.03090337355572422,
+      "ci95": [
+        0.01971884014147865,
+        0.04332524131389852
+      ]
+    },
+    "polar_f1_at_20px": {
+      "mean": 0.04966415207767631,
+      "ci95": [
+        0.03192996113373188,
+        0.06918580846364718
+      ]
+    },
+    "stride_precision_at_20px": {
+      "mean": 0.5040050115093225,
+      "ci95": [
+        0.44777089590417657,
+        0.5593393232946726
+      ]
+    },
+    "stride_recall_at_20px": {
+      "mean": 0.38521914847224686,
+      "ci95": [
+        0.33884458273174334,
+        0.431723623923123
+      ]
+    },
+    "stride_f1_at_20px": {
+      "mean": 0.4275488791895034,
+      "ci95": [
+        0.37954292850366006,
+        0.47527244964694143
+      ]
+    }
+  },
+  "runtime": {
+    "polar_mean_inference_seconds_per_frame": 0.060445522981636385,
+    "stride_mean_post_detection_seconds_per_video": 20.5415183532131
+  }
+}

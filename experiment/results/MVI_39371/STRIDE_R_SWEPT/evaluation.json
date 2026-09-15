@@ -1,0 +1,70 @@
+{
+  "architecture": "STRIDE_R_SWEPT",
+  "timestamp": "2026-07-28T22:23:58.361961",
+  "gt_lane_count": 2,
+  "predicted_lane_count": 3,
+  "pre_merge_lane_count": 3,
+  "lanes_merged": 0,
+  "lane_count_correct": false,
+  "lane_count_error": 1,
+  "lane_matches": [
+    {
+      "gt_lane_id": 1,
+      "pred_lane_id": 1,
+      "direction_error_deg": 0.3,
+      "direction_error_undirected_deg": 0.3,
+      "direction_error_directed_deg": 179.7,
+      "best_gt_angle_deg": 164.0,
+      "directed_gt_angle_deg": 344.0,
+      "predicted_angle_deg": 163.7,
+      "region_iou": 0.7779
+    },
+    {
+      "gt_lane_id": 2,
+      "pred_lane_id": 2,
+      "direction_error_deg": 10.22,
+      "direction_error_undirected_deg": 10.22,
+      "direction_error_directed_deg": 10.22,
+      "best_gt_angle_deg": 325.08,
+      "directed_gt_angle_deg": 325.08,
+      "predicted_angle_deg": 335.3,
+      "region_iou": 0.7649
+    }
+  ],
+  "matched_lane_count": 2,
+  "region_precision": 0.6667,
+  "region_recall": 1.0,
+  "region_f1": 0.8,
+  "direction_coverage": 1.0,
+  "mean_direction_error_deg": 5.26,
+  "mean_direction_error_undirected_deg": 5.26,
+  "mean_direction_error_directed_deg": 94.96,
+  "max_direction_error_deg": 10.22,
+  "mean_region_iou": 0.7714,
+  "mean_region_iou_recall_aware": 0.7714,
+  "mean_region_iou_precision_aware": 0.5143,
+  "mean_region_iou_symmetric": 0.5143,
+  "mean_region_iou_matched": 0.7714,
+  "roi_error": 0.2286,
+  "mask_source": "detector regions",
+  "global_confidence": 0.5794,
+  "reliability": {
+    "status": "reliable",
+    "score": 0.5794,
+    "valid_windows": 6,
+    "pair_count": 15,
+    "spatial_consensus": 0.4276,
+    "direction_consensus": 0.7036,
+    "segments_per_window": [
+      250,
+      250,
+      250,
+      250,
+      250,
+      250
+    ]
+  },
+  "abstain": false,
+  "minimum_match_iou": 0.05,
+  "note": "Recall-aware IoU assigns zero to unmatched GT lanes. Direction is reported as annotated A-to-B and with orientation ignored because LabelMe line direction may be ambiguous."
+}

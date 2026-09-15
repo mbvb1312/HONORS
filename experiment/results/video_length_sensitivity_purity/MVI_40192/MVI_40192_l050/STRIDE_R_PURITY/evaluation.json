@@ -1,0 +1,63 @@
+{
+  "architecture": "STRIDE_R_PURITY",
+  "timestamp": "2026-07-29T14:13:13.435040",
+  "gt_lane_count": 4,
+  "predicted_lane_count": 3,
+  "pre_merge_lane_count": 3,
+  "lanes_merged": 0,
+  "lane_count_correct": false,
+  "lane_count_error": 1,
+  "lane_matches": [],
+  "matched_lane_count": 0,
+  "region_precision": 0.0,
+  "region_recall": 0.0,
+  "region_f1": 0.0,
+  "direction_coverage": 0.0,
+  "directed_direction_coverage": 0.0,
+  "mean_direction_error_deg": Infinity,
+  "mean_direction_error_undirected_deg": Infinity,
+  "mean_direction_error_directed_deg": Infinity,
+  "directed_direction_source": "official UA-DETRAC track bottom-centre motion",
+  "max_direction_error_deg": Infinity,
+  "mean_region_iou": 0.0,
+  "mean_region_iou_recall_aware": 0.0,
+  "mean_region_iou_precision_aware": 0.0,
+  "mean_region_iou_symmetric": 0.0,
+  "mean_region_iou_matched": 0.0,
+  "roi_error": 1.0,
+  "mask_source": "detector regions",
+  "global_confidence": 0.0,
+  "reliability": {
+    "status": "insufficient_evidence",
+    "score": 0.0,
+    "valid_windows": 0,
+    "pair_count": 0,
+    "spatial_consensus": null,
+    "direction_consensus": null
+  },
+  "abstain": true,
+  "runtime": {
+    "end_to_end_seconds": 0.8099,
+    "processed_fps": 677.855,
+    "yolo_seconds": 0.0,
+    "detection_cache_hit": true
+  },
+  "traffic_evidence": {
+    "mean_detections_per_processed_frame": 20.0,
+    "max_detections_per_processed_frame": 20,
+    "processed_detection_frames": 549,
+    "valid_displacements": 5
+  },
+  "video_info": {
+    "width": 960,
+    "height": 540,
+    "fps": 25.0,
+    "total_frames": 549,
+    "duration_s": 22.0
+  },
+  "minimum_match_iou": 0.05,
+  "note": "Recall-aware IoU assigns zero to unmatched GT lanes. Undirected error uses the LabelMe flow axis. Directed error uses high-confidence motion derived from official UA-DETRAC tracks.",
+  "source_scene": "MVI_40192",
+  "evidence_prefix_fraction": 0.5,
+  "experiment_scope": "Controlled prefix of native cached detections; no frames are randomly sampled and no detector is rerun."
+}

@@ -1,0 +1,184 @@
+{
+  "method": "STRIDE-CFPT",
+  "timestamp": "2026-07-29T05:00:53.718811",
+  "lane_count": 4,
+  "lanes": [
+    {
+      "lane_id": 0,
+      "centroid": [
+        88.46673936750273,
+        345.2810796074155
+      ],
+      "bbox": [
+        41,
+        327,
+        121,
+        43
+      ],
+      "area": 3668,
+      "direction_angle": 147.9,
+      "direction_vector": [
+        -0.8468905290419083,
+        0.5317672722339319
+      ],
+      "cardinal_direction": "LEFT",
+      "coherence": 0.894,
+      "confidence": 0.894,
+      "region_label": 3,
+      "temporal_persistence": 0.4,
+      "persistence_overlap": 0.331,
+      "cfpt_supported": true
+    },
+    {
+      "lane_id": 1,
+      "centroid": [
+        155.03835574572128,
+        295.14822738386306
+      ],
+      "bbox": [
+        57,
+        255,
+        166,
+        71
+      ],
+      "area": 6544,
+      "direction_angle": 150.3,
+      "direction_vector": [
+        -0.86821718707572,
+        0.49618435693431956
+      ],
+      "cardinal_direction": "LEFT",
+      "coherence": 0.922,
+      "confidence": 0.922,
+      "region_label": 2,
+      "temporal_persistence": 0.4,
+      "persistence_overlap": 0.249,
+      "cfpt_supported": true
+    },
+    {
+      "lane_id": 2,
+      "centroid": [
+        624.1406693759709,
+        325.22254475843783
+      ],
+      "bbox": [
+        490,
+        158,
+        284,
+        381
+      ],
+      "area": 63731,
+      "direction_angle": 53.1,
+      "direction_vector": [
+        0.6010539936818855,
+        0.7992084187989112
+      ],
+      "cardinal_direction": "DOWN",
+      "coherence": 0.835,
+      "confidence": 0.835,
+      "region_label": 1,
+      "temporal_persistence": 1.0,
+      "persistence_overlap": 0.429,
+      "cfpt_supported": true
+    },
+    {
+      "lane_id": 3,
+      "centroid": [
+        924.7765914853863,
+        306.64913919658346
+      ],
+      "bbox": [
+        870,
+        256,
+        89,
+        117
+      ],
+      "area": 7493,
+      "direction_angle": 205.4,
+      "direction_vector": [
+        -0.9029791266584125,
+        -0.4296844153785549
+      ],
+      "cardinal_direction": "LEFT",
+      "coherence": 0.457,
+      "confidence": 0.457,
+      "region_label": 4,
+      "temporal_persistence": 1.0,
+      "persistence_overlap": 0.812,
+      "cfpt_supported": true
+    }
+  ],
+  "total_displacements": 996,
+  "global_confidence": 0.741,
+  "insufficient_data": false,
+  "vmm_params": {
+    "K": 1,
+    "means_deg": [
+      61.3
+    ],
+    "kappas": [
+      2.32
+    ],
+    "mixing_weights": [
+      1.0
+    ]
+  },
+  "video_info": {
+    "width": 960,
+    "height": 540,
+    "fps": 25.0,
+    "total_frames": 135,
+    "duration_s": 5.4
+  },
+  "parameters": {
+    "density_thresh": 0.06,
+    "coherence_thresh": 0.35,
+    "heatmap_sigma": 16,
+    "dir_sigma": 13,
+    "guided_r": 8,
+    "guided_eps": 0.01,
+    "temporal_decay": 1.0,
+    "speed_sigma": 5.0,
+    "vdr_threshold": 0.35,
+    "min_group_fraction": 0.05,
+    "global_confidence_threshold": 0.3
+  },
+  "reliability": {
+    "status": "reliable",
+    "score": 0.6078,
+    "valid_windows": 5,
+    "pair_count": 10,
+    "spatial_consensus": 0.4294,
+    "direction_consensus": 0.7536,
+    "segments_per_window": [
+      250,
+      250,
+      250,
+      250,
+      222
+    ]
+  },
+  "abstain": false,
+  "runtime": {
+    "end_to_end_seconds": 4.5483,
+    "processed_fps": 29.682,
+    "yolo_seconds": 0.0,
+    "detection_cache_hit": true
+  },
+  "traffic_evidence": {
+    "mean_detections_per_processed_frame": 13.4444,
+    "max_detections_per_processed_frame": 19,
+    "processed_detection_frames": 135,
+    "valid_displacements": 996
+  },
+  "pre_stitch_lane_count": null,
+  "continuity_merge_count": 0,
+  "cfpt_parameters": {
+    "direction_bins": 12,
+    "evidence_scale": 0.5,
+    "window_target_segments": 250,
+    "window_min_segments": 80,
+    "max_consensus_windows": 6,
+    "reliability_threshold": 0.5
+  }
+}

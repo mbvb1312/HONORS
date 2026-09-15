@@ -1,0 +1,284 @@
+[
+  {
+    "scene": "MVI_20011",
+    "derived_lanes": 2,
+    "annotated_lanes": 3,
+    "median_resultant_length": 0.9851
+  },
+  {
+    "scene": "MVI_20034",
+    "derived_lanes": 2,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.97535
+  },
+  {
+    "scene": "MVI_20051",
+    "derived_lanes": 2,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.73245
+  },
+  {
+    "scene": "MVI_39051",
+    "derived_lanes": 1,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.9978
+  },
+  {
+    "scene": "MVI_39271",
+    "derived_lanes": 1,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.9992
+  },
+  {
+    "scene": "MVI_39361",
+    "derived_lanes": 2,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.653
+  },
+  {
+    "scene": "MVI_39371",
+    "derived_lanes": 2,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.99055
+  },
+  {
+    "scene": "MVI_39401",
+    "derived_lanes": 3,
+    "annotated_lanes": 3,
+    "median_resultant_length": 0.9636
+  },
+  {
+    "scene": "MVI_39501",
+    "derived_lanes": 1,
+    "annotated_lanes": 3,
+    "median_resultant_length": 0.9732
+  },
+  {
+    "scene": "MVI_39781",
+    "derived_lanes": 2,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.9949
+  },
+  {
+    "scene": "MVI_39821",
+    "derived_lanes": 2,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.83435
+  },
+  {
+    "scene": "MVI_39851",
+    "derived_lanes": 1,
+    "annotated_lanes": 1,
+    "median_resultant_length": 0.9857
+  },
+  {
+    "scene": "MVI_39861",
+    "derived_lanes": 2,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.80345
+  },
+  {
+    "scene": "MVI_39931",
+    "derived_lanes": 3,
+    "annotated_lanes": 3,
+    "median_resultant_length": 0.982
+  },
+  {
+    "scene": "MVI_40141",
+    "derived_lanes": 2,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.9823
+  },
+  {
+    "scene": "MVI_40152",
+    "derived_lanes": 2,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.99245
+  },
+  {
+    "scene": "MVI_40161",
+    "derived_lanes": 2,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.9959
+  },
+  {
+    "scene": "MVI_40162",
+    "derived_lanes": 2,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.9901
+  },
+  {
+    "scene": "MVI_40171",
+    "derived_lanes": 2,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.7491
+  },
+  {
+    "scene": "MVI_40172",
+    "derived_lanes": 2,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.98715
+  },
+  {
+    "scene": "MVI_40181",
+    "derived_lanes": 2,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.99115
+  },
+  {
+    "scene": "MVI_40191",
+    "derived_lanes": 2,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.9735499999999999
+  },
+  {
+    "scene": "MVI_40192",
+    "derived_lanes": 2,
+    "annotated_lanes": 4,
+    "median_resultant_length": 0.9734
+  },
+  {
+    "scene": "MVI_40201",
+    "derived_lanes": 2,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.9855499999999999
+  },
+  {
+    "scene": "MVI_40204",
+    "derived_lanes": 2,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.98455
+  },
+  {
+    "scene": "MVI_40211",
+    "derived_lanes": 2,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.99875
+  },
+  {
+    "scene": "MVI_40212",
+    "derived_lanes": 2,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.99775
+  },
+  {
+    "scene": "MVI_40213",
+    "derived_lanes": 2,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.9979
+  },
+  {
+    "scene": "MVI_40241",
+    "derived_lanes": 2,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.9759
+  },
+  {
+    "scene": "MVI_40243",
+    "derived_lanes": 2,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.9781500000000001
+  },
+  {
+    "scene": "MVI_40244",
+    "derived_lanes": 2,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.97915
+  },
+  {
+    "scene": "MVI_40711",
+    "derived_lanes": 3,
+    "annotated_lanes": 3,
+    "median_resultant_length": 0.9757
+  },
+  {
+    "scene": "MVI_40714",
+    "derived_lanes": 4,
+    "annotated_lanes": 4,
+    "median_resultant_length": 0.9722500000000001
+  },
+  {
+    "scene": "MVI_40742",
+    "derived_lanes": 1,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.9598
+  },
+  {
+    "scene": "MVI_40751",
+    "derived_lanes": 3,
+    "annotated_lanes": 3,
+    "median_resultant_length": 0.9905
+  },
+  {
+    "scene": "MVI_40752",
+    "derived_lanes": 2,
+    "annotated_lanes": 3,
+    "median_resultant_length": 0.9963
+  },
+  {
+    "scene": "MVI_40761",
+    "derived_lanes": 3,
+    "annotated_lanes": 3,
+    "median_resultant_length": 0.8772
+  },
+  {
+    "scene": "MVI_40793",
+    "derived_lanes": 2,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.98515
+  },
+  {
+    "scene": "MVI_40863",
+    "derived_lanes": 1,
+    "annotated_lanes": 1,
+    "median_resultant_length": 0.9927
+  },
+  {
+    "scene": "MVI_40962",
+    "derived_lanes": 1,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.9461
+  },
+  {
+    "scene": "MVI_40963",
+    "derived_lanes": 2,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.96895
+  },
+  {
+    "scene": "MVI_40991",
+    "derived_lanes": 2,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.9777
+  },
+  {
+    "scene": "MVI_40992",
+    "derived_lanes": 2,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.9984
+  },
+  {
+    "scene": "MVI_41063",
+    "derived_lanes": 2,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.99705
+  },
+  {
+    "scene": "MVI_63521",
+    "derived_lanes": 2,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.986
+  },
+  {
+    "scene": "MVI_63552",
+    "derived_lanes": 2,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.9967
+  },
+  {
+    "scene": "MVI_63563",
+    "derived_lanes": 2,
+    "annotated_lanes": 2,
+    "median_resultant_length": 0.9952000000000001
+  }
+]

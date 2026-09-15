@@ -1,0 +1,131 @@
+Lane Detection Architecture Evaluation Summary
+Generated: 2026-04-19T11:50:14.630331
+Total scenes evaluated: 47
+Ranking method: Wins (1st-place finishes) -> Avg Rank -> Top-3 finishes
+
+TABLE I: Overall Architecture Ranking
+------------------------------------------------------------------------------------------
+Rank  Architecture    Wins    AvgRank   Top-2   Top-3   AvgDirErr   AvgIoU    LaneAcc   
+------------------------------------------------------------------------------------------
+1     MAHA            15      2.28      29      38      6.29        0.5182    19%       
+2     STRIDE          14      2.36      26      39      6.00        0.5990    52%       
+3     ANGELA          13      2.49      25      33      5.97        0.5593    57%       
+4     RD              5       2.94      14      31      7.38        0.5556    36%       
+5     RSmap_2013      0       4.96      0       0       N/A         0.0000    11%       
+6     VSTC_2015       0       5.98      0       0       N/A         0.0000    0%        
+------------------------------------------------------------------------------------------
+
+TABLE II: Per-Scene Rank (Position in Each Scene)
+------------------------------------------------------------------------------------------
+Scene           ANGELA  STRIDE  MAHA    RD      VSTC_2  RSmap_  Best        
+------------------------------------------------------------------------------------------
+MVI_20011       4       1       2       3       6       5       STRIDE      
+MVI_20034       1       4       2       3       6       5       ANGELA      
+MVI_20051       4       2       1       3       6       5       MAHA        
+MVI_39051       2       1       4       3       6       5       STRIDE      
+MVI_39271       1       2       4       3       6       5       ANGELA      
+MVI_39361       1       3       4       2       6       5       ANGELA      
+MVI_39371       1       2       4       3       6       5       ANGELA      
+MVI_39401       4       1       2       3       6       5       STRIDE      
+MVI_39501       1       3       2       4       6       5       ANGELA      
+MVI_39781       3       2       1       4       6       5       MAHA        
+MVI_39821       2       1       4       3       6       5       STRIDE      
+MVI_39851       1       4       3       2       6       5       ANGELA      
+MVI_39861       1       4       3       2       6       5       ANGELA      
+MVI_39931       3       2       1       4       6       5       MAHA        
+MVI_40141       1       6       2       3       5       4       ANGELA      
+MVI_40152       3       1       2       4       6       5       STRIDE      
+MVI_40161       3       2       1       4       6       5       MAHA        
+MVI_40162       4       1       2       3       6       5       STRIDE      
+MVI_40171       2       1       3       4       6       5       STRIDE      
+MVI_40172       2       1       4       3       6       5       STRIDE      
+MVI_40181       4       1       2       3       6       5       STRIDE      
+MVI_40191       2       4       1       3       6       5       MAHA        
+MVI_40192       1       2       5       3       6       4       ANGELA      
+MVI_40201       4       2       1       3       6       5       MAHA        
+MVI_40204       1       3       2       4       6       5       ANGELA      
+MVI_40211       2       1       3       4       6       5       STRIDE      
+MVI_40212       4       3       1       2       6       5       MAHA        
+MVI_40213       2       1       3       4       6       5       STRIDE      
+MVI_40241       4       3       1       2       6       5       MAHA        
+MVI_40243       2       3       1       4       6       5       MAHA        
+MVI_40244       4       3       1       2       6       5       MAHA        
+MVI_40711       4       3       1       2       6       5       MAHA        
+MVI_40714       4       3       1       2       6       5       MAHA        
+MVI_40742       1       3       2       4       6       5       ANGELA      
+MVI_40751       2       3       4       1       6       5       RD          
+MVI_40752       3       2       1       4       6       5       MAHA        
+MVI_40761       2       4       3       1       6       5       RD          
+MVI_40793       4       3       2       1       6       5       RD          
+MVI_40863       1       2       4       3       6       5       ANGELA      
+MVI_40962       4       1       3       2       6       5       STRIDE      
+MVI_40963       2       1       3       4       6       5       STRIDE      
+MVI_40991       1       2       3       4       6       5       ANGELA      
+MVI_40992       3       2       1       4       6       5       MAHA        
+MVI_41063       4       3       2       1       6       5       RD          
+MVI_63521       3       4       2       1       6       5       RD          
+MVI_63552       3       1       2       4       6       5       STRIDE      
+MVI_63563       2       4       1       3       6       5       MAHA        
+------------------------------------------------------------------------------------------
+AVG RANK        2.49    2.36    2.28    2.94    5.98    4.96    
+------------------------------------------------------------------------------------------
+
+TABLE III: Top 3 Architectures Per Scene
+--------------------------------------------------------------------------------
+Scene           1st (Dir/IoU)       2nd (Dir/IoU)       3rd (Dir/IoU)       
+--------------------------------------------------------------------------------
+MVI_20011       STRID (6.4/0.55)    MAHA (25.1/0.29)    RD (26.4/0.37)      
+MVI_20034       ANGEL (0.8/0.68)    MAHA (4.1/0.32)     RD (4.3/0.55)       
+MVI_20051       MAHA (8.5/0.24)     STRID (17.1/0.40)   RD (17.3/0.43)      
+MVI_39051       STRID (3.0/0.75)    ANGEL (4.8/0.64)    RD (4.9/0.61)       
+MVI_39271       ANGEL (5.2/0.68)    STRID (6.6/0.74)    RD (8.5/0.68)       
+MVI_39361       ANGEL (9.1/0.70)    RD (9.2/0.67)       STRID (23.5/0.24)   
+MVI_39371       ANGEL (2.3/0.59)    STRID (6.0/0.65)    RD (18.5/0.44)      
+MVI_39401       STRID (12.5/0.65)   MAHA (13.5/0.62)    RD (15.2/0.62)      
+MVI_39501       ANGEL (11.0/0.57)   MAHA (14.0/0.36)    STRID (15.9/0.62)   
+MVI_39781       MAHA (4.7/0.37)     STRID (5.3/0.40)    ANGEL (6.4/0.34)    
+MVI_39821       STRID (1.6/0.51)    ANGEL (1.8/0.72)    RD (2.6/0.49)       
+MVI_39851       ANGEL (3.7/0.69)    RD (4.2/0.75)       MAHA (4.2/0.74)     
+MVI_39861       ANGEL (3.2/0.64)    RD (4.2/0.56)       MAHA (4.2/0.55)     
+MVI_39931       MAHA (3.8/0.38)     STRID (5.8/0.28)    ANGEL (7.4/0.08)    
+MVI_40141       ANGEL (5.5/0.03)    MAHA (--/0.00)      RD (--/0.00)        
+MVI_40152       STRID (5.0/0.20)    MAHA (8.0/0.40)     ANGEL (9.1/0.06)    
+MVI_40161       MAHA (3.0/0.52)     STRID (3.2/0.62)    ANGEL (3.4/0.47)    
+MVI_40162       STRID (2.4/0.68)    MAHA (3.0/0.53)     RD (3.0/0.36)       
+MVI_40171       STRID (0.7/0.59)    ANGEL (1.5/0.66)    MAHA (3.6/0.45)     
+MVI_40172       STRID (0.9/0.55)    ANGEL (1.1/0.32)    RD (2.1/0.60)       
+MVI_40181       STRID (0.4/0.64)    MAHA (0.5/0.56)     RD (0.7/0.65)       
+MVI_40191       MAHA (4.2/0.38)     ANGEL (5.8/0.84)    RD (5.8/0.87)       
+MVI_40192       ANGEL (--/0.00)     STRID (--/0.00)     RD (--/0.00)        
+MVI_40201       MAHA (1.8/0.61)     STRID (2.4/0.80)    RD (2.6/0.66)       
+MVI_40204       ANGEL (1.3/0.76)    MAHA (1.3/0.54)     STRID (1.6/0.73)    
+MVI_40211       STRID (0.2/0.71)    ANGEL (0.3/0.68)    MAHA (0.4/0.70)     
+MVI_40212       MAHA (0.8/0.78)     RD (0.8/0.73)       STRID (0.9/0.80)    
+MVI_40213       STRID (0.8/0.78)    ANGEL (1.1/0.75)    MAHA (1.2/0.72)     
+MVI_40241       MAHA (7.0/0.62)     RD (8.8/0.78)       STRID (10.8/0.75)   
+MVI_40243       MAHA (2.4/0.62)     ANGEL (7.2/0.68)    STRID (7.7/0.74)    
+MVI_40244       MAHA (1.0/0.57)     RD (2.9/0.67)       STRID (4.7/0.70)    
+MVI_40711       MAHA (15.8/0.58)    RD (15.9/0.57)      STRID (16.9/0.52)   
+MVI_40714       MAHA (1.7/0.55)     RD (7.1/0.50)       STRID (8.5/0.39)    
+MVI_40742       ANGEL (0.8/0.85)    MAHA (2.9/0.52)     STRID (3.3/0.69)    
+MVI_40751       RD (2.4/0.39)       ANGEL (3.1/0.39)    STRID (3.9/0.60)    
+MVI_40752       MAHA (1.8/0.69)     STRID (1.9/0.61)    ANGEL (2.3/0.59)    
+MVI_40761       RD (0.9/0.47)       ANGEL (1.1/0.27)    MAHA (1.4/0.30)     
+MVI_40793       RD (0.1/0.51)       MAHA (6.5/0.57)     STRID (7.4/0.60)    
+MVI_40863       ANGEL (0.1/0.75)    STRID (0.1/0.47)    RD (1.7/0.78)       
+MVI_40962       STRID (2.3/0.76)    RD (2.9/0.79)       MAHA (3.1/0.80)     
+MVI_40963       STRID (5.2/0.84)    ANGEL (11.7/0.63)   MAHA (12.1/0.68)    
+MVI_40991       ANGEL (5.9/0.68)    STRID (6.0/0.72)    MAHA (8.0/0.58)     
+MVI_40992       MAHA (6.8/0.57)     STRID (7.0/0.76)    ANGEL (7.0/0.69)    
+MVI_41063       RD (1.7/0.62)       MAHA (1.7/0.70)     STRID (2.2/0.82)    
+MVI_63521       RD (11.6/0.74)      MAHA (11.8/0.74)    ANGEL (13.5/0.80)   
+MVI_63552       STRID (1.7/0.55)    MAHA (2.8/0.60)     ANGEL (3.1/0.57)    
+MVI_63563       MAHA (0.2/0.60)     ANGEL (1.0/0.59)    RD (6.5/0.51)       
+--------------------------------------------------------------------------------
+
+NOTE ON VSTC_2015 AND RSmap_2013:
+These architectures detect lanes but produce lane representations
+whose bounding boxes have zero IoU overlap with the GT lane polygons.
+They use 'bbox fallback' for matching instead of actual region masks.
+This leads to 0 matched lanes and infinite direction error in all scenes.
+Their predicted lane counts are included in the per-scene results.

@@ -1,0 +1,107 @@
+{
+  "method": "STRIDE-CFPT",
+  "timestamp": "2026-07-29T05:07:54.824803",
+  "lane_count": 1,
+  "lanes": [
+    {
+      "lane_id": 0,
+      "centroid": [
+        519.0604733100524,
+        296.3518801446745
+      ],
+      "bbox": [
+        379,
+        126,
+        340,
+        277
+      ],
+      "area": 64144,
+      "direction_angle": 52.5,
+      "direction_vector": [
+        0.6084409690492767,
+        0.7935991350690708
+      ],
+      "cardinal_direction": "DOWN",
+      "coherence": 0.714,
+      "confidence": 0.714,
+      "region_label": 1,
+      "temporal_persistence": 1.0,
+      "persistence_overlap": 0.541,
+      "cfpt_supported": true
+    }
+  ],
+  "total_displacements": 4080,
+  "global_confidence": 0.714,
+  "insufficient_data": false,
+  "vmm_params": {
+    "K": 1,
+    "means_deg": [
+      52.7
+    ],
+    "kappas": [
+      24.91
+    ],
+    "mixing_weights": [
+      1.0
+    ]
+  },
+  "video_info": {
+    "width": 720,
+    "height": 404,
+    "fps": 25.0,
+    "total_frames": 540,
+    "duration_s": 21.6
+  },
+  "parameters": {
+    "density_thresh": 0.06,
+    "coherence_thresh": 0.35,
+    "heatmap_sigma": 12,
+    "dir_sigma": 9,
+    "guided_r": 8,
+    "guided_eps": 0.01,
+    "temporal_decay": 1.0,
+    "speed_sigma": 5.0,
+    "vdr_threshold": 0.35,
+    "min_group_fraction": 0.05,
+    "global_confidence_threshold": 0.3
+  },
+  "reliability": {
+    "status": "reliable",
+    "score": 0.631,
+    "valid_windows": 6,
+    "pair_count": 15,
+    "spatial_consensus": 0.4527,
+    "direction_consensus": 0.7769,
+    "segments_per_window": [
+      250,
+      250,
+      250,
+      250,
+      250,
+      250
+    ]
+  },
+  "abstain": false,
+  "runtime": {
+    "end_to_end_seconds": 6.614,
+    "processed_fps": 81.646,
+    "yolo_seconds": 0.0,
+    "detection_cache_hit": true
+  },
+  "traffic_evidence": {
+    "mean_detections_per_processed_frame": 14.6741,
+    "max_detections_per_processed_frame": 22,
+    "processed_detection_frames": 540,
+    "valid_displacements": 4080
+  },
+  "pre_stitch_lane_count": null,
+  "continuity_merge_count": 0,
+  "cfpt_parameters": {
+    "direction_bins": 12,
+    "evidence_scale": 0.5,
+    "window_target_segments": 250,
+    "window_min_segments": 80,
+    "max_consensus_windows": 6,
+    "reliability_threshold": 0.5
+  }
+}

@@ -1,0 +1,3630 @@
+{
+  "generated": "2026-04-19T11:50:14.624771",
+  "total_scenes": 47,
+  "scenes": [
+    "MVI_20011",
+    "MVI_20034",
+    "MVI_20051",
+    "MVI_39051",
+    "MVI_39271",
+    "MVI_39361",
+    "MVI_39371",
+    "MVI_39401",
+    "MVI_39501",
+    "MVI_39781",
+    "MVI_39821",
+    "MVI_39851",
+    "MVI_39861",
+    "MVI_39931",
+    "MVI_40141",
+    "MVI_40152",
+    "MVI_40161",
+    "MVI_40162",
+    "MVI_40171",
+    "MVI_40172",
+    "MVI_40181",
+    "MVI_40191",
+    "MVI_40192",
+    "MVI_40201",
+    "MVI_40204",
+    "MVI_40211",
+    "MVI_40212",
+    "MVI_40213",
+    "MVI_40241",
+    "MVI_40243",
+    "MVI_40244",
+    "MVI_40711",
+    "MVI_40714",
+    "MVI_40742",
+    "MVI_40751",
+    "MVI_40752",
+    "MVI_40761",
+    "MVI_40793",
+    "MVI_40863",
+    "MVI_40962",
+    "MVI_40963",
+    "MVI_40991",
+    "MVI_40992",
+    "MVI_41063",
+    "MVI_63521",
+    "MVI_63552",
+    "MVI_63563"
+  ],
+  "ranking_method": "Primary: wins (desc), Secondary: avg_rank (asc), Tertiary: top3_finishes (desc)",
+  "overall_ranking": [
+    {
+      "architecture": "MAHA",
+      "wins": 15,
+      "avg_rank": 2.28,
+      "top2_finishes": 29,
+      "top3_finishes": 38,
+      "scenes_tested": 47,
+      "avg_dir_err": 6.29,
+      "avg_iou": 0.5182,
+      "avg_roi_err": 0.4818,
+      "avg_lane_count_err": 3.53,
+      "lane_accuracy_pct": 19.1,
+      "matched_scenes": 45,
+      "unmatched_scenes": 2,
+      "overall_rank": 1
+    },
+    {
+      "architecture": "STRIDE",
+      "wins": 14,
+      "avg_rank": 2.36,
+      "top2_finishes": 26,
+      "top3_finishes": 39,
+      "scenes_tested": 46,
+      "avg_dir_err": 6.0,
+      "avg_iou": 0.599,
+      "avg_roi_err": 0.401,
+      "avg_lane_count_err": 0.61,
+      "lane_accuracy_pct": 52.2,
+      "matched_scenes": 45,
+      "unmatched_scenes": 1,
+      "overall_rank": 2
+    },
+    {
+      "architecture": "ANGELA",
+      "wins": 13,
+      "avg_rank": 2.49,
+      "top2_finishes": 25,
+      "top3_finishes": 33,
+      "scenes_tested": 47,
+      "avg_dir_err": 5.97,
+      "avg_iou": 0.5593,
+      "avg_roi_err": 0.4407,
+      "avg_lane_count_err": 0.6,
+      "lane_accuracy_pct": 57.4,
+      "matched_scenes": 46,
+      "unmatched_scenes": 1,
+      "overall_rank": 3
+    },
+    {
+      "architecture": "RD",
+      "wins": 5,
+      "avg_rank": 2.94,
+      "top2_finishes": 14,
+      "top3_finishes": 31,
+      "scenes_tested": 47,
+      "avg_dir_err": 7.38,
+      "avg_iou": 0.5556,
+      "avg_roi_err": 0.4444,
+      "avg_lane_count_err": 0.85,
+      "lane_accuracy_pct": 36.2,
+      "matched_scenes": 45,
+      "unmatched_scenes": 2,
+      "overall_rank": 4
+    },
+    {
+      "architecture": "RSmap_2013",
+      "wins": 0,
+      "avg_rank": 4.96,
+      "top2_finishes": 0,
+      "top3_finishes": 0,
+      "scenes_tested": 47,
+      "avg_dir_err": null,
+      "avg_iou": 0.0,
+      "avg_roi_err": 1.0,
+      "avg_lane_count_err": 1.6,
+      "lane_accuracy_pct": 10.6,
+      "matched_scenes": 0,
+      "unmatched_scenes": 47,
+      "overall_rank": 5
+    },
+    {
+      "architecture": "VSTC_2015",
+      "wins": 0,
+      "avg_rank": 5.98,
+      "top2_finishes": 0,
+      "top3_finishes": 0,
+      "scenes_tested": 47,
+      "avg_dir_err": null,
+      "avg_iou": 0.0,
+      "avg_roi_err": 1.0,
+      "avg_lane_count_err": 85.13,
+      "lane_accuracy_pct": 0.0,
+      "matched_scenes": 0,
+      "unmatched_scenes": 47,
+      "overall_rank": 6
+    }
+  ],
+  "best_overall_architecture": "MAHA",
+  "per_scene_best": {
+    "MVI_20011": "STRIDE",
+    "MVI_20034": "ANGELA",
+    "MVI_20051": "MAHA",
+    "MVI_39051": "STRIDE",
+    "MVI_39271": "ANGELA",
+    "MVI_39361": "ANGELA",
+    "MVI_39371": "ANGELA",
+    "MVI_39401": "STRIDE",
+    "MVI_39501": "ANGELA",
+    "MVI_39781": "MAHA",
+    "MVI_39821": "STRIDE",
+    "MVI_39851": "ANGELA",
+    "MVI_39861": "ANGELA",
+    "MVI_39931": "MAHA",
+    "MVI_40141": "ANGELA",
+    "MVI_40152": "STRIDE",
+    "MVI_40161": "MAHA",
+    "MVI_40162": "STRIDE",
+    "MVI_40171": "STRIDE",
+    "MVI_40172": "STRIDE",
+    "MVI_40181": "STRIDE",
+    "MVI_40191": "MAHA",
+    "MVI_40192": "ANGELA",
+    "MVI_40201": "MAHA",
+    "MVI_40204": "ANGELA",
+    "MVI_40211": "STRIDE",
+    "MVI_40212": "MAHA",
+    "MVI_40213": "STRIDE",
+    "MVI_40241": "MAHA",
+    "MVI_40243": "MAHA",
+    "MVI_40244": "MAHA",
+    "MVI_40711": "MAHA",
+    "MVI_40714": "MAHA",
+    "MVI_40742": "ANGELA",
+    "MVI_40751": "RD",
+    "MVI_40752": "MAHA",
+    "MVI_40761": "RD",
+    "MVI_40793": "RD",
+    "MVI_40863": "ANGELA",
+    "MVI_40962": "STRIDE",
+    "MVI_40963": "STRIDE",
+    "MVI_40991": "ANGELA",
+    "MVI_40992": "MAHA",
+    "MVI_41063": "RD",
+    "MVI_63521": "RD",
+    "MVI_63552": "STRIDE",
+    "MVI_63563": "MAHA"
+  },
+  "per_scene_top3": {
+    "MVI_20011": [
+      "STRIDE",
+      "MAHA",
+      "RD"
+    ],
+    "MVI_20034": [
+      "ANGELA",
+      "MAHA",
+      "RD"
+    ],
+    "MVI_20051": [
+      "MAHA",
+      "STRIDE",
+      "RD"
+    ],
+    "MVI_39051": [
+      "STRIDE",
+      "ANGELA",
+      "RD"
+    ],
+    "MVI_39271": [
+      "ANGELA",
+      "STRIDE",
+      "RD"
+    ],
+    "MVI_39361": [
+      "ANGELA",
+      "RD",
+      "STRIDE"
+    ],
+    "MVI_39371": [
+      "ANGELA",
+      "STRIDE",
+      "RD"
+    ],
+    "MVI_39401": [
+      "STRIDE",
+      "MAHA",
+      "RD"
+    ],
+    "MVI_39501": [
+      "ANGELA",
+      "MAHA",
+      "STRIDE"
+    ],
+    "MVI_39781": [
+      "MAHA",
+      "STRIDE",
+      "ANGELA"
+    ],
+    "MVI_39821": [
+      "STRIDE",
+      "ANGELA",
+      "RD"
+    ],
+    "MVI_39851": [
+      "ANGELA",
+      "RD",
+      "MAHA"
+    ],
+    "MVI_39861": [
+      "ANGELA",
+      "RD",
+      "MAHA"
+    ],
+    "MVI_39931": [
+      "MAHA",
+      "STRIDE",
+      "ANGELA"
+    ],
+    "MVI_40141": [
+      "ANGELA",
+      "MAHA",
+      "RD"
+    ],
+    "MVI_40152": [
+      "STRIDE",
+      "MAHA",
+      "ANGELA"
+    ],
+    "MVI_40161": [
+      "MAHA",
+      "STRIDE",
+      "ANGELA"
+    ],
+    "MVI_40162": [
+      "STRIDE",
+      "MAHA",
+      "RD"
+    ],
+    "MVI_40171": [
+      "STRIDE",
+      "ANGELA",
+      "MAHA"
+    ],
+    "MVI_40172": [
+      "STRIDE",
+      "ANGELA",
+      "RD"
+    ],
+    "MVI_40181": [
+      "STRIDE",
+      "MAHA",
+      "RD"
+    ],
+    "MVI_40191": [
+      "MAHA",
+      "ANGELA",
+      "RD"
+    ],
+    "MVI_40192": [
+      "ANGELA",
+      "STRIDE",
+      "RD"
+    ],
+    "MVI_40201": [
+      "MAHA",
+      "STRIDE",
+      "RD"
+    ],
+    "MVI_40204": [
+      "ANGELA",
+      "MAHA",
+      "STRIDE"
+    ],
+    "MVI_40211": [
+      "STRIDE",
+      "ANGELA",
+      "MAHA"
+    ],
+    "MVI_40212": [
+      "MAHA",
+      "RD",
+      "STRIDE"
+    ],
+    "MVI_40213": [
+      "STRIDE",
+      "ANGELA",
+      "MAHA"
+    ],
+    "MVI_40241": [
+      "MAHA",
+      "RD",
+      "STRIDE"
+    ],
+    "MVI_40243": [
+      "MAHA",
+      "ANGELA",
+      "STRIDE"
+    ],
+    "MVI_40244": [
+      "MAHA",
+      "RD",
+      "STRIDE"
+    ],
+    "MVI_40711": [
+      "MAHA",
+      "RD",
+      "STRIDE"
+    ],
+    "MVI_40714": [
+      "MAHA",
+      "RD",
+      "STRIDE"
+    ],
+    "MVI_40742": [
+      "ANGELA",
+      "MAHA",
+      "STRIDE"
+    ],
+    "MVI_40751": [
+      "RD",
+      "ANGELA",
+      "STRIDE"
+    ],
+    "MVI_40752": [
+      "MAHA",
+      "STRIDE",
+      "ANGELA"
+    ],
+    "MVI_40761": [
+      "RD",
+      "ANGELA",
+      "MAHA"
+    ],
+    "MVI_40793": [
+      "RD",
+      "MAHA",
+      "STRIDE"
+    ],
+    "MVI_40863": [
+      "ANGELA",
+      "STRIDE",
+      "RD"
+    ],
+    "MVI_40962": [
+      "STRIDE",
+      "RD",
+      "MAHA"
+    ],
+    "MVI_40963": [
+      "STRIDE",
+      "ANGELA",
+      "MAHA"
+    ],
+    "MVI_40991": [
+      "ANGELA",
+      "STRIDE",
+      "MAHA"
+    ],
+    "MVI_40992": [
+      "MAHA",
+      "STRIDE",
+      "ANGELA"
+    ],
+    "MVI_41063": [
+      "RD",
+      "MAHA",
+      "STRIDE"
+    ],
+    "MVI_63521": [
+      "RD",
+      "MAHA",
+      "ANGELA"
+    ],
+    "MVI_63552": [
+      "STRIDE",
+      "MAHA",
+      "ANGELA"
+    ],
+    "MVI_63563": [
+      "MAHA",
+      "ANGELA",
+      "RD"
+    ]
+  },
+  "per_scene_ranks": {
+    "MVI_20011": {
+      "STRIDE": 1,
+      "MAHA": 2,
+      "RD": 3,
+      "ANGELA": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_20034": {
+      "ANGELA": 1,
+      "MAHA": 2,
+      "RD": 3,
+      "STRIDE": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_20051": {
+      "MAHA": 1,
+      "STRIDE": 2,
+      "RD": 3,
+      "ANGELA": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_39051": {
+      "STRIDE": 1,
+      "ANGELA": 2,
+      "RD": 3,
+      "MAHA": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_39271": {
+      "ANGELA": 1,
+      "STRIDE": 2,
+      "RD": 3,
+      "MAHA": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_39361": {
+      "ANGELA": 1,
+      "RD": 2,
+      "STRIDE": 3,
+      "MAHA": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_39371": {
+      "ANGELA": 1,
+      "STRIDE": 2,
+      "RD": 3,
+      "MAHA": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_39401": {
+      "STRIDE": 1,
+      "MAHA": 2,
+      "RD": 3,
+      "ANGELA": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_39501": {
+      "ANGELA": 1,
+      "MAHA": 2,
+      "STRIDE": 3,
+      "RD": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_39781": {
+      "MAHA": 1,
+      "STRIDE": 2,
+      "ANGELA": 3,
+      "RD": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_39821": {
+      "STRIDE": 1,
+      "ANGELA": 2,
+      "RD": 3,
+      "MAHA": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_39851": {
+      "ANGELA": 1,
+      "RD": 2,
+      "MAHA": 3,
+      "STRIDE": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_39861": {
+      "ANGELA": 1,
+      "RD": 2,
+      "MAHA": 3,
+      "STRIDE": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_39931": {
+      "MAHA": 1,
+      "STRIDE": 2,
+      "ANGELA": 3,
+      "RD": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_40141": {
+      "ANGELA": 1,
+      "MAHA": 2,
+      "RD": 3,
+      "RSmap_2013": 4,
+      "VSTC_2015": 5,
+      "STRIDE": 6
+    },
+    "MVI_40152": {
+      "STRIDE": 1,
+      "MAHA": 2,
+      "ANGELA": 3,
+      "RD": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_40161": {
+      "MAHA": 1,
+      "STRIDE": 2,
+      "ANGELA": 3,
+      "RD": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_40162": {
+      "STRIDE": 1,
+      "MAHA": 2,
+      "RD": 3,
+      "ANGELA": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_40171": {
+      "STRIDE": 1,
+      "ANGELA": 2,
+      "MAHA": 3,
+      "RD": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_40172": {
+      "STRIDE": 1,
+      "ANGELA": 2,
+      "RD": 3,
+      "MAHA": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_40181": {
+      "STRIDE": 1,
+      "MAHA": 2,
+      "RD": 3,
+      "ANGELA": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_40191": {
+      "MAHA": 1,
+      "ANGELA": 2,
+      "RD": 3,
+      "STRIDE": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_40192": {
+      "ANGELA": 1,
+      "STRIDE": 2,
+      "RD": 3,
+      "RSmap_2013": 4,
+      "MAHA": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_40201": {
+      "MAHA": 1,
+      "STRIDE": 2,
+      "RD": 3,
+      "ANGELA": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_40204": {
+      "ANGELA": 1,
+      "MAHA": 2,
+      "STRIDE": 3,
+      "RD": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_40211": {
+      "STRIDE": 1,
+      "ANGELA": 2,
+      "MAHA": 3,
+      "RD": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_40212": {
+      "MAHA": 1,
+      "RD": 2,
+      "STRIDE": 3,
+      "ANGELA": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_40213": {
+      "STRIDE": 1,
+      "ANGELA": 2,
+      "MAHA": 3,
+      "RD": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_40241": {
+      "MAHA": 1,
+      "RD": 2,
+      "STRIDE": 3,
+      "ANGELA": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_40243": {
+      "MAHA": 1,
+      "ANGELA": 2,
+      "STRIDE": 3,
+      "RD": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_40244": {
+      "MAHA": 1,
+      "RD": 2,
+      "STRIDE": 3,
+      "ANGELA": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_40711": {
+      "MAHA": 1,
+      "RD": 2,
+      "STRIDE": 3,
+      "ANGELA": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_40714": {
+      "MAHA": 1,
+      "RD": 2,
+      "STRIDE": 3,
+      "ANGELA": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_40742": {
+      "ANGELA": 1,
+      "MAHA": 2,
+      "STRIDE": 3,
+      "RD": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_40751": {
+      "RD": 1,
+      "ANGELA": 2,
+      "STRIDE": 3,
+      "MAHA": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_40752": {
+      "MAHA": 1,
+      "STRIDE": 2,
+      "ANGELA": 3,
+      "RD": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_40761": {
+      "RD": 1,
+      "ANGELA": 2,
+      "MAHA": 3,
+      "STRIDE": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_40793": {
+      "RD": 1,
+      "MAHA": 2,
+      "STRIDE": 3,
+      "ANGELA": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_40863": {
+      "ANGELA": 1,
+      "STRIDE": 2,
+      "RD": 3,
+      "MAHA": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_40962": {
+      "STRIDE": 1,
+      "RD": 2,
+      "MAHA": 3,
+      "ANGELA": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_40963": {
+      "STRIDE": 1,
+      "ANGELA": 2,
+      "MAHA": 3,
+      "RD": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_40991": {
+      "ANGELA": 1,
+      "STRIDE": 2,
+      "MAHA": 3,
+      "RD": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_40992": {
+      "MAHA": 1,
+      "STRIDE": 2,
+      "ANGELA": 3,
+      "RD": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_41063": {
+      "RD": 1,
+      "MAHA": 2,
+      "STRIDE": 3,
+      "ANGELA": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_63521": {
+      "RD": 1,
+      "MAHA": 2,
+      "ANGELA": 3,
+      "STRIDE": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_63552": {
+      "STRIDE": 1,
+      "MAHA": 2,
+      "ANGELA": 3,
+      "RD": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    },
+    "MVI_63563": {
+      "MAHA": 1,
+      "ANGELA": 2,
+      "RD": 3,
+      "STRIDE": 4,
+      "RSmap_2013": 5,
+      "VSTC_2015": 6
+    }
+  },
+  "per_scene_details": [
+    {
+      "scene": "MVI_20011",
+      "architecture": "STRIDE",
+      "rank": 1,
+      "mean_direction_error_deg": 6.43,
+      "mean_region_iou": 0.5454,
+      "roi_error": 0.4546,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_20011",
+      "architecture": "MAHA",
+      "rank": 2,
+      "mean_direction_error_deg": 25.1,
+      "mean_region_iou": 0.2897,
+      "roi_error": 0.7103,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 8
+    },
+    {
+      "scene": "MVI_20011",
+      "architecture": "RD",
+      "rank": 3,
+      "mean_direction_error_deg": 26.37,
+      "mean_region_iou": 0.3735,
+      "roi_error": 0.6265,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 5
+    },
+    {
+      "scene": "MVI_20011",
+      "architecture": "ANGELA",
+      "rank": 4,
+      "mean_direction_error_deg": 28.4,
+      "mean_region_iou": 0.3402,
+      "roi_error": 0.6598,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_20011",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_20011",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 26
+    },
+    {
+      "scene": "MVI_20034",
+      "architecture": "ANGELA",
+      "rank": 1,
+      "mean_direction_error_deg": 0.83,
+      "mean_region_iou": 0.6843,
+      "roi_error": 0.3157,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_20034",
+      "architecture": "MAHA",
+      "rank": 2,
+      "mean_direction_error_deg": 4.12,
+      "mean_region_iou": 0.3187,
+      "roi_error": 0.6813,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 10
+    },
+    {
+      "scene": "MVI_20034",
+      "architecture": "RD",
+      "rank": 3,
+      "mean_direction_error_deg": 4.32,
+      "mean_region_iou": 0.5506,
+      "roi_error": 0.4494,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_20034",
+      "architecture": "STRIDE",
+      "rank": 4,
+      "mean_direction_error_deg": 4.96,
+      "mean_region_iou": 0.5825,
+      "roi_error": 0.4175,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_20034",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_20034",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 48
+    },
+    {
+      "scene": "MVI_20051",
+      "architecture": "MAHA",
+      "rank": 1,
+      "mean_direction_error_deg": 8.54,
+      "mean_region_iou": 0.2389,
+      "roi_error": 0.7611,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_20051",
+      "architecture": "STRIDE",
+      "rank": 2,
+      "mean_direction_error_deg": 17.06,
+      "mean_region_iou": 0.3975,
+      "roi_error": 0.6025,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_20051",
+      "architecture": "RD",
+      "rank": 3,
+      "mean_direction_error_deg": 17.27,
+      "mean_region_iou": 0.4338,
+      "roi_error": 0.5662,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 7
+    },
+    {
+      "scene": "MVI_20051",
+      "architecture": "ANGELA",
+      "rank": 4,
+      "mean_direction_error_deg": 18.91,
+      "mean_region_iou": 0.4331,
+      "roi_error": 0.5669,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_20051",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_20051",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 26
+    },
+    {
+      "scene": "MVI_39051",
+      "architecture": "STRIDE",
+      "rank": 1,
+      "mean_direction_error_deg": 2.95,
+      "mean_region_iou": 0.7463,
+      "roi_error": 0.2537,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 1
+    },
+    {
+      "scene": "MVI_39051",
+      "architecture": "ANGELA",
+      "rank": 2,
+      "mean_direction_error_deg": 4.79,
+      "mean_region_iou": 0.6406,
+      "roi_error": 0.3594,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 4
+    },
+    {
+      "scene": "MVI_39051",
+      "architecture": "RD",
+      "rank": 3,
+      "mean_direction_error_deg": 4.86,
+      "mean_region_iou": 0.6105,
+      "roi_error": 0.3895,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_39051",
+      "architecture": "MAHA",
+      "rank": 4,
+      "mean_direction_error_deg": 4.96,
+      "mean_region_iou": 0.6465,
+      "roi_error": 0.3535,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_39051",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_39051",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 12
+    },
+    {
+      "scene": "MVI_39271",
+      "architecture": "ANGELA",
+      "rank": 1,
+      "mean_direction_error_deg": 5.25,
+      "mean_region_iou": 0.6788,
+      "roi_error": 0.3212,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_39271",
+      "architecture": "STRIDE",
+      "rank": 2,
+      "mean_direction_error_deg": 6.61,
+      "mean_region_iou": 0.7381,
+      "roi_error": 0.2619,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_39271",
+      "architecture": "RD",
+      "rank": 3,
+      "mean_direction_error_deg": 8.51,
+      "mean_region_iou": 0.6815,
+      "roi_error": 0.3185,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_39271",
+      "architecture": "MAHA",
+      "rank": 4,
+      "mean_direction_error_deg": 8.65,
+      "mean_region_iou": 0.6539,
+      "roi_error": 0.3461,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_39271",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 4
+    },
+    {
+      "scene": "MVI_39271",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 58
+    },
+    {
+      "scene": "MVI_39361",
+      "architecture": "ANGELA",
+      "rank": 1,
+      "mean_direction_error_deg": 9.06,
+      "mean_region_iou": 0.6963,
+      "roi_error": 0.3037,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_39361",
+      "architecture": "RD",
+      "rank": 2,
+      "mean_direction_error_deg": 9.16,
+      "mean_region_iou": 0.668,
+      "roi_error": 0.332,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_39361",
+      "architecture": "STRIDE",
+      "rank": 3,
+      "mean_direction_error_deg": 23.46,
+      "mean_region_iou": 0.2417,
+      "roi_error": 0.7583,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_39361",
+      "architecture": "MAHA",
+      "rank": 4,
+      "mean_direction_error_deg": 37.06,
+      "mean_region_iou": 0.2966,
+      "roi_error": 0.7034,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 8
+    },
+    {
+      "scene": "MVI_39361",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 4
+    },
+    {
+      "scene": "MVI_39361",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 97
+    },
+    {
+      "scene": "MVI_39371",
+      "architecture": "ANGELA",
+      "rank": 1,
+      "mean_direction_error_deg": 2.3,
+      "mean_region_iou": 0.586,
+      "roi_error": 0.414,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 1
+    },
+    {
+      "scene": "MVI_39371",
+      "architecture": "STRIDE",
+      "rank": 2,
+      "mean_direction_error_deg": 5.96,
+      "mean_region_iou": 0.6457,
+      "roi_error": 0.3543,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_39371",
+      "architecture": "RD",
+      "rank": 3,
+      "mean_direction_error_deg": 18.5,
+      "mean_region_iou": 0.4385,
+      "roi_error": 0.5615,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 1
+    },
+    {
+      "scene": "MVI_39371",
+      "architecture": "MAHA",
+      "rank": 4,
+      "mean_direction_error_deg": 22.46,
+      "mean_region_iou": 0.1719,
+      "roi_error": 0.8281,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 9
+    },
+    {
+      "scene": "MVI_39371",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 4
+    },
+    {
+      "scene": "MVI_39371",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 20
+    },
+    {
+      "scene": "MVI_39401",
+      "architecture": "STRIDE",
+      "rank": 1,
+      "mean_direction_error_deg": 12.53,
+      "mean_region_iou": 0.6461,
+      "roi_error": 0.3539,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_39401",
+      "architecture": "MAHA",
+      "rank": 2,
+      "mean_direction_error_deg": 13.51,
+      "mean_region_iou": 0.6215,
+      "roi_error": 0.3785,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 6
+    },
+    {
+      "scene": "MVI_39401",
+      "architecture": "RD",
+      "rank": 3,
+      "mean_direction_error_deg": 15.21,
+      "mean_region_iou": 0.6155,
+      "roi_error": 0.3845,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 4
+    },
+    {
+      "scene": "MVI_39401",
+      "architecture": "ANGELA",
+      "rank": 4,
+      "mean_direction_error_deg": 15.7,
+      "mean_region_iou": 0.6165,
+      "roi_error": 0.3835,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_39401",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 4
+    },
+    {
+      "scene": "MVI_39401",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 123
+    },
+    {
+      "scene": "MVI_39501",
+      "architecture": "ANGELA",
+      "rank": 1,
+      "mean_direction_error_deg": 11.04,
+      "mean_region_iou": 0.5713,
+      "roi_error": 0.4287,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_39501",
+      "architecture": "MAHA",
+      "rank": 2,
+      "mean_direction_error_deg": 13.97,
+      "mean_region_iou": 0.3649,
+      "roi_error": 0.6351,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 7
+    },
+    {
+      "scene": "MVI_39501",
+      "architecture": "STRIDE",
+      "rank": 3,
+      "mean_direction_error_deg": 15.95,
+      "mean_region_iou": 0.6198,
+      "roi_error": 0.3802,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 1
+    },
+    {
+      "scene": "MVI_39501",
+      "architecture": "RD",
+      "rank": 4,
+      "mean_direction_error_deg": 31.37,
+      "mean_region_iou": 0.2469,
+      "roi_error": 0.7531,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_39501",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_39501",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 13
+    },
+    {
+      "scene": "MVI_39781",
+      "architecture": "MAHA",
+      "rank": 1,
+      "mean_direction_error_deg": 4.68,
+      "mean_region_iou": 0.3692,
+      "roi_error": 0.6308,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 5
+    },
+    {
+      "scene": "MVI_39781",
+      "architecture": "STRIDE",
+      "rank": 2,
+      "mean_direction_error_deg": 5.28,
+      "mean_region_iou": 0.4006,
+      "roi_error": 0.5994,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_39781",
+      "architecture": "ANGELA",
+      "rank": 3,
+      "mean_direction_error_deg": 6.38,
+      "mean_region_iou": 0.3385,
+      "roi_error": 0.6615,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_39781",
+      "architecture": "RD",
+      "rank": 4,
+      "mean_direction_error_deg": 9.53,
+      "mean_region_iou": 0.301,
+      "roi_error": 0.699,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_39781",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 5
+    },
+    {
+      "scene": "MVI_39781",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 35
+    },
+    {
+      "scene": "MVI_39821",
+      "architecture": "STRIDE",
+      "rank": 1,
+      "mean_direction_error_deg": 1.64,
+      "mean_region_iou": 0.5088,
+      "roi_error": 0.4912,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_39821",
+      "architecture": "ANGELA",
+      "rank": 2,
+      "mean_direction_error_deg": 1.84,
+      "mean_region_iou": 0.7216,
+      "roi_error": 0.2784,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_39821",
+      "architecture": "RD",
+      "rank": 3,
+      "mean_direction_error_deg": 2.63,
+      "mean_region_iou": 0.495,
+      "roi_error": 0.505,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_39821",
+      "architecture": "MAHA",
+      "rank": 4,
+      "mean_direction_error_deg": 3.42,
+      "mean_region_iou": 0.4221,
+      "roi_error": 0.5779,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 10
+    },
+    {
+      "scene": "MVI_39821",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 5
+    },
+    {
+      "scene": "MVI_39821",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 21
+    },
+    {
+      "scene": "MVI_39851",
+      "architecture": "ANGELA",
+      "rank": 1,
+      "mean_direction_error_deg": 3.73,
+      "mean_region_iou": 0.6925,
+      "roi_error": 0.3075,
+      "gt_lane_count": 1,
+      "predicted_lane_count": 1
+    },
+    {
+      "scene": "MVI_39851",
+      "architecture": "RD",
+      "rank": 2,
+      "mean_direction_error_deg": 4.23,
+      "mean_region_iou": 0.7487,
+      "roi_error": 0.2513,
+      "gt_lane_count": 1,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_39851",
+      "architecture": "MAHA",
+      "rank": 3,
+      "mean_direction_error_deg": 4.23,
+      "mean_region_iou": 0.7393,
+      "roi_error": 0.2607,
+      "gt_lane_count": 1,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_39851",
+      "architecture": "STRIDE",
+      "rank": 4,
+      "mean_direction_error_deg": 5.03,
+      "mean_region_iou": 0.765,
+      "roi_error": 0.235,
+      "gt_lane_count": 1,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_39851",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 1,
+      "predicted_lane_count": 4
+    },
+    {
+      "scene": "MVI_39851",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 1,
+      "predicted_lane_count": 141
+    },
+    {
+      "scene": "MVI_39861",
+      "architecture": "ANGELA",
+      "rank": 1,
+      "mean_direction_error_deg": 3.2,
+      "mean_region_iou": 0.6362,
+      "roi_error": 0.3638,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 4
+    },
+    {
+      "scene": "MVI_39861",
+      "architecture": "RD",
+      "rank": 2,
+      "mean_direction_error_deg": 4.22,
+      "mean_region_iou": 0.5553,
+      "roi_error": 0.4447,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_39861",
+      "architecture": "MAHA",
+      "rank": 3,
+      "mean_direction_error_deg": 4.22,
+      "mean_region_iou": 0.5474,
+      "roi_error": 0.4526,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_39861",
+      "architecture": "STRIDE",
+      "rank": 4,
+      "mean_direction_error_deg": 17.57,
+      "mean_region_iou": 0.3253,
+      "roi_error": 0.6747,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_39861",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 6
+    },
+    {
+      "scene": "MVI_39861",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 23
+    },
+    {
+      "scene": "MVI_39931",
+      "architecture": "MAHA",
+      "rank": 1,
+      "mean_direction_error_deg": 3.84,
+      "mean_region_iou": 0.3846,
+      "roi_error": 0.6154,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 7
+    },
+    {
+      "scene": "MVI_39931",
+      "architecture": "STRIDE",
+      "rank": 2,
+      "mean_direction_error_deg": 5.85,
+      "mean_region_iou": 0.2801,
+      "roi_error": 0.7199,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_39931",
+      "architecture": "ANGELA",
+      "rank": 3,
+      "mean_direction_error_deg": 7.41,
+      "mean_region_iou": 0.0769,
+      "roi_error": 0.9231,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_39931",
+      "architecture": "RD",
+      "rank": 4,
+      "mean_direction_error_deg": 10.59,
+      "mean_region_iou": 0.352,
+      "roi_error": 0.648,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_39931",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 4
+    },
+    {
+      "scene": "MVI_39931",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 17
+    },
+    {
+      "scene": "MVI_40141",
+      "architecture": "ANGELA",
+      "rank": 1,
+      "mean_direction_error_deg": 5.48,
+      "mean_region_iou": 0.0305,
+      "roi_error": 0.9695,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 1
+    },
+    {
+      "scene": "MVI_40141",
+      "architecture": "MAHA",
+      "rank": 2,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40141",
+      "architecture": "RD",
+      "rank": 3,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40141",
+      "architecture": "RSmap_2013",
+      "rank": 4,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 0
+    },
+    {
+      "scene": "MVI_40141",
+      "architecture": "VSTC_2015",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 9
+    },
+    {
+      "scene": "MVI_40152",
+      "architecture": "STRIDE",
+      "rank": 1,
+      "mean_direction_error_deg": 4.96,
+      "mean_region_iou": 0.2022,
+      "roi_error": 0.7978,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 5
+    },
+    {
+      "scene": "MVI_40152",
+      "architecture": "MAHA",
+      "rank": 2,
+      "mean_direction_error_deg": 8.01,
+      "mean_region_iou": 0.4008,
+      "roi_error": 0.5992,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40152",
+      "architecture": "ANGELA",
+      "rank": 3,
+      "mean_direction_error_deg": 9.06,
+      "mean_region_iou": 0.0599,
+      "roi_error": 0.9401,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40152",
+      "architecture": "RD",
+      "rank": 4,
+      "mean_direction_error_deg": 9.3,
+      "mean_region_iou": 0.3412,
+      "roi_error": 0.6588,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40152",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 4
+    },
+    {
+      "scene": "MVI_40152",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 36
+    },
+    {
+      "scene": "MVI_40161",
+      "architecture": "MAHA",
+      "rank": 1,
+      "mean_direction_error_deg": 2.96,
+      "mean_region_iou": 0.5239,
+      "roi_error": 0.4761,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 8
+    },
+    {
+      "scene": "MVI_40161",
+      "architecture": "STRIDE",
+      "rank": 2,
+      "mean_direction_error_deg": 3.21,
+      "mean_region_iou": 0.6196,
+      "roi_error": 0.3804,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40161",
+      "architecture": "ANGELA",
+      "rank": 3,
+      "mean_direction_error_deg": 3.41,
+      "mean_region_iou": 0.4712,
+      "roi_error": 0.5288,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40161",
+      "architecture": "RD",
+      "rank": 4,
+      "mean_direction_error_deg": 11.13,
+      "mean_region_iou": 0.4256,
+      "roi_error": 0.5744,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40161",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40161",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 38
+    },
+    {
+      "scene": "MVI_40162",
+      "architecture": "STRIDE",
+      "rank": 1,
+      "mean_direction_error_deg": 2.41,
+      "mean_region_iou": 0.6776,
+      "roi_error": 0.3224,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40162",
+      "architecture": "MAHA",
+      "rank": 2,
+      "mean_direction_error_deg": 2.96,
+      "mean_region_iou": 0.5341,
+      "roi_error": 0.4659,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 6
+    },
+    {
+      "scene": "MVI_40162",
+      "architecture": "RD",
+      "rank": 3,
+      "mean_direction_error_deg": 3.02,
+      "mean_region_iou": 0.3596,
+      "roi_error": 0.6404,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40162",
+      "architecture": "ANGELA",
+      "rank": 4,
+      "mean_direction_error_deg": 3.06,
+      "mean_region_iou": 0.7014,
+      "roi_error": 0.2986,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40162",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 4
+    },
+    {
+      "scene": "MVI_40162",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 71
+    },
+    {
+      "scene": "MVI_40171",
+      "architecture": "STRIDE",
+      "rank": 1,
+      "mean_direction_error_deg": 0.65,
+      "mean_region_iou": 0.5862,
+      "roi_error": 0.4138,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40171",
+      "architecture": "ANGELA",
+      "rank": 2,
+      "mean_direction_error_deg": 1.51,
+      "mean_region_iou": 0.6618,
+      "roi_error": 0.3382,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 1
+    },
+    {
+      "scene": "MVI_40171",
+      "architecture": "MAHA",
+      "rank": 3,
+      "mean_direction_error_deg": 3.64,
+      "mean_region_iou": 0.4461,
+      "roi_error": 0.5539,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40171",
+      "architecture": "RD",
+      "rank": 4,
+      "mean_direction_error_deg": 3.74,
+      "mean_region_iou": 0.4418,
+      "roi_error": 0.5582,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40171",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40171",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 43
+    },
+    {
+      "scene": "MVI_40172",
+      "architecture": "STRIDE",
+      "rank": 1,
+      "mean_direction_error_deg": 0.91,
+      "mean_region_iou": 0.5454,
+      "roi_error": 0.4546,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 4
+    },
+    {
+      "scene": "MVI_40172",
+      "architecture": "ANGELA",
+      "rank": 2,
+      "mean_direction_error_deg": 1.06,
+      "mean_region_iou": 0.3245,
+      "roi_error": 0.6755,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40172",
+      "architecture": "RD",
+      "rank": 3,
+      "mean_direction_error_deg": 2.11,
+      "mean_region_iou": 0.6041,
+      "roi_error": 0.3959,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40172",
+      "architecture": "MAHA",
+      "rank": 4,
+      "mean_direction_error_deg": 2.26,
+      "mean_region_iou": 0.6272,
+      "roi_error": 0.3728,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40172",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40172",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 75
+    },
+    {
+      "scene": "MVI_40181",
+      "architecture": "STRIDE",
+      "rank": 1,
+      "mean_direction_error_deg": 0.39,
+      "mean_region_iou": 0.6401,
+      "roi_error": 0.3599,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40181",
+      "architecture": "MAHA",
+      "rank": 2,
+      "mean_direction_error_deg": 0.54,
+      "mean_region_iou": 0.5633,
+      "roi_error": 0.4367,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 4
+    },
+    {
+      "scene": "MVI_40181",
+      "architecture": "RD",
+      "rank": 3,
+      "mean_direction_error_deg": 0.73,
+      "mean_region_iou": 0.6524,
+      "roi_error": 0.3476,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40181",
+      "architecture": "ANGELA",
+      "rank": 4,
+      "mean_direction_error_deg": 2.62,
+      "mean_region_iou": 0.3242,
+      "roi_error": 0.6758,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40181",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 1
+    },
+    {
+      "scene": "MVI_40181",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 96
+    },
+    {
+      "scene": "MVI_40191",
+      "architecture": "MAHA",
+      "rank": 1,
+      "mean_direction_error_deg": 4.25,
+      "mean_region_iou": 0.3794,
+      "roi_error": 0.6206,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 14
+    },
+    {
+      "scene": "MVI_40191",
+      "architecture": "ANGELA",
+      "rank": 2,
+      "mean_direction_error_deg": 5.75,
+      "mean_region_iou": 0.8406,
+      "roi_error": 0.1594,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40191",
+      "architecture": "RD",
+      "rank": 3,
+      "mean_direction_error_deg": 5.85,
+      "mean_region_iou": 0.8692,
+      "roi_error": 0.1308,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40191",
+      "architecture": "STRIDE",
+      "rank": 4,
+      "mean_direction_error_deg": 6.2,
+      "mean_region_iou": 0.8649,
+      "roi_error": 0.1351,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40191",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40191",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 198
+    },
+    {
+      "scene": "MVI_40192",
+      "architecture": "ANGELA",
+      "rank": 1,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 0,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40192",
+      "architecture": "STRIDE",
+      "rank": 2,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 0,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40192",
+      "architecture": "RD",
+      "rank": 3,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 0,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40192",
+      "architecture": "RSmap_2013",
+      "rank": 4,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 0,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40192",
+      "architecture": "MAHA",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 0,
+      "predicted_lane_count": 16
+    },
+    {
+      "scene": "MVI_40192",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 0,
+      "predicted_lane_count": 200
+    },
+    {
+      "scene": "MVI_40201",
+      "architecture": "MAHA",
+      "rank": 1,
+      "mean_direction_error_deg": 1.81,
+      "mean_region_iou": 0.6078,
+      "roi_error": 0.3922,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 6
+    },
+    {
+      "scene": "MVI_40201",
+      "architecture": "STRIDE",
+      "rank": 2,
+      "mean_direction_error_deg": 2.35,
+      "mean_region_iou": 0.8017,
+      "roi_error": 0.1983,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40201",
+      "architecture": "RD",
+      "rank": 3,
+      "mean_direction_error_deg": 2.63,
+      "mean_region_iou": 0.6578,
+      "roi_error": 0.3422,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 1
+    },
+    {
+      "scene": "MVI_40201",
+      "architecture": "ANGELA",
+      "rank": 4,
+      "mean_direction_error_deg": 2.66,
+      "mean_region_iou": 0.7587,
+      "roi_error": 0.2413,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40201",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 4
+    },
+    {
+      "scene": "MVI_40201",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 51
+    },
+    {
+      "scene": "MVI_40204",
+      "architecture": "ANGELA",
+      "rank": 1,
+      "mean_direction_error_deg": 1.29,
+      "mean_region_iou": 0.7583,
+      "roi_error": 0.2417,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40204",
+      "architecture": "MAHA",
+      "rank": 2,
+      "mean_direction_error_deg": 1.29,
+      "mean_region_iou": 0.5442,
+      "roi_error": 0.4558,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 6
+    },
+    {
+      "scene": "MVI_40204",
+      "architecture": "STRIDE",
+      "rank": 3,
+      "mean_direction_error_deg": 1.65,
+      "mean_region_iou": 0.7337,
+      "roi_error": 0.2663,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40204",
+      "architecture": "RD",
+      "rank": 4,
+      "mean_direction_error_deg": 7.14,
+      "mean_region_iou": 0.6314,
+      "roi_error": 0.3686,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 1
+    },
+    {
+      "scene": "MVI_40204",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40204",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 88
+    },
+    {
+      "scene": "MVI_40211",
+      "architecture": "STRIDE",
+      "rank": 1,
+      "mean_direction_error_deg": 0.2,
+      "mean_region_iou": 0.7132,
+      "roi_error": 0.2868,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40211",
+      "architecture": "ANGELA",
+      "rank": 2,
+      "mean_direction_error_deg": 0.33,
+      "mean_region_iou": 0.6825,
+      "roi_error": 0.3175,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40211",
+      "architecture": "MAHA",
+      "rank": 3,
+      "mean_direction_error_deg": 0.38,
+      "mean_region_iou": 0.6981,
+      "roi_error": 0.3019,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 6
+    },
+    {
+      "scene": "MVI_40211",
+      "architecture": "RD",
+      "rank": 4,
+      "mean_direction_error_deg": 0.88,
+      "mean_region_iou": 0.6969,
+      "roi_error": 0.3031,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40211",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 1
+    },
+    {
+      "scene": "MVI_40211",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 135
+    },
+    {
+      "scene": "MVI_40212",
+      "architecture": "MAHA",
+      "rank": 1,
+      "mean_direction_error_deg": 0.78,
+      "mean_region_iou": 0.7788,
+      "roi_error": 0.2212,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 5
+    },
+    {
+      "scene": "MVI_40212",
+      "architecture": "RD",
+      "rank": 2,
+      "mean_direction_error_deg": 0.82,
+      "mean_region_iou": 0.7254,
+      "roi_error": 0.2746,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40212",
+      "architecture": "STRIDE",
+      "rank": 3,
+      "mean_direction_error_deg": 0.89,
+      "mean_region_iou": 0.8034,
+      "roi_error": 0.1966,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40212",
+      "architecture": "ANGELA",
+      "rank": 4,
+      "mean_direction_error_deg": 1.44,
+      "mean_region_iou": 0.8236,
+      "roi_error": 0.1764,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40212",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40212",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 164
+    },
+    {
+      "scene": "MVI_40213",
+      "architecture": "STRIDE",
+      "rank": 1,
+      "mean_direction_error_deg": 0.76,
+      "mean_region_iou": 0.7784,
+      "roi_error": 0.2216,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40213",
+      "architecture": "ANGELA",
+      "rank": 2,
+      "mean_direction_error_deg": 1.06,
+      "mean_region_iou": 0.7498,
+      "roi_error": 0.2502,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40213",
+      "architecture": "MAHA",
+      "rank": 3,
+      "mean_direction_error_deg": 1.25,
+      "mean_region_iou": 0.7158,
+      "roi_error": 0.2842,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 7
+    },
+    {
+      "scene": "MVI_40213",
+      "architecture": "RD",
+      "rank": 4,
+      "mean_direction_error_deg": 2.1,
+      "mean_region_iou": 0.7076,
+      "roi_error": 0.2924,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40213",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 1
+    },
+    {
+      "scene": "MVI_40213",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 200
+    },
+    {
+      "scene": "MVI_40241",
+      "architecture": "MAHA",
+      "rank": 1,
+      "mean_direction_error_deg": 6.97,
+      "mean_region_iou": 0.6244,
+      "roi_error": 0.3756,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 7
+    },
+    {
+      "scene": "MVI_40241",
+      "architecture": "RD",
+      "rank": 2,
+      "mean_direction_error_deg": 8.82,
+      "mean_region_iou": 0.7811,
+      "roi_error": 0.2189,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40241",
+      "architecture": "STRIDE",
+      "rank": 3,
+      "mean_direction_error_deg": 10.82,
+      "mean_region_iou": 0.7517,
+      "roi_error": 0.2483,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40241",
+      "architecture": "ANGELA",
+      "rank": 4,
+      "mean_direction_error_deg": 11.09,
+      "mean_region_iou": 0.7419,
+      "roi_error": 0.2581,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40241",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 4
+    },
+    {
+      "scene": "MVI_40241",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 187
+    },
+    {
+      "scene": "MVI_40243",
+      "architecture": "MAHA",
+      "rank": 1,
+      "mean_direction_error_deg": 2.38,
+      "mean_region_iou": 0.6178,
+      "roi_error": 0.3822,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 10
+    },
+    {
+      "scene": "MVI_40243",
+      "architecture": "ANGELA",
+      "rank": 2,
+      "mean_direction_error_deg": 7.18,
+      "mean_region_iou": 0.6824,
+      "roi_error": 0.3176,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40243",
+      "architecture": "STRIDE",
+      "rank": 3,
+      "mean_direction_error_deg": 7.73,
+      "mean_region_iou": 0.7353,
+      "roi_error": 0.2647,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40243",
+      "architecture": "RD",
+      "rank": 4,
+      "mean_direction_error_deg": 13.98,
+      "mean_region_iou": 0.5706,
+      "roi_error": 0.4294,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40243",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40243",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 79
+    },
+    {
+      "scene": "MVI_40244",
+      "architecture": "MAHA",
+      "rank": 1,
+      "mean_direction_error_deg": 0.97,
+      "mean_region_iou": 0.5706,
+      "roi_error": 0.4294,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 10
+    },
+    {
+      "scene": "MVI_40244",
+      "architecture": "RD",
+      "rank": 2,
+      "mean_direction_error_deg": 2.88,
+      "mean_region_iou": 0.6693,
+      "roi_error": 0.3307,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 4
+    },
+    {
+      "scene": "MVI_40244",
+      "architecture": "STRIDE",
+      "rank": 3,
+      "mean_direction_error_deg": 4.73,
+      "mean_region_iou": 0.6999,
+      "roi_error": 0.3001,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40244",
+      "architecture": "ANGELA",
+      "rank": 4,
+      "mean_direction_error_deg": 4.88,
+      "mean_region_iou": 0.6577,
+      "roi_error": 0.3423,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40244",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 4
+    },
+    {
+      "scene": "MVI_40244",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 77
+    },
+    {
+      "scene": "MVI_40711",
+      "architecture": "MAHA",
+      "rank": 1,
+      "mean_direction_error_deg": 15.81,
+      "mean_region_iou": 0.5777,
+      "roi_error": 0.4223,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40711",
+      "architecture": "RD",
+      "rank": 2,
+      "mean_direction_error_deg": 15.88,
+      "mean_region_iou": 0.57,
+      "roi_error": 0.43,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40711",
+      "architecture": "STRIDE",
+      "rank": 3,
+      "mean_direction_error_deg": 16.88,
+      "mean_region_iou": 0.5236,
+      "roi_error": 0.4764,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 4
+    },
+    {
+      "scene": "MVI_40711",
+      "architecture": "ANGELA",
+      "rank": 4,
+      "mean_direction_error_deg": 17.48,
+      "mean_region_iou": 0.303,
+      "roi_error": 0.697,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 7
+    },
+    {
+      "scene": "MVI_40711",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40711",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 34
+    },
+    {
+      "scene": "MVI_40714",
+      "architecture": "MAHA",
+      "rank": 1,
+      "mean_direction_error_deg": 1.73,
+      "mean_region_iou": 0.5487,
+      "roi_error": 0.4513,
+      "gt_lane_count": 4,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40714",
+      "architecture": "RD",
+      "rank": 2,
+      "mean_direction_error_deg": 7.09,
+      "mean_region_iou": 0.5016,
+      "roi_error": 0.4984,
+      "gt_lane_count": 4,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40714",
+      "architecture": "STRIDE",
+      "rank": 3,
+      "mean_direction_error_deg": 8.49,
+      "mean_region_iou": 0.3896,
+      "roi_error": 0.6104,
+      "gt_lane_count": 4,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40714",
+      "architecture": "ANGELA",
+      "rank": 4,
+      "mean_direction_error_deg": 12.45,
+      "mean_region_iou": 0.3603,
+      "roi_error": 0.6397,
+      "gt_lane_count": 4,
+      "predicted_lane_count": 6
+    },
+    {
+      "scene": "MVI_40714",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 4,
+      "predicted_lane_count": 1
+    },
+    {
+      "scene": "MVI_40714",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 4,
+      "predicted_lane_count": 48
+    },
+    {
+      "scene": "MVI_40742",
+      "architecture": "ANGELA",
+      "rank": 1,
+      "mean_direction_error_deg": 0.8,
+      "mean_region_iou": 0.855,
+      "roi_error": 0.145,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 1
+    },
+    {
+      "scene": "MVI_40742",
+      "architecture": "MAHA",
+      "rank": 2,
+      "mean_direction_error_deg": 2.86,
+      "mean_region_iou": 0.5193,
+      "roi_error": 0.4807,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40742",
+      "architecture": "STRIDE",
+      "rank": 3,
+      "mean_direction_error_deg": 3.3,
+      "mean_region_iou": 0.6923,
+      "roi_error": 0.3077,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 1
+    },
+    {
+      "scene": "MVI_40742",
+      "architecture": "RD",
+      "rank": 4,
+      "mean_direction_error_deg": 5.6,
+      "mean_region_iou": 0.876,
+      "roi_error": 0.124,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 1
+    },
+    {
+      "scene": "MVI_40742",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 5
+    },
+    {
+      "scene": "MVI_40742",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 73
+    },
+    {
+      "scene": "MVI_40751",
+      "architecture": "RD",
+      "rank": 1,
+      "mean_direction_error_deg": 2.41,
+      "mean_region_iou": 0.3878,
+      "roi_error": 0.6122,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 1
+    },
+    {
+      "scene": "MVI_40751",
+      "architecture": "ANGELA",
+      "rank": 2,
+      "mean_direction_error_deg": 3.15,
+      "mean_region_iou": 0.3868,
+      "roi_error": 0.6132,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 4
+    },
+    {
+      "scene": "MVI_40751",
+      "architecture": "STRIDE",
+      "rank": 3,
+      "mean_direction_error_deg": 3.91,
+      "mean_region_iou": 0.602,
+      "roi_error": 0.398,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40751",
+      "architecture": "MAHA",
+      "rank": 4,
+      "mean_direction_error_deg": 5.55,
+      "mean_region_iou": 0.3946,
+      "roi_error": 0.6054,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 6
+    },
+    {
+      "scene": "MVI_40751",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 4
+    },
+    {
+      "scene": "MVI_40751",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 12
+    },
+    {
+      "scene": "MVI_40752",
+      "architecture": "MAHA",
+      "rank": 1,
+      "mean_direction_error_deg": 1.77,
+      "mean_region_iou": 0.6939,
+      "roi_error": 0.3061,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 5
+    },
+    {
+      "scene": "MVI_40752",
+      "architecture": "STRIDE",
+      "rank": 2,
+      "mean_direction_error_deg": 1.87,
+      "mean_region_iou": 0.609,
+      "roi_error": 0.391,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40752",
+      "architecture": "ANGELA",
+      "rank": 3,
+      "mean_direction_error_deg": 2.34,
+      "mean_region_iou": 0.5858,
+      "roi_error": 0.4142,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40752",
+      "architecture": "RD",
+      "rank": 4,
+      "mean_direction_error_deg": 2.67,
+      "mean_region_iou": 0.6134,
+      "roi_error": 0.3866,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40752",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40752",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 159
+    },
+    {
+      "scene": "MVI_40761",
+      "architecture": "RD",
+      "rank": 1,
+      "mean_direction_error_deg": 0.95,
+      "mean_region_iou": 0.4669,
+      "roi_error": 0.5331,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 1
+    },
+    {
+      "scene": "MVI_40761",
+      "architecture": "ANGELA",
+      "rank": 2,
+      "mean_direction_error_deg": 1.15,
+      "mean_region_iou": 0.2745,
+      "roi_error": 0.7255,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 1
+    },
+    {
+      "scene": "MVI_40761",
+      "architecture": "MAHA",
+      "rank": 3,
+      "mean_direction_error_deg": 1.44,
+      "mean_region_iou": 0.2958,
+      "roi_error": 0.7042,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40761",
+      "architecture": "STRIDE",
+      "rank": 4,
+      "mean_direction_error_deg": 1.45,
+      "mean_region_iou": 0.4429,
+      "roi_error": 0.5571,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 1
+    },
+    {
+      "scene": "MVI_40761",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 4
+    },
+    {
+      "scene": "MVI_40761",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 3,
+      "predicted_lane_count": 165
+    },
+    {
+      "scene": "MVI_40793",
+      "architecture": "RD",
+      "rank": 1,
+      "mean_direction_error_deg": 0.07,
+      "mean_region_iou": 0.5118,
+      "roi_error": 0.4882,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 1
+    },
+    {
+      "scene": "MVI_40793",
+      "architecture": "MAHA",
+      "rank": 2,
+      "mean_direction_error_deg": 6.52,
+      "mean_region_iou": 0.5668,
+      "roi_error": 0.4332,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 5
+    },
+    {
+      "scene": "MVI_40793",
+      "architecture": "STRIDE",
+      "rank": 3,
+      "mean_direction_error_deg": 7.37,
+      "mean_region_iou": 0.6013,
+      "roi_error": 0.3987,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40793",
+      "architecture": "ANGELA",
+      "rank": 4,
+      "mean_direction_error_deg": 7.71,
+      "mean_region_iou": 0.3993,
+      "roi_error": 0.6007,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40793",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40793",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 331
+    },
+    {
+      "scene": "MVI_40863",
+      "architecture": "ANGELA",
+      "rank": 1,
+      "mean_direction_error_deg": 0.11,
+      "mean_region_iou": 0.752,
+      "roi_error": 0.248,
+      "gt_lane_count": 1,
+      "predicted_lane_count": 1
+    },
+    {
+      "scene": "MVI_40863",
+      "architecture": "STRIDE",
+      "rank": 2,
+      "mean_direction_error_deg": 0.11,
+      "mean_region_iou": 0.4688,
+      "roi_error": 0.5312,
+      "gt_lane_count": 1,
+      "predicted_lane_count": 1
+    },
+    {
+      "scene": "MVI_40863",
+      "architecture": "RD",
+      "rank": 3,
+      "mean_direction_error_deg": 1.71,
+      "mean_region_iou": 0.779,
+      "roi_error": 0.221,
+      "gt_lane_count": 1,
+      "predicted_lane_count": 1
+    },
+    {
+      "scene": "MVI_40863",
+      "architecture": "MAHA",
+      "rank": 4,
+      "mean_direction_error_deg": 1.91,
+      "mean_region_iou": 0.7882,
+      "roi_error": 0.2118,
+      "gt_lane_count": 1,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40863",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 1,
+      "predicted_lane_count": 4
+    },
+    {
+      "scene": "MVI_40863",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 1,
+      "predicted_lane_count": 71
+    },
+    {
+      "scene": "MVI_40962",
+      "architecture": "STRIDE",
+      "rank": 1,
+      "mean_direction_error_deg": 2.3,
+      "mean_region_iou": 0.7631,
+      "roi_error": 0.2369,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40962",
+      "architecture": "RD",
+      "rank": 2,
+      "mean_direction_error_deg": 2.86,
+      "mean_region_iou": 0.7893,
+      "roi_error": 0.2107,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40962",
+      "architecture": "MAHA",
+      "rank": 3,
+      "mean_direction_error_deg": 3.06,
+      "mean_region_iou": 0.7979,
+      "roi_error": 0.2021,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40962",
+      "architecture": "ANGELA",
+      "rank": 4,
+      "mean_direction_error_deg": 4.29,
+      "mean_region_iou": 0.6016,
+      "roi_error": 0.3984,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40962",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 4
+    },
+    {
+      "scene": "MVI_40962",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 118
+    },
+    {
+      "scene": "MVI_40963",
+      "architecture": "STRIDE",
+      "rank": 1,
+      "mean_direction_error_deg": 5.15,
+      "mean_region_iou": 0.8417,
+      "roi_error": 0.1583,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40963",
+      "architecture": "ANGELA",
+      "rank": 2,
+      "mean_direction_error_deg": 11.65,
+      "mean_region_iou": 0.6318,
+      "roi_error": 0.3682,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40963",
+      "architecture": "MAHA",
+      "rank": 3,
+      "mean_direction_error_deg": 12.05,
+      "mean_region_iou": 0.6794,
+      "roi_error": 0.3206,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 4
+    },
+    {
+      "scene": "MVI_40963",
+      "architecture": "RD",
+      "rank": 4,
+      "mean_direction_error_deg": 12.25,
+      "mean_region_iou": 0.6807,
+      "roi_error": 0.3193,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 4
+    },
+    {
+      "scene": "MVI_40963",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40963",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 145
+    },
+    {
+      "scene": "MVI_40991",
+      "architecture": "ANGELA",
+      "rank": 1,
+      "mean_direction_error_deg": 5.86,
+      "mean_region_iou": 0.6761,
+      "roi_error": 0.3239,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40991",
+      "architecture": "STRIDE",
+      "rank": 2,
+      "mean_direction_error_deg": 6.01,
+      "mean_region_iou": 0.721,
+      "roi_error": 0.279,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40991",
+      "architecture": "MAHA",
+      "rank": 3,
+      "mean_direction_error_deg": 8.01,
+      "mean_region_iou": 0.578,
+      "roi_error": 0.422,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 5
+    },
+    {
+      "scene": "MVI_40991",
+      "architecture": "RD",
+      "rank": 4,
+      "mean_direction_error_deg": 8.56,
+      "mean_region_iou": 0.6303,
+      "roi_error": 0.3697,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40991",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 4
+    },
+    {
+      "scene": "MVI_40991",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 63
+    },
+    {
+      "scene": "MVI_40992",
+      "architecture": "MAHA",
+      "rank": 1,
+      "mean_direction_error_deg": 6.77,
+      "mean_region_iou": 0.5736,
+      "roi_error": 0.4264,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 5
+    },
+    {
+      "scene": "MVI_40992",
+      "architecture": "STRIDE",
+      "rank": 2,
+      "mean_direction_error_deg": 6.97,
+      "mean_region_iou": 0.7554,
+      "roi_error": 0.2446,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40992",
+      "architecture": "ANGELA",
+      "rank": 3,
+      "mean_direction_error_deg": 7.02,
+      "mean_region_iou": 0.6899,
+      "roi_error": 0.3101,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_40992",
+      "architecture": "RD",
+      "rank": 4,
+      "mean_direction_error_deg": 7.27,
+      "mean_region_iou": 0.6969,
+      "roi_error": 0.3031,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40992",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 3
+    },
+    {
+      "scene": "MVI_40992",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 82
+    },
+    {
+      "scene": "MVI_41063",
+      "architecture": "RD",
+      "rank": 1,
+      "mean_direction_error_deg": 1.66,
+      "mean_region_iou": 0.6221,
+      "roi_error": 0.3779,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 1
+    },
+    {
+      "scene": "MVI_41063",
+      "architecture": "MAHA",
+      "rank": 2,
+      "mean_direction_error_deg": 1.74,
+      "mean_region_iou": 0.7015,
+      "roi_error": 0.2985,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 7
+    },
+    {
+      "scene": "MVI_41063",
+      "architecture": "STRIDE",
+      "rank": 3,
+      "mean_direction_error_deg": 2.25,
+      "mean_region_iou": 0.8175,
+      "roi_error": 0.1825,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_41063",
+      "architecture": "ANGELA",
+      "rank": 4,
+      "mean_direction_error_deg": 2.3,
+      "mean_region_iou": 0.8278,
+      "roi_error": 0.1722,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_41063",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 5
+    },
+    {
+      "scene": "MVI_41063",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 47
+    },
+    {
+      "scene": "MVI_63521",
+      "architecture": "RD",
+      "rank": 1,
+      "mean_direction_error_deg": 11.64,
+      "mean_region_iou": 0.7434,
+      "roi_error": 0.2566,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_63521",
+      "architecture": "MAHA",
+      "rank": 2,
+      "mean_direction_error_deg": 11.84,
+      "mean_region_iou": 0.7424,
+      "roi_error": 0.2576,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_63521",
+      "architecture": "ANGELA",
+      "rank": 3,
+      "mean_direction_error_deg": 13.54,
+      "mean_region_iou": 0.7997,
+      "roi_error": 0.2003,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_63521",
+      "architecture": "STRIDE",
+      "rank": 4,
+      "mean_direction_error_deg": 14.54,
+      "mean_region_iou": 0.6483,
+      "roi_error": 0.3517,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_63521",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 4
+    },
+    {
+      "scene": "MVI_63521",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 130
+    },
+    {
+      "scene": "MVI_63552",
+      "architecture": "STRIDE",
+      "rank": 1,
+      "mean_direction_error_deg": 1.73,
+      "mean_region_iou": 0.5486,
+      "roi_error": 0.4514,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 1
+    },
+    {
+      "scene": "MVI_63552",
+      "architecture": "MAHA",
+      "rank": 2,
+      "mean_direction_error_deg": 2.81,
+      "mean_region_iou": 0.596,
+      "roi_error": 0.404,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 5
+    },
+    {
+      "scene": "MVI_63552",
+      "architecture": "ANGELA",
+      "rank": 3,
+      "mean_direction_error_deg": 3.11,
+      "mean_region_iou": 0.5718,
+      "roi_error": 0.4282,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_63552",
+      "architecture": "RD",
+      "rank": 4,
+      "mean_direction_error_deg": 3.13,
+      "mean_region_iou": 0.5318,
+      "roi_error": 0.4682,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 1
+    },
+    {
+      "scene": "MVI_63552",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 4
+    },
+    {
+      "scene": "MVI_63552",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 94
+    },
+    {
+      "scene": "MVI_63563",
+      "architecture": "MAHA",
+      "rank": 1,
+      "mean_direction_error_deg": 0.18,
+      "mean_region_iou": 0.6045,
+      "roi_error": 0.3955,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 6
+    },
+    {
+      "scene": "MVI_63563",
+      "architecture": "ANGELA",
+      "rank": 2,
+      "mean_direction_error_deg": 0.98,
+      "mean_region_iou": 0.5905,
+      "roi_error": 0.4095,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 2
+    },
+    {
+      "scene": "MVI_63563",
+      "architecture": "RD",
+      "rank": 3,
+      "mean_direction_error_deg": 6.53,
+      "mean_region_iou": 0.5074,
+      "roi_error": 0.4926,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 1
+    },
+    {
+      "scene": "MVI_63563",
+      "architecture": "STRIDE",
+      "rank": 4,
+      "mean_direction_error_deg": 8.73,
+      "mean_region_iou": 0.5314,
+      "roi_error": 0.4686,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 1
+    },
+    {
+      "scene": "MVI_63563",
+      "architecture": "RSmap_2013",
+      "rank": 5,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 4
+    },
+    {
+      "scene": "MVI_63563",
+      "architecture": "VSTC_2015",
+      "rank": 6,
+      "mean_direction_error_deg": null,
+      "mean_region_iou": 0.0,
+      "roi_error": 1.0,
+      "gt_lane_count": 2,
+      "predicted_lane_count": 121
+    }
+  ],
+  "vstc_rsmap_note": "VSTC_2015 and RSmap_2013 detect lanes but produce representations whose bounding boxes have zero IoU overlap with the GT lane polygons. They use bbox fallback instead of actual region masks for matching."
+}

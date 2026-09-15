@@ -1,0 +1,50 @@
+{
+  "scene": "MVI_40714",
+  "source": "official UA-DETRAC tracked bounding boxes",
+  "method": "robust first-to-last bottom-centre displacement for contiguous track segments uniquely contained by each annotated lane polygon",
+  "xml_path": "C:\\never ever give up\\PAPER\\archive (1)\\DETRAC-Test-Annotations-XML\\DETRAC-Test-Annotations-XML\\MVI_40714.xml",
+  "track_count": 62,
+  "ambiguous_or_outside_track_points": 4239,
+  "lanes": {
+    "1": {
+      "angle_deg": 129.361,
+      "track_segments": 32,
+      "resultant_length": 0.8754,
+      "line_comparison": {
+        "labelme_a_to_b_angle_deg": 122.329,
+        "direct_error_deg": 7.032,
+        "flipped_error_deg": 172.968
+      }
+    },
+    "2": {
+      "angle_deg": 93.302,
+      "track_segments": 4,
+      "resultant_length": 0.9893,
+      "line_comparison": {
+        "labelme_a_to_b_angle_deg": 100.267,
+        "direct_error_deg": 6.965,
+        "flipped_error_deg": 173.035
+      }
+    },
+    "3": {
+      "angle_deg": 216.351,
+      "track_segments": 20,
+      "resultant_length": 0.993,
+      "line_comparison": {
+        "labelme_a_to_b_angle_deg": 51.766,
+        "direct_error_deg": 164.585,
+        "flipped_error_deg": 15.415
+      }
+    },
+    "4": {
+      "angle_deg": 226.925,
+      "track_segments": 7,
+      "resultant_length": 0.9552,
+      "line_comparison": {
+        "labelme_a_to_b_angle_deg": 35.932,
+        "direct_error_deg": 169.007,
+        "flipped_error_deg": 10.993
+      }
+    }
+  }
+}

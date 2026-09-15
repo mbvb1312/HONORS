@@ -1,0 +1,387 @@
+{
+  "method": "STRIDE_R_POINT",
+  "lane_count": 7,
+  "lanes": [
+    {
+      "lane_id": 0,
+      "centroid": [
+        100.70266120777892,
+        252.99948822927328
+      ],
+      "bbox": [
+        46,
+        212,
+        102,
+        76
+      ],
+      "area": 3908,
+      "direction_angle": 220.3,
+      "direction_vector": [
+        -0.7629990566643687,
+        -0.6463995974080455
+      ],
+      "cardinal_direction": "LEFT",
+      "coherence": 1.0,
+      "confidence": 1.0,
+      "region_label": 1
+    },
+    {
+      "lane_id": 1,
+      "centroid": [
+        250.42057761732852,
+        175.12815884476535
+      ],
+      "bbox": [
+        234,
+        148,
+        32,
+        50
+      ],
+      "area": 1108,
+      "direction_angle": 126.9,
+      "direction_vector": [
+        -0.6002135076665891,
+        0.7998398247240315
+      ],
+      "cardinal_direction": "DOWN",
+      "coherence": 1.0,
+      "confidence": 1.0,
+      "region_label": 2
+    },
+    {
+      "lane_id": 2,
+      "centroid": [
+        336.4166666666667,
+        129.44444444444446
+      ],
+      "bbox": [
+        308,
+        108,
+        50,
+        40
+      ],
+      "area": 864,
+      "direction_angle": 156.8,
+      "direction_vector": [
+        -0.9192540786048132,
+        0.3936647545417494
+      ],
+      "cardinal_direction": "LEFT",
+      "coherence": 1.0,
+      "confidence": 1.0,
+      "region_label": 3
+    },
+    {
+      "lane_id": 3,
+      "centroid": [
+        386.2473324797268,
+        478.0279556124627
+      ],
+      "bbox": [
+        192,
+        284,
+        316,
+        256
+      ],
+      "area": 9372,
+      "direction_angle": 144.1,
+      "direction_vector": [
+        -0.810208585940325,
+        0.5861416614339737
+      ],
+      "cardinal_direction": "LEFT",
+      "coherence": 1.0,
+      "confidence": 1.0,
+      "region_label": 4
+    },
+    {
+      "lane_id": 4,
+      "centroid": [
+        427.198224852071,
+        360.08579881656806
+      ],
+      "bbox": [
+        394,
+        310,
+        62,
+        114
+      ],
+      "area": 1352,
+      "direction_angle": 117.4,
+      "direction_vector": [
+        -0.46045810058781117,
+        0.8876814392579497
+      ],
+      "cardinal_direction": "DOWN",
+      "coherence": 1.0,
+      "confidence": 1.0,
+      "region_label": 5
+    },
+    {
+      "lane_id": 5,
+      "centroid": [
+        468.7803970223325,
+        134.70347394540943
+      ],
+      "bbox": [
+        440,
+        94,
+        56,
+        78
+      ],
+      "area": 3224,
+      "direction_angle": 264.1,
+      "direction_vector": [
+        -0.10215653017148787,
+        -0.9947683365202784
+      ],
+      "cardinal_direction": "UP",
+      "coherence": 1.0,
+      "confidence": 1.0,
+      "region_label": 6
+    },
+    {
+      "lane_id": 6,
+      "centroid": [
+        543.5097629009763,
+        171.03835425383542
+      ],
+      "bbox": [
+        512,
+        104,
+        62,
+        140
+      ],
+      "area": 2868,
+      "direction_angle": 117.3,
+      "direction_vector": [
+        -0.45817814843801696,
+        0.8888603851527587
+      ],
+      "cardinal_direction": "DOWN",
+      "coherence": 1.0,
+      "confidence": 1.0,
+      "region_label": 7
+    }
+  ],
+  "operational_lanes": [
+    {
+      "lane_id": 0,
+      "centroid": [
+        100.70266120777892,
+        252.99948822927328
+      ],
+      "bbox": [
+        46,
+        212,
+        102,
+        76
+      ],
+      "area": 3908,
+      "direction_angle": 220.3,
+      "direction_vector": [
+        -0.7629990566643687,
+        -0.6463995974080455
+      ],
+      "cardinal_direction": "LEFT",
+      "coherence": 1.0,
+      "confidence": 1.0,
+      "region_label": 1
+    },
+    {
+      "lane_id": 1,
+      "centroid": [
+        250.42057761732852,
+        175.12815884476535
+      ],
+      "bbox": [
+        234,
+        148,
+        32,
+        50
+      ],
+      "area": 1108,
+      "direction_angle": 126.9,
+      "direction_vector": [
+        -0.6002135076665891,
+        0.7998398247240315
+      ],
+      "cardinal_direction": "DOWN",
+      "coherence": 1.0,
+      "confidence": 1.0,
+      "region_label": 2
+    },
+    {
+      "lane_id": 2,
+      "centroid": [
+        336.4166666666667,
+        129.44444444444446
+      ],
+      "bbox": [
+        308,
+        108,
+        50,
+        40
+      ],
+      "area": 864,
+      "direction_angle": 156.8,
+      "direction_vector": [
+        -0.9192540786048132,
+        0.3936647545417494
+      ],
+      "cardinal_direction": "LEFT",
+      "coherence": 1.0,
+      "confidence": 1.0,
+      "region_label": 3
+    },
+    {
+      "lane_id": 3,
+      "centroid": [
+        386.2473324797268,
+        478.0279556124627
+      ],
+      "bbox": [
+        192,
+        284,
+        316,
+        256
+      ],
+      "area": 9372,
+      "direction_angle": 144.1,
+      "direction_vector": [
+        -0.810208585940325,
+        0.5861416614339737
+      ],
+      "cardinal_direction": "LEFT",
+      "coherence": 1.0,
+      "confidence": 1.0,
+      "region_label": 4
+    },
+    {
+      "lane_id": 4,
+      "centroid": [
+        427.198224852071,
+        360.08579881656806
+      ],
+      "bbox": [
+        394,
+        310,
+        62,
+        114
+      ],
+      "area": 1352,
+      "direction_angle": 117.4,
+      "direction_vector": [
+        -0.46045810058781117,
+        0.8876814392579497
+      ],
+      "cardinal_direction": "DOWN",
+      "coherence": 1.0,
+      "confidence": 1.0,
+      "region_label": 5
+    },
+    {
+      "lane_id": 5,
+      "centroid": [
+        468.7803970223325,
+        134.70347394540943
+      ],
+      "bbox": [
+        440,
+        94,
+        56,
+        78
+      ],
+      "area": 3224,
+      "direction_angle": 264.1,
+      "direction_vector": [
+        -0.10215653017148787,
+        -0.9947683365202784
+      ],
+      "cardinal_direction": "UP",
+      "coherence": 1.0,
+      "confidence": 1.0,
+      "region_label": 6
+    },
+    {
+      "lane_id": 6,
+      "centroid": [
+        543.5097629009763,
+        171.03835425383542
+      ],
+      "bbox": [
+        512,
+        104,
+        62,
+        140
+      ],
+      "area": 2868,
+      "direction_angle": 117.3,
+      "direction_vector": [
+        -0.45817814843801696,
+        0.8888603851527587
+      ],
+      "cardinal_direction": "DOWN",
+      "coherence": 1.0,
+      "confidence": 1.0,
+      "region_label": 7
+    }
+  ],
+  "total_displacements": 9907,
+  "global_confidence": 0.5015,
+  "insufficient_data": false,
+  "abstain": false,
+  "reliability": {
+    "status": "reliable",
+    "score": 0.5015,
+    "valid_windows": 6,
+    "pair_count": 15,
+    "spatial_consensus": 0.2367,
+    "direction_consensus": 0.7182,
+    "segments_per_window": [
+      250,
+      250,
+      250,
+      250,
+      250,
+      250
+    ]
+  },
+  "direction_groups": [
+    {
+      "angle_deg": 125.8,
+      "bins": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    }
+  ],
+  "video_info": {
+    "width": 960,
+    "height": 540,
+    "fps": 25.0,
+    "total_frames": 906,
+    "duration_s": 36.2
+  },
+  "timestamp": "2026-07-28T22:17:34.271063",
+  "parameters": {
+    "evidence_scale": 0.5,
+    "direction_bins": 12,
+    "swept_width_fraction": 0.16,
+    "flow_sigma": 4.130450943904309,
+    "min_direction_purity": 0.0,
+    "window_target_segments": 250,
+    "window_min_segments": 80,
+    "reliability_threshold": 0.5
+  }
+}

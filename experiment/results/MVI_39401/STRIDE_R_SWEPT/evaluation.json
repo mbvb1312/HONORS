@@ -1,0 +1,81 @@
+{
+  "architecture": "STRIDE_R_SWEPT",
+  "timestamp": "2026-07-28T22:25:52.109040",
+  "gt_lane_count": 3,
+  "predicted_lane_count": 5,
+  "pre_merge_lane_count": 5,
+  "lanes_merged": 0,
+  "lane_count_correct": false,
+  "lane_count_error": 2,
+  "lane_matches": [
+    {
+      "gt_lane_id": 1,
+      "pred_lane_id": 1,
+      "direction_error_deg": 22.24,
+      "direction_error_undirected_deg": 22.24,
+      "direction_error_directed_deg": 22.24,
+      "best_gt_angle_deg": 103.14,
+      "directed_gt_angle_deg": 103.14,
+      "predicted_angle_deg": 80.9,
+      "region_iou": 0.4474
+    },
+    {
+      "gt_lane_id": 2,
+      "pred_lane_id": 3,
+      "direction_error_deg": 24.07,
+      "direction_error_undirected_deg": 24.07,
+      "direction_error_directed_deg": 24.07,
+      "best_gt_angle_deg": 60.27,
+      "directed_gt_angle_deg": 60.27,
+      "predicted_angle_deg": 36.2,
+      "region_iou": 0.7517
+    },
+    {
+      "gt_lane_id": 3,
+      "pred_lane_id": 4,
+      "direction_error_deg": 7.19,
+      "direction_error_undirected_deg": 7.19,
+      "direction_error_directed_deg": 172.81,
+      "best_gt_angle_deg": 212.39,
+      "directed_gt_angle_deg": 32.39,
+      "predicted_angle_deg": 205.2,
+      "region_iou": 0.6586
+    }
+  ],
+  "matched_lane_count": 3,
+  "region_precision": 0.6,
+  "region_recall": 1.0,
+  "region_f1": 0.75,
+  "direction_coverage": 1.0,
+  "mean_direction_error_deg": 17.83,
+  "mean_direction_error_undirected_deg": 17.83,
+  "mean_direction_error_directed_deg": 73.04,
+  "max_direction_error_deg": 24.07,
+  "mean_region_iou": 0.6192,
+  "mean_region_iou_recall_aware": 0.6192,
+  "mean_region_iou_precision_aware": 0.3715,
+  "mean_region_iou_symmetric": 0.3715,
+  "mean_region_iou_matched": 0.6192,
+  "roi_error": 0.3808,
+  "mask_source": "detector regions",
+  "global_confidence": 0.5416,
+  "reliability": {
+    "status": "reliable",
+    "score": 0.5416,
+    "valid_windows": 6,
+    "pair_count": 15,
+    "spatial_consensus": 0.3402,
+    "direction_consensus": 0.7064,
+    "segments_per_window": [
+      250,
+      250,
+      250,
+      250,
+      250,
+      250
+    ]
+  },
+  "abstain": false,
+  "minimum_match_iou": 0.05,
+  "note": "Recall-aware IoU assigns zero to unmatched GT lanes. Direction is reported as annotated A-to-B and with orientation ignored because LabelMe line direction may be ambiguous."
+}

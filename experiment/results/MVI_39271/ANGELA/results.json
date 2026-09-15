@@ -1,0 +1,91 @@
+{
+  "method": "ANGELA_VMM-CC",
+  "timestamp": "2026-04-19T04:49:12.661430",
+  "lane_count": 2,
+  "lanes": [
+    {
+      "lane_id": 0,
+      "centroid": [
+        387.66367356719024,
+        332.9694552516915
+      ],
+      "bbox": [
+        0,
+        188,
+        959,
+        316
+      ],
+      "area": 158587,
+      "direction_angle": 166.7,
+      "direction_vector": [
+        -0.9730702288075156,
+        0.23050884974006788
+      ],
+      "cardinal_direction": "LEFT",
+      "coherence": 0.914,
+      "confidence": 0.914,
+      "region_label": 2
+    },
+    {
+      "lane_id": 1,
+      "centroid": [
+        880.9997160200206,
+        458.97163749955627
+      ],
+      "bbox": [
+        758,
+        334,
+        201,
+        205
+      ],
+      "area": 28171,
+      "direction_angle": 315.4,
+      "direction_vector": [
+        0.7124904543230451,
+        -0.7016818028840001
+      ],
+      "cardinal_direction": "RIGHT",
+      "coherence": 0.798,
+      "confidence": 0.798,
+      "region_label": 1
+    }
+  ],
+  "total_displacements": 11175,
+  "global_confidence": 0.893,
+  "insufficient_data": false,
+  "vmm_params": {
+    "K": 2,
+    "means_deg": [
+      315.1,
+      166.7
+    ],
+    "kappas": [
+      2.68,
+      3.0
+    ],
+    "mixing_weights": [
+      0.155,
+      0.845
+    ]
+  },
+  "dgb_stats": {},
+  "dacc_stats": {},
+  "video_info": {
+    "width": 960,
+    "height": 540,
+    "fps": 25.0,
+    "total_frames": 1570,
+    "duration_s": 62.8
+  },
+  "parameters": {
+    "density_thresh": 0.1,
+    "coherence_thresh": 0.35,
+    "heatmap_sigma": 16,
+    "dir_sigma": 13,
+    "guided_r": 8,
+    "guided_eps": 0.01,
+    "temporal_decay": 0.995,
+    "speed_sigma": 5.0,
+    "vdr_threshold": 0.35
+  }
+}

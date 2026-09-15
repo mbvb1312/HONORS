@@ -1,0 +1,70 @@
+{
+  "architecture": "STRIDE_R_SWEPT",
+  "timestamp": "2026-07-28T22:17:41.428694",
+  "gt_lane_count": 2,
+  "predicted_lane_count": 5,
+  "pre_merge_lane_count": 5,
+  "lanes_merged": 0,
+  "lane_count_correct": false,
+  "lane_count_error": 3,
+  "lane_matches": [
+    {
+      "gt_lane_id": 1,
+      "pred_lane_id": 2,
+      "direction_error_deg": 4.13,
+      "direction_error_undirected_deg": 4.13,
+      "direction_error_directed_deg": 4.13,
+      "best_gt_angle_deg": 123.07,
+      "directed_gt_angle_deg": 123.07,
+      "predicted_angle_deg": 127.2,
+      "region_iou": 0.397
+    },
+    {
+      "gt_lane_id": 2,
+      "pred_lane_id": 3,
+      "direction_error_deg": 32.7,
+      "direction_error_undirected_deg": 32.7,
+      "direction_error_directed_deg": 32.7,
+      "best_gt_angle_deg": 54.4,
+      "directed_gt_angle_deg": 54.4,
+      "predicted_angle_deg": 87.1,
+      "region_iou": 0.138
+    }
+  ],
+  "matched_lane_count": 2,
+  "region_precision": 0.4,
+  "region_recall": 1.0,
+  "region_f1": 0.5714,
+  "direction_coverage": 1.0,
+  "mean_direction_error_deg": 18.42,
+  "mean_direction_error_undirected_deg": 18.42,
+  "mean_direction_error_directed_deg": 18.42,
+  "max_direction_error_deg": 32.7,
+  "mean_region_iou": 0.2675,
+  "mean_region_iou_recall_aware": 0.2675,
+  "mean_region_iou_precision_aware": 0.107,
+  "mean_region_iou_symmetric": 0.107,
+  "mean_region_iou_matched": 0.2675,
+  "roi_error": 0.7325,
+  "mask_source": "detector regions",
+  "global_confidence": 0.5665,
+  "reliability": {
+    "status": "reliable",
+    "score": 0.5665,
+    "valid_windows": 6,
+    "pair_count": 15,
+    "spatial_consensus": 0.3701,
+    "direction_consensus": 0.7271,
+    "segments_per_window": [
+      250,
+      250,
+      250,
+      250,
+      250,
+      250
+    ]
+  },
+  "abstain": false,
+  "minimum_match_iou": 0.05,
+  "note": "Recall-aware IoU assigns zero to unmatched GT lanes. Direction is reported as annotated A-to-B and with orientation ignored because LabelMe line direction may be ambiguous."
+}

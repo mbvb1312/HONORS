@@ -1,0 +1,754 @@
+% Reviewer-driven STRIDE revision. Earlier sources are preserved unchanged.
+\documentclass[conference]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{subcaption}
+\usepackage{textcomp}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{balance}
+\usepackage{placeins}
+\usepackage{newtxtext,newtxmath}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+
+\graphicspath{{./}{revision_figures/}}
+\setlength{\textfloatsep}{4pt plus 1pt minus 1pt}
+\setlength{\floatsep}{4pt plus 1pt minus 1pt}
+\setlength{\intextsep}{4pt plus 1pt minus 1pt}
+\setlength{\abovecaptionskip}{2pt}
+\setlength{\belowcaptionskip}{0pt}
+\newcommand{\method}{STRIDE}
+
+\begin{document}
+
+\title{Direction-Conditioned Road-Use Inference from Fixed Traffic Cameras without Lane-Specific Training}
+
+\author{
+\IEEEauthorblockN{Vignesh Balamurugan M.B}
+\IEEEauthorblockA{\textit{Department of Artificial Intelligence and Data Science}\\
+\textit{Indian Institute of Information Technology Sri City}\\
+Sri City, India\\
+vigneshbalamurugan.m23@iiits.in}
+\and
+\IEEEauthorblockN{Manipriya Sankaranarayanan}
+\IEEEauthorblockA{\textit{Department of Computer Science and Engineering}\\
+\textit{Indian Institute of Information Technology Sri City}\\
+Sri City, India\\
+manipriya.s@iiits.in}
+}
+
+\maketitle
+
+\begin{abstract}
+Front-facing lane detectors estimate painted lane curves for a camera mounted
+inside or on a moving vehicle. A roadside camera instead observes repeated
+traffic motion from a fixed, often oblique viewpoint. We study the narrower
+fixed-camera task of estimating image-plane traffic direction and the road-use
+regions supported by observed vehicle motion. \method\ uses a pretrained vehicle
+detector but no lane-specific fitting. Its two principal components are
+vehicle-width swept motion evidence separated into circular direction layers,
+and direction-first region formation with local directional-purity rejection.
+On 47 annotated UA-DETRAC scenes, N1 increases recall-aware IoU from 0.381 for
+point-motion accumulation to 0.582 for swept support (paired 95\% confidence
+interval (CI) for the gain: [0.164, 0.243], Cohen's $d_z=1.45$). Relative to
+N1 alone, adding N2 produces the final N1+N2 configuration: region F1 at an
+IoU match threshold of 0.05 increases from 0.664 to 0.842 (CI: [0.124, 0.233],
+$d_z=0.92$), region-count
+mean absolute error decreases from 2.70 to 0.70, and recall-aware IoU is 0.569.
+A zero-shot cross-view diagnostic with a pretrained Polar R-CNN checkpoint
+quantifies transfer under a common CCTV boundary metric while preserving the
+different native task definitions. Controlled evidence-length, traffic-density,
+and detector-input-resolution studies characterize scalability sensitivity.
+Failure analysis and an explicit action boundary restrict interpretation to
+offline, human-reviewed traffic-configuration analysis.
+\end{abstract}
+
+\begin{IEEEkeywords}
+fixed traffic camera, traffic-flow direction, road-use region, lane-training-free
+inference, circular statistics, motion-based road analysis
+\end{IEEEkeywords}
+
+\section{Introduction}
+Modern lane perception is optimized mainly for a forward-facing camera
+mounted inside or on a moving vehicle. It predicts lane markings or 3-D lane
+curves in the vehicle coordinate frame for driver assistance and automated
+driving~\cite{clrnet,lane2seq,laneCPP,glane3d,remannet}. A fixed roadside CCTV
+camera does not observe the road from a vehicle-centered ego view and may
+simultaneously capture opposing carriageways, turns, or crossing flows. For
+this setting, a relevant output is an image-plane map of \emph{observed road
+use and traffic direction}, even when lane paint is faint, occluded, or absent.
+
+Motion accumulation is attractive for this setting but has two recurring
+limitations. Point trajectories cover only a thin portion of the vehicle-occupied
+road, while early spatial aggregation merges incompatible directions. Broad
+smoothing can then create parallel duplicate regions. \method\ addresses this
+combination of failure modes without training a lane model for each camera. A pretrained
+YOLOv8 vehicle detector~\cite{yolov8} supplies boxes; ``without lane-specific
+training'' does not mean that the detector is untrained or that inference is
+cost-free.
+
+The contributions are:
+\begin{itemize}
+\item a \emph{vehicle-width, direction-layered swept representation} that
+expands short road-contact displacements before spatial region formation;
+\item a \emph{direction-first purity rule} that retains overlapping flows but
+rejects regions not locally dominated by their assigned direction;
+\item paired ablations with confidence intervals, assumptions, effect sizes,
+and controlled video-length, density, and detector-resolution analyses; and
+\item a same-annotation zero-shot cross-view diagnostic using common boundary
+metrics, failure analysis, and an explicit operational-use boundary.
+\end{itemize}
+The first two items constitute the proposed algorithmic contribution; the
+remaining items are evaluation contributions. Vehicle detection, short
+association, smoothing, morphology, connected components, circular means, and
+output reporting use established operations.
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[
+x=1cm,y=1cm,
+stage/.style={draw,rounded corners=2pt,minimum height=1.20cm,text width=2.02cm,
+align=center,font=\scriptsize,inner sep=3.5pt,line width=.9pt},
+adapt/.style={stage,fill=gray!8,draw=gray!65},
+nOne/.style={stage,fill=blue!7,draw=blue!60!black,line width=1.05pt},
+nTwo/.style={stage,fill=green!8,draw=green!45!black,line width=1.05pt},
+output/.style={stage,fill=yellow!12,draw=black!65,line width=1.0pt},
+boundary/.style={draw,dashed,rounded corners=2pt,fill=orange!8,
+draw=orange!65!black,text width=3.55cm,minimum height=.82cm,
+align=center,font=\scriptsize,inner sep=3.5pt},
+arr/.style={-{Stealth[length=1.8mm]},line width=.85pt,draw=gray!75},
+group/.style={draw,dashed,rounded corners=3pt,inner sep=4.5pt},
+tag/.style={font=\tiny\sffamily\bfseries,align=center}]
+\node[adapt] (det) at (0,0) {\textbf{S1 Vehicle detection}\\YOLOv8n boxes\\sampled frames};
+\node[adapt] (assoc) at (2.50,0) {\textbf{S2 Short association}\\IoU + center proximity\\bottom-center displacement};
+\node[nOne] (sweep) at (5.00,0) {\textbf{S3 Width-aware sweep}\\width-scaled motion\\corridors};
+\node[nOne] (layers) at (7.50,0) {\textbf{S4 Direction layers}\\12 circular bins\\before aggregation};
+\node[nTwo] (grouping) at (10.00,0) {\textbf{S5 Flow-wise regions}\\candidates formed\\inside each flow};
+\node[nTwo] (purity) at (12.50,0) {\textbf{S6 Local purity}\\$P(R,k)\geq0.60$\\reject mixed candidates};
+\node[output] (map) at (15.00,0) {\textbf{S7 Output construction}\\region masks\\circular-mean headings};
+\node[boundary] (review) at (13.70,-1.95) {\textbf{Operational use boundary (not a method stage)}\\
+present evidence to a human reviewer or withhold the output};
+
+\draw[arr] (det)--(assoc);
+\draw[arr] (assoc)--(sweep);
+\draw[arr] (sweep)--(layers);
+\draw[arr] (layers)--(grouping);
+\draw[arr] (grouping)--(purity);
+\draw[arr] (purity)--(map);
+\draw[arr,dashed,draw=orange!65!black] (map.south) -- ++(0,-.28) -| (review.north);
+
+\begin{scope}[on background layer]
+\node[group,draw=gray!55,fill=gray!3,
+fit=(det)(assoc),label={[tag,text=gray!70]above:ADAPTED FRONT END}] {};
+\node[group,draw=blue!60!black,fill=blue!2,
+fit=(sweep)(layers),label={[tag,text=blue!55!black]above:PROPOSED N1 --- SWEPT DIRECTIONAL SUPPORT}] {};
+\node[group,draw=green!45!black,fill=green!2,
+fit=(grouping)(purity),label={[tag,text=green!35!black]above:PROPOSED N2 --- DIRECTION-FIRST PURITY}] {};
+\node[group,draw=black!55,fill=yellow!3,
+fit=(map),label={[tag,text=black!65]above:OUTPUT}] {};
+\end{scope}
+\end{tikzpicture}
+\caption{Seven-stage \method\ architecture with explicit component provenance.
+S1--S2 are established front-end operations. S3--S4 implement proposed N1 by
+sweeping vehicle-width motion inside separate direction layers before spatial
+aggregation. S5--S6 implement proposed N2 by forming candidates per flow and
+rejecting candidates without local directional purity. S7 constructs the
+reported regions and headings; the dashed operational box defines permitted
+use and is not an additional method stage.}
+\label{fig:pipeline}
+\end{figure*}
+
+\section{Related Work and Comparison Scope}
+\textbf{Vehicle-front-camera lane detection.}
+CLRNet~\cite{clrnet}, CLRerNet~\cite{clrernet}, and
+Lane2Seq~\cite{lane2seq} detect lane instances or curves from individual
+forward images. Polar R-CNN reduces anchor count using polar-coordinate
+proposals and an NMS-free head~\cite{polarrcnn}; ElasticLaneNet models
+geometry-flexible lane curves with an implicit elastic map~\cite{elasticlane}.
+Three-dimensional methods such as PersFormer, BEV-LaneDet, LaneCPP, GLane3D, and
+ReManNet~\cite{persformer,bevlane,laneCPP,glane3d,remannet} predict
+vehicle-frame or BEV lane geometry. Recent work also studies diffusion
+refinement and domain adaptation~\cite{coldlane,wsdal}. These advances are
+strong within their intended setting. For example, CLRerNet reports F1
+scores of 81.43\% on CULane and 86.47\% on CurveLanes~\cite{clrernet}, while
+ElasticLaneNet reports 89.51\% on SDLane~\cite{elasticlane}. Those values
+measure lane curves in front-camera benchmarks; they are not numerical
+baselines for direction-conditioned CCTV road-use polygons.
+
+\textbf{Fixed-camera learning.}
+Motion clustering has long been used to learn roadway structure from
+surveillance video~\cite{vstc}. More recently, MRLL learns lane centers,
+boundaries, and directions in multiple surveillance-camera regions of
+interest and reports results on 45 videos~\cite{mrll}. Among the cited methods,
+it is the closest comparator in viewpoint and output semantics. Its published
+metrics use a different annotation and adaptive-learning protocol, so they are
+reported separately from our same-annotation experiment.
+
+\begin{table}[t]
+\centering
+\caption{Comparison boundary. ``Vehicle-front'' denotes a camera mounted on a
+moving vehicle and directed toward the road ahead. Published native scores are
+comparable only within the corresponding target definition.}
+\label{tab:scope}
+\scriptsize
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{p{.18\columnwidth}p{.20\columnwidth}p{.31\columnwidth}p{.21\columnwidth}}
+\toprule
+\textbf{Family} & \textbf{View} & \textbf{Native output} & \textbf{Training} \\
+\midrule
+2-D DL~\cite{clrernet,lane2seq,polarrcnn,elasticlane}
+& Vehicle-front & Painted lane curves & Labeled lane curves \\
+3-D DL~\cite{laneCPP,glane3d,remannet}
+& Vehicle-front & Vehicle-frame/BEV 3-D lanes & Labeled 3-D lanes \\
+MRLL~\cite{mrll}
+& Fixed CCTV & Centers, boundaries, direction & Adaptive learning \\
+\method
+& Fixed CCTV video & Observed-use regions and heading & No camera-specific lane fitting \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Method}
+
+\textbf{Novelty boundary and primary configuration.}
+The method introduces two coupled operations for fixed-camera motion evidence.
+\emph{N1, width-aware directional sweep} expands each short displacement by
+the observed vehicle footprint \emph{inside its circular direction channels
+before spatial aggregation}. \emph{N2, direction-first local purity} forms
+regions separately for each flow and rejects a candidate when competing
+directional evidence dominates inside it. The novel contribution is their
+ordered coupling: N1 increases occupied-road support while retaining separate
+direction channels, and N2 removes mixed fragments and parallel duplicates
+after region formation. The evaluated primary configuration is exactly N1+N2:
+S3--S4 implement N1 and S5--S6 implement N2. Detection, association,
+smoothing, thresholding, morphology, connected components, merging, and
+circular averaging are established implementation operations. An additional
+persistence filter was evaluated as a non-retained ablation and is not part of
+the primary method.
+
+\textbf{End-to-end implementation sequence.}
+YOLOv8 detects vehicles on sampled frames, after which an established greedy
+frame-to-frame matcher combines box overlap and center proximity. Valid
+bottom-center displacements are speed- and confidence-weighted. N1 sweeps each
+displacement by observed vehicle width into adjacent circular direction bins.
+Established smoothing, adaptive thresholding, morphological closing, and
+connected-component extraction then form direction-grouped candidates. N2
+applies local directional purity to reject mixed candidates; retained
+candidates merge only when their masks overlap and headings are compatible.
+Each output region is represented at image resolution with a circular-mean
+heading. These established processing operations implement S5--S7 but are not
+claimed as separate contributions.
+
+\subsection{Direction-Layered Swept Evidence}
+For detection box $b_t=(x_1,y_1,x_2,y_2,c_t)$, the road-contact proxy is its
+bottom center $p_t=((x_1+x_2)/2,y_2)$. A valid short association gives
+$d_t=p_t-p_{t-1}$ and
+$\theta_t=\operatorname{atan2}(d_y,d_x)\bmod 2\pi$. Evidence weight is
+\begin{equation}
+w_t=\bar c_t\tanh\!\left(
+\frac{\lVert d_t\rVert}{\Delta t\,\bar h_t\,s_v}\right),\quad s_v=0.025 ,
+\end{equation}
+where $\bar h_t$ normalizes perspective scale. At half image resolution, the
+segment from $p_{t-1}$ to $p_t$ is rasterized with thickness
+$q_t=\max(1,0.65\bar w_t s)$ into the two neighboring circular bins of a
+12-channel field $E_b(y,x)$. Thus a vehicle contributes a corridor
+proportional to its observed width, while different headings remain separate
+at the same pixel.
+
+\begin{figure*}[!t]
+\centering
+\begin{subfigure}[b]{.235\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=2.35cm,keepaspectratio]{density_heatmap.png}
+\caption{accumulated motion}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{.235\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=2.35cm,keepaspectratio]{coherence_map.png}
+\caption{direction coherence}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{.235\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=2.35cm,keepaspectratio]{joint_mask.png}
+\caption{candidate support}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{.235\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=2.35cm,keepaspectratio]{revision_good_case.png}
+\caption{regions and headings}
+\end{subfigure}
+\caption{From motion evidence to an inspectable output. The first three panels
+show intermediate products; the final panel overlays predicted
+headings on direction-conditioned road-use regions. The output describes
+traffic-supported image regions rather than surveyed lane paint.}
+\label{fig:evidence}
+\end{figure*}
+
+\subsection{Direction-First Regions and Purity}
+Smoothed direction bins are assigned to separated peaks of the global
+circular histogram, yielding grouped fields $G_k$. Connected candidates are
+formed independently within each group, allowing opposite or turning flows
+to overlap. Candidate $R$ assigned to direction group $k$ has purity
+\begin{equation}
+P(R,k)=\frac{\sum_{(x,y)\in R}G_k(y,x)}
+{\sum_{(x,y)\in R}\sum_jG_j(y,x)+\epsilon}.
+\end{equation}
+Candidates with $P<0.60$ are removed; spatially overlapping candidates merge
+only when headings differ by at most $25^\circ$. The output count is therefore
+a count of direction-conditioned image regions, not a guaranteed physical
+lane count. An unused lane cannot be discovered because it supplies no motion.
+
+\begin{table}[t]
+\centering
+\caption{Component provenance and isolated empirical contribution.}
+\label{tab:origin}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{p{.24\columnwidth}p{.19\columnwidth}p{.48\columnwidth}}
+\toprule
+\textbf{Component} & \textbf{Origin} & \textbf{Observed effect (47 scenes)} \\
+\midrule
+Detection, association, filtering & Adapted & Shared unchanged by all variants \\
+N1: width-aware sweep & Proposed here & Point$\rightarrow$N1: Recall-IoU 38.1\%$\rightarrow$58.2\% \\
+N2: local directional purity & Proposed here & N1$\rightarrow$N1+N2: F1@.05 66.4\%$\rightarrow$84.2\%; MAE 2.70$\rightarrow$0.70 regions \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Experimental Protocol}
+\textbf{Data and annotations.}
+We evaluate 47 fixed-camera $960\times540$ UA-DETRAC traffic video
+sequences~\cite{detrac}. Direction-conditioned road-use polygons and axes were
+annotated with LabelMe~\cite{labelme}. Manual line endpoint order was
+inconsistent, so direction sign was derived from official UA-DETRAC vehicle
+IDs and bottom-center tracks. Requiring at least three segments and circular
+resultant length $\geq0.80$ yielded 85 high-confidence directed references.
+These annotations are specific to this study; we make no dataset-priority
+claim.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.96\columnwidth]{gt_annotation.png}
+\caption{Representative study annotation in LabelMe: polygons encode
+direction-conditioned road-use regions and line segments encode flow axes.
+Evaluation direction sign is validated from official vehicle trajectories,
+not inferred from manual endpoint order.}
+\label{fig:annotation}
+\end{figure}
+
+\textbf{Metrics.}
+Hungarian matching is used for predicted and annotated regions. Recall-aware
+IoU assigns zero to each unmatched annotation. For coarse road-use region
+correspondence, region precision, recall, and F1 use an IoU match threshold of
+0.05; the metric is therefore labeled F1@.05 and reported beside recall-aware
+IoU. A separate threshold-sensitivity check on the non-retained persistence
+stress-test gives mean region F1 of 0.834,
+0.827, 0.809, and 0.677 at matching IoU 0.05, 0.10, 0.25, and 0.50,
+respectively. We also report absolute count error, directed angular error,
+and directed-reference coverage. The learned diagnostic uses separate,
+distance-tolerant boundary precision/recall/F1 at 10 and 20 pixels.
+
+\textbf{Statistics and assumptions.}
+The independent unit is a scene, and all component comparisons are paired on
+the same 47 scenes. We use 10,000 scene bootstrap samples for 95\% CIs and
+Shapiro--Wilk tests on paired differences. Because principal differences are
+non-normal, the Wilcoxon signed-rank test is primary; paired $t$-tests are
+sensitivity checks. Within-family $p$-values are Holm corrected. Cohen's $d_z$ and matched
+rank-biserial correlation report effect magnitude. Conditional direction
+error is never reported without direction coverage.
+
+\textbf{Frozen variants.}
+Point uses support width 0.16 without purity; N1 (Swept) changes only width to
+0.65; Primary (N1+N2) adds $P\geq0.60$. A fourth stress-test adds candidate-persistence
+filtering but is not retained. Detections, associations, annotations, and
+matching are shared.
+
+\section{Results}
+\subsection{Component Ablation}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{revision_component_ablation.png}
+\caption{Frozen component ablation; bars show scene-bootstrap 95\% CIs.}
+\label{fig:ablation}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Frozen ablation means on all 47 scenes. Direction error is
+conditional on covered directed references.}
+\label{tab:ablation}
+\scriptsize
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Variant} & \textbf{R-IoU} & \textbf{F1@.05} &
+\textbf{MAE} & \textbf{Dir. cov.} & \textbf{Dir. err.} \\
+\midrule
+Point & .381 & .541 & 3.79 & .856 & $5.93^\circ$ \\
+Swept & .582 & .664 & 2.70 & .947 & $7.17^\circ$ \\
+Primary (N1+N2) & .569 & .842 & .70 & .908 & $5.94^\circ$ \\
+Persistence (not retained) & .559 & .834 & .57 & .887 & $5.71^\circ$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Paired effects on 47 scenes. $p_W$ is Holm-adjusted Wilcoxon.}
+\label{tab:effects}
+\scriptsize
+\setlength{\tabcolsep}{1.7pt}
+\begin{tabular}{p{.28\columnwidth}p{.17\columnwidth}p{.28\columnwidth}rr}
+\toprule
+\textbf{Change} & \textbf{Metric} & \textbf{$\Delta$ [95\% CI]} &
+\textbf{$d_z$} & \textbf{$p_W$} \\
+\midrule
+Point$\rightarrow$N1 & Recall-IoU & .201 [.164,.243] & 1.45 & $1.4{\times}10^{-13}$ \\
+N1$\rightarrow$N1+N2 & F1@.05 & .178 [.124,.233] & .92 & $3.4{\times}10^{-5}$ \\
+N1$\rightarrow$N1+N2 & Count MAE & $-2.00$ [$-2.64,-1.40$] & $-.92$ & $2.0{\times}10^{-5}$ \\
+Primary$\rightarrow$Persistence & Recall-IoU & $-0.010$ [$-0.023$, 0] & $-0.26$ & .875 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Relative to point support, N1 recovers substantially more occupied area.
+Adding N2 trades 0.013 mean recall-IoU for a 0.178 F1@.05 gain and a two-region
+reduction in count MAE, indicating fewer fragmented and duplicate outputs
+rather than an improvement in conditional angular error. Holm-adjusted
+paired-$t$ $p$-values for the first three rows are $4.5{\times}10^{-12}$,
+$7.6{\times}10^{-7}$, and $7.6{\times}10^{-7}$; matched rank-biserial effects
+are 1.00, .96, and $-.98$.
+Shapiro--Wilk tests reject normality for all four paired differences
+($p=1.32{\times}10^{-4}$, .00199, $1.01{\times}10^{-4}$, and
+$8.46{\times}10^{-14}$), which is why the
+Holm-adjusted Wilcoxon test is primary. Persistence provides no supported
+accuracy gain; it is therefore excluded from the primary configuration.
+
+\subsection{Quantitative Learned-Method Context}
+We ran the public Polar R-CNN ResNet-18 CULane checkpoint~\cite{polarrcnn}
+without CCTV fine-tuning on five frames per scene for all 47 study scenes.
+For this diagnostic only, Polar curves and the
+primary N1+N2 boundaries were rasterized and scored against the \emph{same}
+annotated polygons. Table~\ref{tab:dlshared} reports common boundary metrics
+rather than substituting native CULane scores. At 20 pixels, the primary
+configuration has F1 0.421 (95\% CI [0.378, 0.462]) and Polar R-CNN 0.050
+[0.032, 0.069]. At 10 pixels the corresponding values are 0.234
+[0.203, 0.265] and 0.024 [0.014, 0.036]. These values are interpreted as a
+cross-view diagnostic, not as a test of method superiority.
+
+\begin{table}[t]
+\centering
+\caption{Same-annotation zero-shot boundary diagnostic on all 47 CCTV scenes.
+P/R/F1 are scene means; neither row is a native benchmark score.}
+\label{tab:dlshared}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{\textbf{10-pixel tolerance}} &
+\multicolumn{3}{c}{\textbf{20-pixel tolerance}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\textbf{Method} & \textbf{P} & \textbf{R} & \textbf{F1} &
+\textbf{P} & \textbf{R} & \textbf{F1} \\
+\midrule
+Polar R-CNN & .087 & .015 & .024 & .169 & .031 & .050 \\
+Primary N1+N2 & .253 & .228 & .234 & .444 & .416 & .421 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This diagnostic characterizes cross-view transfer under a shared boundary
+conversion; it does not compare native in-car lane-detection performance.
+Polar R-CNN receives
+one vehicle-front image and predicts thin lane curves; \method\ integrates a
+fixed-camera video and predicts boundaries around observed road-use regions.
+The shared-boundary conversion is intentionally disclosed so that the
+quantitative evidence illustrates transfer behavior without conflating the
+two native tasks.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.98\textwidth,height=3.25cm,keepaspectratio]{revision_dl_qualitative_current.png}
+\caption{Representative shared-boundary diagnostic on MVI\_40213 using the
+same current N1+N2 configuration as Table~\ref{tab:dlshared}. Left: annotated
+road-use boundaries. Center: zero-shot Polar R-CNN curves from its published
+vehicle-front checkpoint. Right: N1+N2 boundaries accumulated from fixed-camera
+motion. The example visualizes cross-view and output mismatch; it does not
+imply failure on Polar R-CNN's native lane-curve task.}
+\label{fig:dlqual}
+\end{figure*}
+
+MRLL is closer in view and objective. Its paper reports, on 45 surveillance
+videos, lane-center F1 above 0.79, boundary F1 above 0.88, and 94\% direction
+accuracy~\cite{mrll}. Those published values are listed as external context,
+not merged into Table~\ref{tab:dlshared}, because they use MRLL's annotations,
+adaptive-learning protocol, and lane-center/boundary definitions. Table
+\ref{tab:dlshared} instead holds the CCTV annotations, boundary conversion,
+and evaluation metric constant across two executable methods. MRLL therefore
+provides task-level context rather than an unpaired numerical baseline.
+
+\subsection{Scalability Sensitivity and Failure Analysis}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.97\textwidth]{revision_scalability.png}
+\caption{Controlled analyses relevant to scalability of the primary N1+N2
+configuration. (a)
+Cached-detection prefixes on 12
+density-stratified scenes; bands are 95\% CIs. (b) Actual frames resized before
+vehicle detection in a low/medium/high-density three-scene pilot; whiskers
+show the scene range, not a CI. (c) All 47 scenes grouped by detections per
+frame.}
+\label{fig:scale}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Controlled scalability-sensitivity means. Video-length prefixes use
+a density-stratified 12-scene panel; frame-scale rows use a low/medium/high
+three-scene pilot with fresh detections. Traffic-density association is
+evaluated separately on all 47 scenes in Fig.~\ref{fig:scale}(c) and the text.}
+\label{tab:scale}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Control} & \textbf{Level} & \textbf{R-IoU} &
+\textbf{F1@.05} & \textbf{Dir. cov.} & \textbf{MAE} \\
+\midrule
+\multirow{4}{*}{Video fraction}
+& .25 & .359 & .664 & .708 & .92 \\
+& .50 & .401 & .658 & .708 & .75 \\
+& .75 & .425 & .713 & .708 & .58 \\
+& 1.00 & .523 & .802 & .864 & .83 \\
+\midrule
+\multirow{3}{*}{Frame scale}
+& .50 & .336 & .667 & .833 & 1.33 \\
+& .75 & .345 & .667 & .833 & 1.33 \\
+& 1.00 & .343 & .667 & .833 & 1.33 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Using 25, 50, 75, and 100\% of each selected clip gives F1@.05 of 0.664,
+0.658, 0.713, and 0.802 and directed coverage of 0.708, 0.708, 0.708, and
+0.864. The full-length clips therefore yield higher F1 and direction coverage
+than the shorter fractions, although the response is not strictly monotonic at
+every increment. In a separate end-to-end pilot, source frames representing low,
+medium, and high traffic density were resized to $480\times270$ (0.50)
+and $720\times405$ (0.75) before fresh YOLO detection and compared with the
+native $960\times540$ detections (1.00). Mean F1@.05 was 0.667 at every
+scale; mean recall-aware IoU was 0.336, 0.345, and 0.343, while direction
+coverage was 0.833 throughout. Reduced resolution therefore did not materially
+alter F1, direction coverage, or count error in this pilot. This small pilot uses real detector
+inputs rather than coordinate-only rescaling; it does not establish
+dataset-wide resolution invariance.
+
+Across 47 scenes, post-detection runtime rises with detection density
+($\rho=0.870$, $p=8.1{\times}10^{-15}$), while recall-IoU has no supported monotonic
+density association ($\rho=-0.186$, $p=0.211$). Mean recall-IoU in
+low/medium/high density groups is 0.590/0.587/0.528; the confidence intervals
+overlap, so this is not evidence of density invariance.
+The evidence tensor is $O(BHW)$ for $B=12$ direction bins, while accumulation
+is linear in accepted motion segments and their rasterized length.
+
+\begin{figure*}[!t]
+\centering
+\begin{subfigure}[b]{.49\textwidth}
+\includegraphics[width=\linewidth]{revision_good_case.png}
+\caption{supported output: evidence covers both observed flows}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{.49\textwidth}
+\includegraphics[width=\linewidth]{revision_failure_case.png}
+\caption{limited observability: insufficient motion in one lane}
+\end{subfigure}
+\caption{Representative supported and unsupported outputs. Cyan denotes
+annotated direction-conditioned road use and green arrows denote predicted
+headings. The left example contains repeated-motion support for both annotated
+flows; in the right example, an inactive physical lane supplies no evidence
+and is outside the observable target.}
+\label{fig:cases}
+\end{figure*}
+
+Observed failures include no supported region (MVI\_40141), merging three
+regions into one (MVI\_40761), fragmentation into five regions
+(MVI\_40152), and a duplicate region (MVI\_40863). Congestion or overlapping
+evidence can bridge flows; sparse motion can omit annotated road-use regions. Camera
+motion, detector failure, and a changed camera pose invalidate accumulated
+evidence and require reprocessing or manual review.
+
+\subsection{Operational Criticality and Action Boundary}
+The intended use is offline traffic-configuration analysis with a human
+operator able to inspect retained evidence. The current system is not suitable
+for autonomous control, enforcement, or unattended safety decisions. A
+operational implementation should store the input interval, camera identity,
+evidence maps, and output; withhold updates after low motion, detector failure,
+or camera change; and avoid automatically replacing a previously verified map.
+This policy defines the supported use boundary; it does not imply that the
+method can automatically identify every incorrect output.
+
+\begin{table}[t]
+\centering
+\caption{How the output may be used under the current evidence.}
+\label{tab:operations}
+\scriptsize
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{p{.31\columnwidth}p{.59\columnwidth}}
+\toprule
+\textbf{Situation} & \textbf{Recommended response} \\
+\midrule
+Repeated motion; unchanged camera
+& Present the provisional result and supporting evidence to a human reviewer \\
+Low motion or detector failure
+& Withhold the result and request manual inspection \\
+Camera position or scene changed
+& Discard accumulated evidence and rerun on a verified interval \\
+Autonomous control or enforcement
+& Outside the scope of this study; use an independently validated system \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion and Conclusion}
+The evidence supports a bounded contribution: expanding motion by observed
+vehicle width \emph{inside direction layers before region formation} increases
+recall-aware support, while subsequent local cross-direction purity rejection
+increases region F1 and reduces count error. These components are neither a new
+detector nor a new circular statistic; their ordered coupling is the
+algorithmic contribution. The primary
+configuration stops after local purity because the tested persistence filter
+has no supported accuracy gain.
+
+\begin{table}[t]
+\centering
+\caption{Fixed implementation settings and their roles.}
+\label{tab:settings}
+\scriptsize
+\setlength{\tabcolsep}{2.1pt}
+\begin{tabular}{p{.25\columnwidth}p{.65\columnwidth}}
+\toprule
+\textbf{Setting} & \textbf{Role in the evaluated configuration} \\
+\midrule
+YOLOv8n detector & Pretrained source of vehicle boxes; shared by every variant \\
+Short greedy association & Supplies local displacement; no long-term identity is used \\
+12 circular bins & Keeps opposing and crossing directional evidence separate \\
+Width factor 0.65 & Evaluated setting for the N1 swept-support representation \\
+Purity threshold 0.60 & Evaluated N2 criterion for rejecting mixed candidates \\
+$25^\circ$ merge limit & Heading-compatibility criterion for candidate consolidation \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Validity boundaries.}
+The 47-sequence evaluation concerns direction-conditioned observed road use,
+not surveyed lane markings; F1@.05 is therefore reported beside
+boundary-sensitive recall-IoU and count error, with stricter-threshold
+sensitivity. Shared detections make variants comparable but propagate detector
+errors. Thresholds were held fixed across the reported evaluation; because
+their development did not use a nested camera-level split, the intervals do not
+include threshold-selection uncertainty. The learned-method diagnostic includes
+all 47 scenes and is a shared-boundary transfer test, not a native-task benchmark.
+External validity is limited to one dataset and a
+three-scene fresh-detector resolution pilot; scene-level intervals may also
+understate shared-location correlation. Camera shake, night/rain transfer,
+traffic patterns from unrepresented regions, and inactive lanes remain outside the supported
+operating domain.
+
+Within these limits, \method\ is an interpretable baseline requiring no
+camera-specific lane annotation or fitting for fixed-camera traffic direction
+and observed road-use inference. It
+complements modern learned lane-curve systems rather than replacing them.
+Future work should use independent cameras, broader detector-scale changes,
+camera-motion tests, and a shared supervised CCTV benchmark.
+
+\FloatBarrier
+\balance
+\begin{thebibliography}{00}
+\bibitem{clrnet}
+T.~Zheng \emph{et al.}, ``CLRNet: Cross layer refinement network for lane
+detection,'' in \emph{Proc. IEEE/CVF CVPR}, 2022, pp.~898--907.
+
+\bibitem{lane2seq}
+K.~Zhou \emph{et al.}, ``Lane2Seq: Towards unified lane detection via sequence
+generation,'' in \emph{Proc. IEEE/CVF CVPR}, 2024, pp.~16944--16953.
+
+\bibitem{clrernet}
+H.~Honda and Y.~Uchida, ``CLRerNet: Improving confidence of lane detection
+with LaneIoU,'' in \emph{Proc. IEEE/CVF WACV}, 2024, pp.~1176--1185.
+
+\bibitem{polarrcnn}
+S.~Wang, J.~Liu, X.~Cao, Z.~Song, and K.~Sun, ``Polar R-CNN: End-to-end lane
+detection with fewer anchors,'' \emph{IEEE Trans. Intell. Transp. Syst.},
+vol.~26, no.~9, pp.~13967--13979, 2025,
+doi: 10.1109/TITS.2025.3564979.
+
+\bibitem{elasticlane}
+Y.~Feng, Y.~Lan, L.~Zhang, and Y.~Xiang, ``ElasticLaneNet: An efficient
+geometry-flexible lane detection framework,'' in \emph{Proc. IEEE/CVF WACV},
+2025, pp.~8733--8742.
+
+\bibitem{persformer}
+L.~Chen \emph{et al.}, ``PersFormer: 3D lane detection via perspective
+transformer and the OpenLane benchmark,'' in \emph{Proc. ECCV}, 2022,
+pp.~550--567.
+
+\bibitem{bevlane}
+R.~Wang \emph{et al.}, ``BEV-LaneDet: An efficient 3D lane detection based on
+virtual camera via key-points,'' in \emph{Proc. IEEE/CVF CVPR}, 2023,
+pp.~1002--1011.
+
+\bibitem{laneCPP}
+M.~Pittner, J.~Janai, and A.~P. Condurache, ``LaneCPP: Continuous 3D lane
+detection using physical priors,'' in \emph{Proc. IEEE/CVF CVPR}, 2024,
+pp.~10639--10648.
+
+\bibitem{glane3d}
+H.~I. Ozturk, M.~E. Kalfaoglu, and O.~Kilinc, ``GLane3D: Detecting lanes
+with graph of 3D keypoints,'' in \emph{Proc. IEEE/CVF CVPR}, 2025,
+pp.~27508--27518.
+
+\bibitem{remannet}
+C.~Hong and B.~Li, ``ReManNet: A Riemannian manifold network for monocular 3D
+lane detection,'' in \emph{Proc. IEEE/CVF CVPR}, 2026, pp.~33046--33056.
+
+\bibitem{coldlane}
+B.-L. Huang \emph{et al.}, ``When anchors meet cold diffusion: A multi-stage
+approach to lane detection,'' in \emph{Proc. IEEE/CVF ICCV}, 2025,
+pp.~27917--27926.
+
+\bibitem{wsdal}
+J.~Zhou, C.~Zhang, and J.~Beyerer, ``Towards weakly-supervised domain
+adaptation for lane detection,'' in \emph{Proc. IEEE/CVF CVPR Workshops},
+2024, pp.~3553--3563.
+
+\bibitem{mrll}
+M.~Qiu, L.~Christopher, S.~Y.-P. Chien, and Y.~Chen, ``Intelligent highway
+adaptive lane learning system in multiple ROIs of surveillance camera
+video,'' \emph{IEEE Trans. Intell. Transp. Syst.}, vol.~25, no.~8,
+pp.~8591--8601, Aug.~2024, doi: 10.1109/TITS.2024.3358732.
+
+\bibitem{vstc}
+Z.~Zhang, M.~Li, K.~Huang, and T.~Tan, ``Robust lane detection from
+continuous driving scenes using spatio-temporal vehicle clustering,''
+\emph{IEEE Trans. Veh. Technol.}, vol.~66, no.~1, pp.~223--237, 2017.
+
+\bibitem{yolov8}
+G.~Jocher, A.~Chaurasia, and J.~Qiu, ``Ultralytics YOLOv8,'' 2023.
+[Online]. Available: \url{https://github.com/ultralytics/ultralytics}
+
+\bibitem{detrac}
+L.~Wen \emph{et al.}, ``UA-DETRAC: A new benchmark and protocol for
+multi-object detection and tracking,'' \emph{Comput. Vis. Image Underst.},
+vol.~193, Art.~no.~102907, 2020.
+
+\bibitem{labelme}
+B.~C. Russell \emph{et al.}, ``LabelMe: A database and web-based tool for
+image annotation,'' \emph{Int. J. Comput. Vis.}, vol.~77, nos.~1--3,
+pp.~157--173, 2008.
+
+\end{thebibliography}
+\end{document}

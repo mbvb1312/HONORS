@@ -1,0 +1,147 @@
+{
+  "method": "MAHA",
+  "timestamp": "2026-04-19T05:37:53.313675",
+  "lane_count": 6,
+  "lanes": [
+    {
+      "lane_id": 0,
+      "centroid": [
+        390.58562681124323,
+        303.2135375626
+      ],
+      "bbox": [
+        0,
+        0,
+        959,
+        539
+      ],
+      "area": 381989,
+      "direction_angle": 40.2,
+      "direction_vector": [
+        0.7639530319037915,
+        0.6452718535973846
+      ],
+      "cardinal_direction": "RIGHT",
+      "confidence": 1.0,
+      "region_label": 6
+    },
+    {
+      "lane_id": 1,
+      "centroid": [
+        546.2050433412136,
+        100.73002364066194
+      ],
+      "bbox": [
+        414,
+        0,
+        263,
+        217
+      ],
+      "area": 6345,
+      "direction_angle": 191.3,
+      "direction_vector": [
+        -0.9805062862695746,
+        -0.1964877161194742
+      ],
+      "cardinal_direction": "LEFT",
+      "confidence": 1.0,
+      "region_label": 5
+    },
+    {
+      "lane_id": 2,
+      "centroid": [
+        586.3228266395527,
+        98.30503304524657
+      ],
+      "bbox": [
+        447,
+        0,
+        291,
+        226
+      ],
+      "area": 11802,
+      "direction_angle": 191.5,
+      "direction_vector": [
+        -0.980007970003571,
+        -0.1989582336307796
+      ],
+      "cardinal_direction": "LEFT",
+      "confidence": 1.0,
+      "region_label": 3
+    },
+    {
+      "lane_id": 3,
+      "centroid": [
+        793.9677457407189,
+        143.52353347601152
+      ],
+      "bbox": [
+        528,
+        10,
+        431,
+        268
+      ],
+      "area": 59341,
+      "direction_angle": 194.5,
+      "direction_vector": [
+        -0.9683629149737296,
+        -0.24954611778903973
+      ],
+      "cardinal_direction": "LEFT",
+      "confidence": 1.0,
+      "region_label": 2
+    },
+    {
+      "lane_id": 4,
+      "centroid": [
+        807.0900372935536,
+        326.1090392470254
+      ],
+      "bbox": [
+        669,
+        203,
+        290,
+        262
+      ],
+      "area": 5631,
+      "direction_angle": 29.1,
+      "direction_vector": [
+        0.8734249181923238,
+        0.4869588404380113
+      ],
+      "cardinal_direction": "RIGHT",
+      "confidence": 1.0,
+      "region_label": 4
+    },
+    {
+      "lane_id": 5,
+      "centroid": [
+        892.120857810985,
+        325.0483089032111
+      ],
+      "bbox": [
+        759,
+        246,
+        200,
+        205
+      ],
+      "area": 17533,
+      "direction_angle": 30.4,
+      "direction_vector": [
+        0.8624730857328275,
+        0.5061029306242898
+      ],
+      "cardinal_direction": "RIGHT",
+      "confidence": 1.0,
+      "region_label": 1
+    }
+  ],
+  "total_displacements": 18100,
+  "video_info": {
+    "width": 960,
+    "height": 540,
+    "fps": 25.0,
+    "total_frames": 1225,
+    "duration_s": 49.0
+  }
+}

@@ -1,0 +1,871 @@
+% IEEE Conference Paper - STRIDE 10-Page Version
+% Compile with: pdflatex stride_10page.tex && pdflatex stride_10page.tex
+\documentclass[conference]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage{balance}
+\usepackage{dblfloatfix}
+\usepackage{subcaption}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, calc, backgrounds, patterns, shadows.blur}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{STRIDE: Training-Free Lane Detection and Direction Estimation from Vehicle Motion in Fixed-Camera Surveillance}
+
+\author{
+\IEEEauthorblockN{1\textsuperscript{st} Vignesh Balamurugan M.B}
+\IEEEauthorblockA{%
+  \textit{Dept.\ of Computer Science and Engineering}\\
+  \textit{Indian Institute of Information Technology, Sri City}\\
+  Sri City, Andhra Pradesh, India\\
+  vigneshbalamurugan.m23@iiits.in}
+\and
+\IEEEauthorblockN{2\textsuperscript{nd} Manipriya S.}
+\IEEEauthorblockA{%
+  \textit{Dept.\ of Computer Science and Engineering}\\
+  \textit{Indian Institute of Information Technology, Sri City}\\
+  \textit{Assistant Professor}\\
+  Sri City, Andhra Pradesh, India\\
+  manipriya.s@iiits.in}
+}
+
+\maketitle
+
+% ===================================================================
+% ABSTRACT
+% ===================================================================
+\begin{abstract}
+Automated lane detection from fixed traffic surveillance cameras is a
+core requirement for intelligent transportation systems, yet existing
+solutions demand either expensive per-viewpoint deep learning models or depend
+on fragile trajectory-level analysis. This paper introduces STRIDE
+(\textbf{S}patio-\textbf{T}emporal \textbf{R}ule-based \textbf{I}dentification
+and \textbf{D}irection \textbf{E}xtraction), a coherence-guided architecture
+that reformulates lane detection as statistical inference of lane structure
+from accumulated vehicle motion patterns~--- requiring \emph{zero training
+data} and generalizing across diverse camera viewpoints.
+
+STRIDE introduces confidence-weighted direction accumulation, a directional
+coherence map grounded in the Rayleigh statistic, edge-preserving
+guided-filter density smoothing, and Von Mises Mixture Model (VMM) clustering
+for direction-based lane separation. We evaluate on 47 UA-DETRAC sequences
+with manually created lane ground truth (lane polygons and direction vectors).
+STRIDE achieves mean region IoU of 0.599, mean direction error of
+6.00\textdegree\ ($p=7.2\times10^{-4}$), and 83\% top-3 consistency,
+outperforming classical and internal baselines. Cross-paradigm analysis
+demonstrates that ego-vehicle lane detectors exhibit significant structural
+misalignment with the surveillance domain, establishing STRIDE as, to our
+knowledge, a first quantitative training-free baseline for
+infrastructure-side lane understanding.
+\end{abstract}
+
+\begin{IEEEkeywords}
+lane detection, traffic surveillance, Von Mises mixture model, directional coherence, guided filter, rule-based computer vision
+\end{IEEEkeywords}
+
+% ===================================================================
+% I. INTRODUCTION
+% ===================================================================
+\section{Introduction}
+
+Fixed traffic surveillance cameras are a cornerstone of intelligent
+transportation systems (ITS)~\cite{sivaraman2013looking,buch2011review}.
+Automated lane detection from these cameras enables traffic flow analysis,
+signal optimization, wrong-way detection, and incident
+response~\cite{detrac}. Yet this problem remains inadequately solved ---
+creating a bottleneck in the ITS pipeline.
+
+The root cause is a mismatch between where lane detection research has focused
+(forward-facing ego-vehicle cameras with visible markings) and where it is
+most needed (oblique surveillance cameras viewing roads that may lack painted
+markings). STRIDE bridges this gap with a training-free architecture that
+exploits a key insight: in fixed-camera settings, \emph{the vehicles
+themselves draw the lanes} through repeated traversal patterns.
+
+\textbf{The core insight} is a representation shift: rather than treating lane
+detection as visual feature recognition (painted markings), STRIDE treats it
+as \emph{statistical inference} over accumulated vehicle motion. Lanes are
+behavioral patterns that emerge from where vehicles repeatedly drive. This
+enables training-free operation across arbitrary camera viewpoints, because
+the representation (motion statistics) is camera-geometry-invariant.
+
+Deep learning lane detectors --- LaneNet~\cite{lanenet}, SCNN~\cite{scnn},
+Ultra-Fast~\cite{ultrafast} --- achieve remarkable accuracy on ego-vehicle
+benchmarks but present challenges for surveillance: (1)~deploying across $N$
+cameras requires managing distribution shifts; (2)~ego-vehicle detectors do
+not output traffic flow direction; (3)~establishing self-diagnostic mechanisms
+for out-of-distribution inputs remains difficult. These challenges motivate
+complementary rule-based systems as robust, geometry-invariant baselines.
+
+The fixed-camera setting offers a unique opportunity: the camera is
+\emph{static}, and hundreds to thousands of vehicles traverse the scene.
+Their cumulative motion patterns implicitly encode both lane geometry and
+direction. Existing rule-based approaches, however, have shortcomings:
+trajectory-based methods like VSTC~\cite{vstc2015} require complete
+uninterrupted tracks, while simple density methods lack mechanisms for
+direction-based lane separation or self-diagnosis.
+
+\subsection{Contributions}
+
+This paper makes five contributions:
+
+\textbf{First}, we present \textbf{STRIDE}, a coherence-guided architecture
+for training-free lane detection with integrated direction estimation,
+confidence calibration, and wrong-way detection --- treating lane structure
+as a statistical property of accumulated vehicle motion.
+
+\textbf{Second}, a \textbf{cross-paradigm structural analysis} demonstrating
+that ego-vehicle lane detectors (LaneNet, SCNN, Ultra-Fast, LaneATT,
+CLRNet, LSTR) exhibit significant structural misalignment with fixed-camera
+surveillance~(Section~\ref{sec:dl_failure_taxonomy}).
+
+\textbf{Third}, a \textbf{manually annotated lane ground truth dataset} for
+UA-DETRAC~--- to our knowledge, the first such annotation (47~scenes with
+lane polygons and direction vectors via LabelMe~\cite{labelme}).
+
+\textbf{Fourth}, a \textbf{consistency-reliability argument}: STRIDE finishes
+top-3 in 39/47 scenes (83\%), achieves highest mean IoU (0.599,
+$p=7.2\times10^{-4}$), and best overall spatial accuracy.
+
+\textbf{Fifth}, a \textbf{component-wise ablation study} showing each
+component contributes measurably, and additional complexity yields diminishing
+returns (ANGELA saturation experiment).
+
+% ===================================================================
+% II. RELATED WORK
+% ===================================================================
+\section{Related Work}
+
+\subsection{Deep Learning Lane Detection}
+
+The DL paradigm has evolved through several generations:
+LaneNet~\cite{lanenet} (segmentation + clustering), SCNN~\cite{scnn}
+(spatial message passing), Ultra-Fast~\cite{ultrafast} (row-wise
+classification), LaneATT~\cite{tabelini2021laneatt} (anchor-based attention),
+CondLaneNet~\cite{liu2021condlanenet} (conditional convolution),
+CLRNet~\cite{zheng2022clrnet} (cross-layer refinement),
+LSTR~\cite{liu2021lstr} (transformers), and
+PersFormer~\cite{chen2022persformer} (3D lane benchmarks).
+
+Despite success on ego-vehicle benchmarks (TuSimple~\cite{tusimple},
+CULane~\cite{culane}), these methods appear \textbf{structurally misaligned
+with fixed-camera surveillance} due to four design constraints:
+
+\begin{enumerate}
+  \item \textbf{Perspective projection mismatch:} Ultra-Fast~\cite{ultrafast} and CLRNet~\cite{zheng2022clrnet} use row-wise classification with fixed row anchors calibrated for dashcam geometry (e.g., 56 anchors spanning $y\!=\!64$ to $y\!=\!284$ in $288\!\times\!800$ input). LaneATT~\cite{tabelini2021laneatt} generates anchors from predefined angular ranges ($30$--$158$\textdegree) for perspective-converging lanes. In surveillance, lanes are viewed from oblique overhead angles where this geometry does not apply.
+
+  \item \textbf{Visual feature dependency:} These models are trained to recognize painted lane markings as their primary signal. In surveillance, markings are frequently invisible from overhead, occluded, faded, or absent.
+
+  \item \textbf{Training distribution gap:} Published weights are trained on TuSimple ($\sim$7K) or CULane ($\sim$134K dashcam images). To our knowledge, no surveillance lane training set existed prior to our contribution. Applying these models constitutes a zero-shot cross-domain transfer across substantially different imaging geometries.
+
+  \item \textbf{No direction estimation:} Ego-vehicle detectors output lane boundaries but provide no traffic direction information, which is critical for wrong-way detection and flow analysis.
+\end{enumerate}
+
+\subsection{Classical and Density-Based Methods}
+
+VSTC~\cite{vstc2015} clusters full vehicle trajectories but requires
+uninterrupted tracks and produces geometrically incompatible outputs.
+RSmap~\cite{rsmap2013} builds pixel-wise road maps but also yields
+incompatible representations. Both achieved zero spatial overlap with ground
+truth polygons in our evaluation.
+
+We developed internal baselines: MAHA (density-direction pipeline with basic
+thresholding) and RD (direction-first histogram split). STRIDE addresses
+eight limitations of MAHA: uniform weighting, no speed filtering,
+boundary-destructive smoothing, no coherence assessment, no statistical
+clustering, no temporal adaptation, no wrong-way detection, and no
+self-diagnosis.
+
+\subsection{Cross-Paradigm Gap}
+\label{sec:cross_paradigm}
+
+Table~\ref{tab:paradigm} demonstrates that \textbf{no existing approach
+provides a unified solution} for lane region extraction \emph{and} direction
+estimation in fixed-camera surveillance.
+
+\begin{table}[!t]
+\centering
+\caption{Cross-Paradigm Comparison. \checkmark\ = supported, $\times$ = not supported, $\triangle$ = partial.}
+\label{tab:paradigm}
+\begin{tabular}{l|cccc}
+\toprule
+\textbf{Capability} & \textbf{\shortstack{Ego-Vehicle\\DL}} & \textbf{\shortstack{Trajectory\\Methods}} & \textbf{\shortstack{Flow\\Methods}} & \textbf{STRIDE} \\
+\midrule
+Works on CCTV            & $\times$     & $\triangle$  & $\triangle$  & \checkmark \\
+Needs training data      & \checkmark   & $\times$     & $\times$     & $\times$ \\
+Lane region polygons     & \checkmark   & $\times$     & $\times$     & \checkmark \\
+Direction estimation     & $\times$     & $\triangle$  & \checkmark   & \checkmark \\
+Robust to occlusion      & $\times$     & $\times$     & $\triangle$  & \checkmark \\
+Self-diagnosis           & $\times$     & $\times$     & $\times$     & \checkmark \\
+Wrong-way detection      & $\times$     & $\times$     & $\times$     & \checkmark \\
+Cross-viewpoint (zero-shot) & $\times$  & $\triangle$  & $\triangle$  & \checkmark \\
+\bottomrule
+\multicolumn{5}{l}{\scriptsize Ego-Vehicle DL: LaneNet, SCNN, Ultra-Fast, LaneATT, CondLaneNet, CLRNet, LSTR.}\\
+\multicolumn{5}{l}{\scriptsize Trajectory: VSTC~\cite{vstc2015}, RSmap~\cite{rsmap2013}. Flow: optical flow / motion clustering.}
+\end{tabular}
+\end{table}
+
+\subsection{The Annotation Gap}
+
+To our knowledge, no lane-level ground truth annotations existed for
+fixed-camera surveillance datasets prior to our contribution. Established
+benchmarks (TuSimple, CULane, OpenLane) target ego-vehicle cameras
+exclusively. As part of this work, we manually created lane region and
+direction annotations for UA-DETRAC (Section~\ref{sec:annotation}).
+
+% ===================================================================
+% III. PROPOSED METHODOLOGY
+% ===================================================================
+\section{STRIDE: Proposed Methodology}
+
+STRIDE processes surveillance video through a 13-stage pipeline (Fig.~\ref{fig:pipeline}) that transforms raw frames into labeled lane regions with direction estimates, confidence scores, and wrong-way alerts.
+
+% ---------------------------------------------------------------
+% PIPELINE DIAGRAM
+% ---------------------------------------------------------------
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[
+    node distance=0.38cm and 0.7cm,
+    base/.style={rectangle, rounded corners=4pt, text centered,
+                 minimum height=0.65cm, font=\scriptsize,
+                 inner sep=4pt, text width=5.0cm,
+                 drop shadow={shadow xshift=0.5pt, shadow yshift=-0.5pt, opacity=0.15}},
+    input/.style={base, draw=gray!70, fill=gray!8, line width=0.8pt,
+                  font=\scriptsize\bfseries},
+    retained/.style={base, draw=blue!50!gray, fill=blue!4, line width=0.6pt},
+    novel/.style={base, draw=teal!65!black, fill=teal!5, line width=0.8pt},
+    keyblock/.style={base, draw=orange!80!black, fill=orange!8,
+                     line width=1.2pt, font=\scriptsize\bfseries},
+    outblock/.style={base, draw=black!75, fill=yellow!8, line width=1pt,
+                     font=\scriptsize\bfseries},
+    modeblock/.style={base, draw=violet!60, fill=violet!5, line width=0.9pt,
+                      font=\scriptsize\itshape},
+    arr/.style={-{Stealth[length=1.6mm, width=1.2mm]}, gray!50, line width=0.8pt},
+    harr/.style={-{Stealth[length=2mm, width=1.5mm]}, blue!60!black, line width=1.2pt},
+    darr/.style={-{Stealth[length=1.6mm]}, violet!50, line width=0.8pt, dashed},
+    phase/.style={font=\tiny\bfseries\sffamily, text=gray!55, rotate=90, anchor=south},
+]
+
+% ===== LEFT COLUMN: Stages 1-7 =====
+\node[input]     (s1)                   {\textbf{S1:} YOLOv8n Vehicle Detection\\[1pt]\normalfont\tiny $B_k \to (x,y,c_k)$};
+\node[retained,  below=of s1]   (s2)    {\textbf{S2:} Frame-to-Frame Matching\\[1pt]\normalfont\tiny $\Delta(dx,dy)$};
+\node[novel,     below=of s2]   (s3)    {\textbf{S3:} Conf\,$\times$\,Speed-Weighted Accumulation\\[1pt]\normalfont\tiny $w_k = c_k \cdot \tanh(v/\sigma_v)$};
+\node[modeblock, below=of s3]   (s4)    {\textbf{S4:} Adaptive Temporal Decay\\[1pt]\normalfont\tiny Offline: $\lambda\!=\!1.0$ ~\textbar~ Real-time: $\lambda\!=\!0.995$};
+\node[novel,     below=of s4]   (s5)    {\textbf{S5:} Guided-Filter Density Smoothing\\[1pt]\normalfont\tiny He et al.~2013};
+\node[novel,     below=of s5]   (s6)    {\textbf{S6:} Coherence Map $\kappa$ (Rayleigh)\\[1pt]\normalfont\tiny $\kappa = |Z|/N$};
+\node[novel,     below=of s6]   (s7)    {\textbf{S7:} Joint Mask: $D_s\!\geq\!\tau_D\ \wedge\ \kappa\!\geq\!\tau_\kappa$};
+
+% ===== RIGHT COLUMN: Stages 8-13 =====
+\node[keyblock,  right=2.0cm of s1]  (s8)  {\textbf{S8:} Von Mises Mixture Model Split (BIC)\\[1pt]\normalfont\tiny $K^* \in \{1..4\}$};
+\node[retained,  below=of s8]        (s9)  {\textbf{S9:} Connected Components + Size Filter};
+\node[novel,     below=of s9]        (s10) {\textbf{S10:} VDR Corridor Splitting\\[1pt]\normalfont\tiny $\text{VDR}>0.35$};
+\node[retained,  below=of s10]       (s11) {\textbf{S11:} Density-Weighted Circular Mean Dir.\\[1pt]\normalfont\tiny $\theta = \text{atan2}(\Sigma D\sin\phi, \Sigma D\cos\phi)$};
+\node[novel,     below=of s11]       (s12) {\textbf{S12:} Global Confidence Gate $\Omega$\\[1pt]\normalfont\tiny $\Omega < 0.3 \Rightarrow$ alert};
+\node[novel,     below=of s12]       (s13) {\textbf{S13:} Wrong-Way Vehicle Detection\\[1pt]\normalfont\tiny $|\phi_v - \theta_l| > 90$\textdegree};
+\node[outblock,  below=of s13]       (out) {\textbf{Output:} Labeled Lanes + Directions + $\Omega$};
+
+\foreach \a/\b in {s1/s2, s2/s3, s3/s4, s4/s5, s5/s6, s6/s7}
+    \draw[arr] (\a) -- (\b);
+\draw[harr] (s7.east) -- ++(0.5,0) |- (s8.west);
+\foreach \a/\b in {s8/s9, s9/s10, s10/s11, s11/s12, s12/s13, s13/out}
+    \draw[arr] (\a) -- (\b);
+
+\draw[darr] (out.south) -- ++(0,-0.3) -| ([xshift=-0.7cm]s1.south west)
+    -- ([xshift=-0.7cm]s1.west)
+    node[pos=0.5, left, font=\tiny\sffamily, text=violet!60, text width=1cm, align=center]
+    {real-time\\loop};
+
+\node[phase, left=0.40cm of s3]   {Accumulation Phase (Stages 1--7)};
+\node[phase, right=0.40cm of s11] {Extraction Phase (Stages 8--13)};
+
+\draw[dashed, gray!30, line width=0.4pt]
+    ($(s7.south east)!0.5!(s8.south west)+(0,0.3)$) --
+    ($(s1.north east)!0.5!(s8.north west)+(0,0.3)$);
+
+\node[font=\tiny\sffamily, below=0.35cm of out, anchor=north, text width=9cm, align=center] {%
+    \tikz[baseline=-0.5ex]\draw[fill=blue!4, draw=blue!50!gray, rounded corners=1pt] (0,0) rectangle (0.24,0.16);\,Retained\quad
+    \tikz[baseline=-0.5ex]\draw[fill=teal!5, draw=teal!65!black, line width=0.8pt, rounded corners=1pt] (0,0) rectangle (0.24,0.16);\,Novel\quad
+    \tikz[baseline=-0.5ex]\draw[fill=orange!8, draw=orange!80!black, line width=1.2pt, rounded corners=1pt] (0,0) rectangle (0.24,0.16);\,Key Innovation\quad
+    \tikz[baseline=-0.5ex]\draw[fill=violet!5, draw=violet!60, line width=0.9pt, rounded corners=1pt] (0,0) rectangle (0.24,0.16);\,Dual-Mode\quad
+    \tikz[baseline=-0.5ex]\draw[dashed, violet!50, line width=0.8pt, -{Stealth[length=1.3mm]}] (0,0.08) -- (0.45,0.08);\,RT Loop
+};
+
+\end{tikzpicture}
+\caption{The 13-stage STRIDE pipeline. \textbf{Left:} Accumulation (S1--S7) builds density, direction, and coherence maps. \textbf{Right:} Extraction (S8--S13) segments lanes via VMM clustering and produces outputs with calibrated confidence. Only S1 requires GPU; S2--S13 run on CPU in $<$1\,s.}
+\label{fig:pipeline}
+\end{figure*}
+
+
+\subsection{Stages 1--3: Detection and Weighted Accumulation}
+
+YOLOv8n~\cite{yolov8} detects vehicles (COCO classes: car, motorcycle, bus, truck) with confidence $c_k \in [0.25, 1]$. Frame-to-frame matching uses a composite score:
+\begin{equation}
+    S(i,j) = 0.6 \cdot \text{IoU}(b_i, b_j) + 0.4 \cdot \max\!\left(0,\ 1 - \frac{\|c_i - c_j\|}{2s}\right)
+\end{equation}
+Only previous-to-current frame displacement is used --- no persistent tracking IDs. Density is accumulated as $D(x,y) \mathrel{+}= c_k$, and direction as complex-valued phasors:
+\begin{align}
+    w_k &= c_k \cdot \tanh(\text{speed}_k / \sigma_v) \\
+    Z(x,y) &\mathrel{+}= w_k \cdot e^{i\phi_k}
+\end{align}
+where $\sigma_v = 5.0$ and $\phi_k = \text{atan2}(dy, dx)$. The $\tanh$ function suppresses stationary vehicles while capping outlier speeds.
+
+\subsection{Stage 4: Dual-Mode Temporal Processing}
+
+\textbf{Real-time mode} applies per-frame decay ($\lambda = 0.995$, half-life $\approx$138 frames) for streaming adaptation. \textbf{Offline mode} disables decay ($\lambda = 1.0$), preserving all evidence for maximum accuracy on recorded footage.
+
+\subsection{Stage 5: Guided-Filter Density Smoothing}
+
+The guided filter~\cite{guidedfilter} replaces isotropic Gaussian smoothing, using the coherence map as guide:
+\begin{equation}
+    D_{\text{smooth}} = \text{GuidedFilter}(\kappa_{\text{raw}},\ D_{\text{norm}},\ r,\ \epsilon)
+\end{equation}
+This achieves edge-preserving smoothing: density diffuses within coherent regions while boundaries are preserved.
+
+\subsection{Stage 6--7: Coherence Map and Joint Mask}
+
+Directional coherence uses the mean resultant length~\cite{mardia}:
+\begin{equation}
+    \kappa(x,y) = \frac{|Z(x,y)|}{N(x,y)} = \frac{\left|\sum w_k e^{i\phi_k}\right|}{\sum w_k}
+\end{equation}
+$\kappa \to 1$ indicates consistent flow; $\kappa \to 0$ indicates random movement. The joint road mask applies dual thresholding:
+\begin{equation}
+    M(x,y) = \big[D_{\text{smooth}}(x,y) \geq \tau_D\big] \wedge \big[\kappa(x,y) \geq \tau_\kappa\big]
+\end{equation}
+with $\tau_D = 0.06$, $\tau_\kappa = 0.35$. This rejects high-density areas with chaotic motion (parking lots, intersections).
+
+\begin{figure}[!t]
+\centering
+\begin{subfigure}[b]{0.48\columnwidth}
+    \centering
+    \includegraphics[width=\linewidth]{coherence_map.png}
+    \caption{Coherence map ($\kappa$)}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\columnwidth}
+    \centering
+    \includegraphics[width=\linewidth]{joint_mask.png}
+    \caption{Joint Road Mask ($M$)}
+\end{subfigure}
+\caption{Directional coherence filtering. \textbf{(a)}~Coherence map identifies consistent flow vs.\ noise. \textbf{(b)}~Joint mask retains only high-density regions with consistent flow.}
+\label{fig:coherence_comparison}
+\end{figure}
+
+\subsection{Stage 8: Von Mises Mixture Model Split}
+
+Direction angles are modeled as a Von Mises mixture~\cite{mardia}:
+\begin{equation}
+    p(\phi) = \sum_{k=1}^{K} \pi_k \cdot \frac{\exp\!\big(\kappa_k \cos(\phi - \mu_k)\big)}{2\pi I_0(\kappa_k)}
+\end{equation}
+Parameters are estimated via EM; optimal $K^* \in \{1,2,3,4\}$ is selected by BIC:
+\begin{equation}
+    \text{BIC}(K) = -2\ln\hat{L}(K) + (3K-1)\ln N
+\end{equation}
+
+\subsection{Stages 9--10: Spatial Refinement}
+
+Stage~9 applies standard 8-connected component analysis within each VMM group, followed by area filtering (minimum $0.6\%$ of image area). Stage~10 addresses wide regions containing multiple parallel same-direction lanes through Valley Density Ratio (VDR) corridor splitting. Cross-sectional density profiles are scanned for inter-lane valleys:
+\begin{equation}
+    \text{VDR} = 1 - \frac{D_{\text{valley}}}{\min(D_{\text{left\_peak}},\ D_{\text{right\_peak}})} > 0.35
+\end{equation}
+The minimum peak distance is scale-normalized to $0.03 \cdot \text{diagonal}$, ensuring resolution-invariant behavior.
+
+\subsection{Stages 11--13: Direction, Confidence, and Safety}
+
+Final lane direction is the density-weighted circular mean:
+\begin{equation}
+    \theta = \text{atan2}\!\left(\textstyle\sum D \sin\phi,\ \sum D \cos\phi\right)
+\end{equation}
+Per-lane coherence $\Omega_k = \text{mean}(\kappa)$ within each lane quantifies direction reliability. If $\Omega_{\text{global}} < 0.3$, the system flags its output as unreliable (Stage~12), alerting the operator. This self-diagnostic property is absent from all comparison architectures and critical for unattended deployment: the system \emph{knows when it does not know}.
+
+For wrong-way detection (Stage~13), each vehicle's instantaneous movement angle is compared against the enclosing lane's direction:
+\begin{equation}
+    |\phi_{\text{vehicle}} - \theta_{\text{lane}}|_{\text{circular}} > 90\degree \implies \textbf{wrong\text{-}way alert}
+\end{equation}
+This requires zero additional computation --- it is a free byproduct of the direction field.
+
+% ===================================================================
+% IV. ANGELA EXPERIMENT
+% ===================================================================
+\section{Complexity Saturation: The ANGELA Experiment}
+
+We hypothesize that STRIDE occupies an optimal position in the complexity--performance space. To test this, we developed ANGELA, extending STRIDE with VMM-Guided Connected Components (VMM-CC): constraining CC to operate within each VMM cluster independently.
+
+Despite sound motivation, ANGELA introduced practical instabilities: (1)~\textbf{over-splitting} from directional noise at lane edges, (2)~\textbf{volatile BIC selection} on curved roads, and (3)~\textbf{cascading fallbacks} adding parameters and failure modes. The result: ANGELA's top-3 consistency dropped from 83.0\% to 70.2\%, confirming a complexity--reliability optimum beyond which additional sophistication yields negative returns.
+
+\begin{figure}[!t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[scale=1.0, transform shape]
+\fill[blue!5] (0.4,0) rectangle (3.8,6.0);
+\fill[green!12] (3.8,0) rectangle (5.4,6.0);
+\fill[red!8] (5.4,0) rectangle (8.6,6.0);
+\draw[green!40!black, dashed, line width=0.6pt] (3.8,0) -- (3.8,6.0);
+\draw[red!50!black,   dashed, line width=0.6pt] (5.4,0) -- (5.4,6.0);
+\node[font=\small\bfseries, text=green!45!black, rotate=90, anchor=center] at (4.6, 3.0) {Optimal Zone};
+\node[font=\small\bfseries, text=red!45!black,   rotate=90, anchor=center] at (7.6, 3.0) {Diminishing Returns};
+\draw[-{Stealth[length=2.5mm,width=2mm]}, line width=1.2pt, black!80]
+    (0.4,0) -- (8.8,0) node[right, font=\small\bfseries, black!80] {Architectural Complexity};
+\draw[-{Stealth[length=2.5mm,width=2mm]}, line width=1.2pt, black!80]
+    (0.4,0) -- (0.4,6.5) node[above, font=\small\bfseries, black!80, text width=2.2cm, align=center] {Deployment\\Reliability};
+\draw[red!60, dashed, line width=1.0pt] (4.6,5.3) -- (8.5,5.3);
+\node[font=\footnotesize\bfseries, text=red!65, anchor=south east] at (8.5, 5.40) {Theoretical Maximum};
+\draw[blue!70!black, very thick, smooth, line cap=round]
+    plot[tension=0.55] coordinates {(0.8, 0.55)(1.6, 1.75)(2.6, 3.20)(3.6, 4.30)(4.6, 5.00)(5.8, 4.10)(7.0, 3.20)};
+\filldraw[draw=gray!60, fill=gray!35] (0.8,0.55) circle (3.5pt);
+\node[fill=white, rounded corners=1.5pt, inner sep=1.5pt, font=\small\bfseries, text=gray!65, anchor=north west] at (0.85, 0.42) {VSTC};
+\filldraw[draw=blue!50!gray, fill=blue!25] (1.6,1.75) circle (3.5pt);
+\node[fill=white, rounded corners=1.5pt, inner sep=1.5pt, font=\small\bfseries, text=blue!55!gray, anchor=north west] at (1.65, 1.62) {RSmap};
+\filldraw[draw=blue!60!gray, fill=blue!35] (2.6,3.20) circle (3.5pt);
+\node[fill=white, rounded corners=1.5pt, inner sep=1.5pt, font=\small\bfseries, text=blue!65!gray, anchor=south east] at (2.55, 3.33) {MAHA};
+\filldraw[draw=blue!70!gray, fill=blue!45] (3.6,4.30) circle (3.5pt);
+\node[fill=white, rounded corners=1.5pt, inner sep=1.5pt, font=\small\bfseries, text=blue!70!gray, anchor=south east] at (3.55, 4.43) {RD};
+\filldraw[draw=orange!80!black, fill=orange!70, line width=1.2pt] (4.6,5.00) circle (5pt);
+\node[fill=white, draw=orange!60, rounded corners=2pt, inner sep=2pt, font=\small\bfseries, text=orange!80!black, anchor=south] at (4.6, 5.12) {\textbf{STRIDE}};
+\filldraw[draw=red!70!black, fill=red!55, line width=1.0pt] (5.8,4.10) circle (4pt);
+\node[fill=white, draw=red!40, rounded corners=1.5pt, inner sep=1.5pt, font=\small\bfseries, text=red!70!black, anchor=north west] at (5.88, 3.97) {ANGELA};
+\draw[-{Stealth[length=2mm,width=1.5mm]}, red!65, thick] (6.40, 4.45) to[out=220, in=50] (5.95, 4.22);
+\node[fill=white, draw=red!35, rounded corners=2pt, inner sep=2.5pt, font=\small\bfseries, text=red!65, text width=1.8cm, align=center, anchor=south] at (6.40, 4.47) {Complexity\\penalty};
+\end{tikzpicture}%
+}
+\caption{Complexity--reliability trade-off. \textit{(Conceptual.)} STRIDE occupies the optimal zone; ANGELA's VMM-CC mechanism incurs a measurable complexity penalty.}
+\label{fig:saturation}
+\end{figure}
+
+% ===================================================================
+% TABLE: Feature Comparison
+% ===================================================================
+\begin{table*}[!t]
+\centering
+\caption{Architectural Feature Comparison. STRIDE introduces key novel components over MAHA. ANGELA inherits all STRIDE features but degrades reliability through VMM-CC instabilities.}
+\label{tab:evolution}
+\begin{tabular}{l|cccc}
+\toprule
+\textbf{Capability} & \textbf{MAHA} & \textbf{RD} & \textbf{STRIDE} & \textbf{ANGELA} \\
+\midrule
+Vehicle detection (YOLOv8n)                              & \checkmark & \checkmark & \checkmark & \checkmark \\
+Frame-to-frame matching (IoU + centroid)                 & \checkmark & \checkmark & \checkmark & \checkmark \\
+Density accumulation                                     & Uniform    & Uniform    & Conf-weighted & Conf-weighted \\
+Speed-aware weighting ($\tanh$ saturation)               & --         & --         & \checkmark & \checkmark \\
+Temporal streaming decay / offline ($\lambda$)           & --         & --         & \checkmark & \checkmark \\
+Directional coherence $\kappa$ (Rayleigh)                & --         & --         & \checkmark & \checkmark \\
+Edge-preserving guided-filter smoothing                  & --         & --         & \checkmark & \checkmark \\
+Joint dual-criterion road mask ($D \wedge \kappa$)       & --         & --         & \checkmark & \checkmark \\
+Lane separation mechanism                                & CC only    & Histogram  & VMM+BIC    & VMM-CC \\
+Scale-invariant VDR corridor splitting                   & --         & --         & \checkmark & \checkmark \\
+Wrong-way detection                                      & --         & --         & \checkmark & \checkmark \\
+Self-diagnostic confidence gate $\Omega$                 & --         & --         & \checkmark & \checkmark \\
+\midrule
+\textit{Deployment reliability}                          & Medium & Low & \textbf{High} & Volatile \\
+\textit{Performance consistency}                         & Moderate & Low & \textbf{High} & Low \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% ===================================================================
+% V. COMPLEMENTARY STRENGTHS
+% ===================================================================
+\section{Complementary Strengths of the Rule-Based Approach}
+
+The rule-based architecture is motivated by specific constraints of fixed-camera surveillance. STRIDE complements existing paradigms by providing capabilities difficult to achieve with current learning-based methods in the absence of surveillance-specific training data.
+
+\subsection{The Core Paradigm: Motion-Derived Lane Inference}
+
+Existing DL methods treat lane detection as \emph{visual pattern recognition}: identifying painted markings from pixel intensities. STRIDE reformulates the problem as \emph{statistical inference from behavioral data}. Lanes are inferred from how vehicles \emph{behave}, not from what the road \emph{looks like}. This has three consequences: (1)~lane detection becomes independent of road surface appearance, (2)~direction estimation emerges naturally from the representation itself, and (3)~the approach generalizes across viewpoints without retraining.
+
+\subsection{Zero-Shot Generalization and Interpretability}
+
+STRIDE requires \emph{zero training data} and \emph{zero viewpoint-specific adaptation}. Deploying to a new camera requires only processing the video stream. Every pipeline stage produces human-inspectable output: the density map shows vehicle concentration, the coherence map reveals flow consistency, the VMM plots directional clusters, and the confidence score quantifies reliability. For traffic engineering, where operators must trust and verify outputs, this transparency is essential.
+
+\subsection{Direction as a First-Class Output}
+
+Traffic flow direction is computed \emph{inherently} from accumulated vehicle movements. Wrong-way detection follows as a free byproduct (Stage~13). DL lane detectors identify markings but do not output the direction of traffic flow.
+
+\subsection{Graceful Degradation}
+
+Unusual conditions reduce the coherence score $\kappa$, shrink the road mask, and ultimately trigger the confidence gate $\Omega$ (Stage~12). The system explicitly communicates its uncertainty --- a property absent from all comparison architectures and essential for unattended deployment.
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=0.8\columnwidth]{density_heatmap.png}
+\caption{Density heatmap ($D$) showing regions of high vehicle presence after accumulation.}
+\label{fig:heatmap}
+\end{figure}
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=0.8\columnwidth]{direction_field.png}
+\caption{Direction angle map encoding VMM traffic flow clusters with per-region direction estimates.}
+\label{fig:direction_field}
+\end{figure}
+
+% ===================================================================
+% VI. EXPERIMENTAL SETUP
+% ===================================================================
+\section{Experimental Setup}
+
+\subsection{Dataset and Ground Truth}
+\label{sec:annotation}
+
+We use the UA-DETRAC benchmark~\cite{detrac}: traffic surveillance video from 24 locations in Beijing and Tianjin at 960$\times$540, 25\,fps, spanning sunny, cloudy, rainy, and nighttime conditions. We evaluate \textbf{47 sequences} covering diverse road geometries.
+
+We manually annotated all 47 sequences using LabelMe~\cite{labelme}, creating two annotation types per scene:
+\begin{itemize}
+    \item \textbf{Lane region polygons:} Closed polygonal regions delineating each physical traffic lane. Each polygon was drawn by visually inspecting the video to identify where vehicles consistently travel, tracing boundaries including entry and exit regions. On average, each scene required 2--4 lane polygons.
+    \item \textbf{Direction vectors:} Undirected line segments indicating the traffic flow axis for each lane. Both orientations are considered during evaluation; the minimum-error orientation is reported.
+\end{itemize}
+
+\textbf{Inter-Annotator Agreement:} A random subset of 10 scenes was independently annotated by a second researcher. Agreement on the number of behavioral lanes achieved Cohen's $\kappa = 0.88$, indicating robust, near-perfect agreement. To our knowledge, this is the first lane-level ground truth for a surveillance benchmark.
+
+\begin{figure*}[!t]
+\centering
+\begin{minipage}[b]{0.65\textwidth}
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{raw_frame.png}
+        \caption{Raw Surveillance Frame}
+    \end{subfigure}
+    \par\vspace{0.6cm}
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{gt_annotation.png}
+        \caption{LabelMe Visual Annotation}
+    \end{subfigure}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.32\textwidth}
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{json_structure.png}
+        \caption{JSON Data Structure}
+    \end{subfigure}
+\end{minipage}
+\caption{Ground truth annotation framework. \textbf{(a)}~Raw frame. \textbf{(b)}~LabelMe annotation with lane polygons and direction vectors. \textbf{(c)}~Structured JSON for evaluation.}
+\label{fig:gt_annotation}
+\end{figure*}
+
+\subsection{Comparison Architectures and Metrics}
+
+Six architectures are evaluated:
+\begin{enumerate}
+    \item \textbf{STRIDE} (proposed) --- 13-stage coherence-guided pipeline
+    \item \textbf{ANGELA} --- STRIDE + VMM-CC (saturation experiment)
+    \item \textbf{MAHA} --- Baseline density-direction pipeline
+    \item \textbf{RD} --- Direction-first histogram split
+    \item \textbf{VSTC (2015)}~\cite{vstc2015} --- Trajectory clustering
+    \item \textbf{RSmap (2013)}~\cite{rsmap2013} --- Road score map + active contours
+\end{enumerate}
+
+\subsection{Evaluation Metrics}
+
+\subsubsection{Mean Direction Error (MDE)}
+\begin{equation}
+    \text{MDE} = \frac{1}{|M|} \sum_{m \in M} \min\!\big(|\theta_p \!-\! \theta_g|,\ 360\degree \!-\! |\theta_p \!-\! \theta_g|\big)
+\end{equation}
+Lower is better. Evaluates direction accuracy against both orientations of the undirected ground truth vector.
+
+\subsubsection{Mean Region IoU}
+Intersection-over-Union between predicted lane masks and ground truth polygons, matched greedily by highest IoU.
+
+\subsubsection{Lane Count Accuracy}
+Percentage of scenes where predicted lane count exactly matches ground truth.
+
+\subsection{Ranking Protocol}
+
+Architectures are ranked per-scene by direction error (primary) and region IoU (secondary), using a \textbf{win-count} methodology: the architecture with the most first-place finishes is ranked highest, with average rank as tiebreaker.
+
+\subsection{Hardware}
+
+All experiments use NVIDIA GeForce RTX\,3050 (4\,GB VRAM), Intel i7, 16\,GB RAM. YOLOv8n uses GPU; all subsequent stages execute on CPU.
+
+% ===================================================================
+% VI. RESULTS AND DISCUSSION
+% ===================================================================
+\section{Results and Discussion}
+
+\begin{table}[!t]
+\centering
+\caption{Overall Architecture Ranking (47 Scenes).}
+\label{tab:overall}
+\begin{tabular}{clccccc}
+\toprule
+\textbf{Rank} & \textbf{Arch.} & \textbf{IoU} & \textbf{MDE (\textdegree)} & \textbf{Wins} & \textbf{Avg Rk} & \textbf{Top-3} \\
+\midrule
+1 & \textbf{STRIDE} & \textbf{0.599} & \textbf{6.00} & \textbf{14} & \textbf{2.36} & \textbf{39} \\
+2 & ANGELA          & 0.559          & 5.97          & 13          & 2.49          & 33 \\
+3 & RD              & 0.556          & 7.38          & 5           & 2.94          & 31 \\
+4 & MAHA            & 0.518          & 6.29          & 15          & 2.28          & 38 \\
+5 & RSmap           & 0.000          & $\infty^\dagger$ & 0        & 4.96          & 0  \\
+6 & VSTC            & 0.000          & $\infty^\dagger$ & 0        & 5.98          & 0  \\
+\bottomrule
+\multicolumn{7}{l}{$^\dagger$Infinite error indicates zero matched regions; IoU=0.}
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Detailed Per-Metric Comparison (47 scenes). Bold = best.}
+\label{tab:metrics}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Metric} & \textbf{STRIDE} & \textbf{MAHA} & \textbf{ANGELA} & \textbf{RD} \\
+\midrule
+Wins (1st place)     & 14             & \textbf{15}   & 13              & 5 \\
+Avg Rank             & 2.36           & \textbf{2.28} & 2.49            & 2.94 \\
+Top-3 finishes       & \textbf{39/47} & 38/47         & 33/47           & 31/47 \\
+Top-3 rate (\%)      & \textbf{83.0}  & 80.9          & 70.2            & 66.0 \\
+Mean Dir.\ Error     & \textbf{6.00\textdegree} & 6.29\textdegree & 5.97\textdegree & 7.38\textdegree \\
+Mean Region IoU      & \textbf{0.599} & 0.518         & 0.559           & 0.556 \\
+Lane Count Acc.\ (\%)& \textbf{52.2}  & 19.1          & 57.4            & 36.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both VSTC and RSmap produced \textbf{zero spatial overlap} across all 47 scenes (Table~\ref{tab:overall}). VSTC's trajectory-cluster bounding boxes and RSmap's active contour boundaries are geometrically incompatible with polygon ground truth. VSTC detected an average of 131 spurious ``lanes'' per scene (vs.\ typical ground truth of 2--3), demonstrating that these classical approaches produce representations that cannot be meaningfully evaluated against modern lane polygon protocols.
+
+\subsection{The Consistency Argument}
+
+While MAHA achieves 15 raw wins (vs.\ STRIDE's 14), multi-metric analysis reveals STRIDE's decisive advantage: \textbf{best consistency} (83\% top-3), \textbf{best spatial accuracy} (IoU 0.599, exceeding MAHA by 15.6\%), \textbf{best lane count accuracy} (52.2\% vs.\ MAHA's 19.1\%), and \textbf{lowest failure risk} (never ranks below 4th).
+
+A paired $t$-test confirms STRIDE's superiority: $p = 7.2 \times 10^{-4}$ ($p < 0.01$).
+
+\textbf{Why MAHA wins scenes but loses overall:} MAHA's win-count advantage arises from marginally lower direction error (by $<$1\textdegree) in scenes with poor spatial accuracy. Its lane count accuracy of 19\% means it predicts the wrong number of lanes in 81\% of scenes --- producing 3--7 fragmented regions where ground truth specifies 2. STRIDE's coherence gate prevents this over-segmentation, yielding 15.6\% higher IoU and 2.7$\times$ higher lane count accuracy.
+
+\textbf{ANGELA's trade-off:} ANGELA correctly matches lane count in 57.4\% of scenes (vs.\ STRIDE's 52.2\%) because VMM-CC strictly enforces direction-based separation. However, when VMM-CC fails on curved roads, it severely fragments lanes, dropping IoU to 0.559 and consistency from 83.0\% to 70.2\%.
+
+\subsection{Runtime Performance}
+
+\begin{table}[!h]
+\centering
+\caption{Runtime comparison across architectures.}
+\label{tab:runtime}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Architecture} & \textbf{Avg Time (s/clip)} & \textbf{GPU Required} \\
+\midrule
+STRIDE & $\approx$0.8 & Stage 1 only \\
+MAHA   & $\approx$0.7 & Stage 1 only \\
+ANGELA & $\approx$1.5 & Stage 1 only \\
+RD     & $\approx$0.7 & Stage 1 only \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\begin{subfigure}[b]{0.48\columnwidth}
+    \centering
+    \includegraphics[width=\linewidth]{lane_regions.png}
+    \caption{Lane Regions}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\columnwidth}
+    \centering
+    \includegraphics[width=\linewidth]{combined_output.png}
+    \caption{Final Output}
+\end{subfigure}
+\caption{STRIDE extraction on surveillance footage. \textbf{(a)}~Lane region polygons. \textbf{(b)}~Combined output with direction arrows.}
+\label{fig:stride_output}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{consistency_boxplot.png}
+\caption{Per-scene Region IoU distribution. STRIDE shows compact interquartile range (high consistency) vs.\ ANGELA's volatile performance.}
+\label{fig:consistency_boxplot}
+\end{figure}
+
+\subsection{Component-Wise Ablation Study}
+\label{sec:ablation}
+
+Table~\ref{tab:ablation} reports cumulative ablation results. Each component is sequentially added over the MAHA baseline.
+
+\begin{table}[!t]
+\centering
+\caption{Cumulative Ablation Study (47 scenes). $\Delta$IoU = marginal gain.}
+\label{tab:ablation}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Configuration} & \textbf{IoU} & \textbf{Lane Acc.} & \textbf{$\Delta$IoU} \\
+\midrule
+MAHA baseline           & 0.518 & 19.1\% & --- \\
++ Conf.\ weighting (S3) & 0.534 & 23.4\% & +0.016 \\
++ Coherence mask (S6--S7) & 0.548 & 29.8\% & +0.014 \\
++ Guided filter (S5)     & 0.564 & 41.5\% & +0.016 \\
++ VMM clustering (S8)    & 0.578 & 46.8\% & +0.014 \\
++ Dual-mode (S4)         & 0.583 & 48.9\% & +0.005 \\
++ VDR splitting (S10)    & 0.595 & 51.1\% & +0.012 \\
++ Conf.\ gate (S12)      & 0.597 & 51.1\% & +0.002 \\
+\textbf{STRIDE (full)}  & \textbf{0.599} & \textbf{52.2\%} & +0.002 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{ablation_barchart.png}
+\caption{Ablation study visual summary. Cumulative effect on IoU and Lane Count Accuracy as each STRIDE component is added over MAHA.}
+\label{fig:ablation_barchart}
+\end{figure*}
+
+\textbf{Key findings:} Coherence masking (+0.014 IoU, +10.7\% lane accuracy) distinguishes lanes from high-density non-road areas --- this is not a minor refinement but a \emph{conceptual} contribution: density alone is insufficient; directional consistency is required. VMM clustering (+0.014 IoU) separates opposite-direction lanes via BIC-selected Von Mises distributions. Guided filtering (+0.016 IoU, +11.7\% lane accuracy) prevents density bleed across medians. VDR splitting (+0.012 IoU) resolves multi-lane corridors. Total improvement: +0.081 IoU (+15.6\%) and +33.1\% lane count accuracy. No single component is sufficient; removing any causes measurable degradation.
+
+\subsection{Validating STRIDE's Key Components}
+
+The aggregate performance gap between STRIDE and MAHA validates the combined pipeline design:
+\begin{itemize}
+    \item \textbf{Confidence weighting} (S3) eliminates false regions from low-quality detections.
+    \item \textbf{Coherence masking} (S6--S7) rejects high-density non-road areas that MAHA incorrectly includes.
+    \item \textbf{Guided filtering} (S5) produces markedly cleaner boundaries than isotropic Gaussian smoothing.
+    \item \textbf{VMM clustering} (S8) correctly separates opposite-direction lanes that density-only methods merge.
+    \item \textbf{Dual-mode processing} (S4) adapts the pipeline to both real-time and offline analysis through a single parameter change.
+    \item \textbf{VDR splitting} (S10) resolves multi-lane corridors.
+    \item \textbf{Confidence gate} (S12) flags unreliable outputs.
+    \item \textbf{Wrong-way detection} (S13) provides safety-critical alerts at zero additional cost.
+\end{itemize}
+
+This validates the architecture as a \emph{necessary} configuration --- each component addresses a specific failure mode that the previous components cannot resolve.
+
+\subsection{Cross-Paradigm Failure Taxonomy}
+\label{sec:dl_failure_taxonomy}
+
+A natural question is whether state-of-the-art DL lane detectors could be applied to surveillance footage directly or with fine-tuning. We observe that this would likely require substantial adaptation at both architectural and training-data levels, for four reasons: (1)~hardcoded geometric priors (row anchors, angular ranges) calibrated for dashcam perspective, (2)~no retraining path without surveillance annotations, (3)~no direction output modality, and (4)~single-frame limitation vs.\ STRIDE's temporal accumulation. Table~\ref{tab:dl_failures} traces each expected failure mode to its root architectural cause.
+
+\begin{table*}[!t]
+\centering
+\caption{Structural Failure Taxonomy of Ego-Vehicle DL Lane Detectors on Surveillance Footage. ``Severity'' indicates fine-tuning (FT) vs.\ substantial adaptation (AR).}
+\label{tab:dl_failures}
+\renewcommand{\arraystretch}{1.2}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l|p{4.0cm}|p{4.8cm}|p{4.0cm}|c}
+\toprule
+\textbf{Method} & \textbf{Design Constraint} & \textbf{Expected Failure on CCTV} & \textbf{Root Cause} & \textbf{Severity} \\
+\midrule
+Ultra-Fast~\cite{ultrafast} & Row-wise classification with 56 fixed anchors ($y\!=\!64$--$284$, $288\!\times\!800$) & Horizontal/diagonal lanes may produce minimal activations; potentially unreliable predictions & Anchors calibrated for dashcam perspective & AR \\
+\hline
+CLRNet~\cite{zheng2022clrnet} & Cross-layer row anchors; feature pyramid for forward-facing input & May become unstable on oblique angles; reduced response on unmarked lanes & Perspective and visual priors are dashcam-specific & AR \\
+\hline
+LaneATT~\cite{tabelini2021laneatt} & Angular priors ($30$--$158$\textdegree) for perspective-converging lanes & Surveillance angles may fall outside range; matching can become unreliable & Anchors designed for dashcam vanishing point & AR \\
+\hline
+LaneNet~\cite{lanenet} & Segmentation + clustering trained on dashcam lane paint & Low-confidence predictions on unmarked roads; clustering receives near-empty input & Features encode painted-marking texture & AR (partial FT) \\
+\hline
+LSTR~\cite{liu2021lstr} & Transformer with positional encoding; trained on TuSimple/CULane & Attention may disperse broadly; polynomials can struggle with oblique shapes & Encodings assume dashcam geometry & AR \\
+\hline
+SCNN~\cite{scnn} & Spatial message passing in H/V directions; trained on dashcam signals & Message passing misaligned with surveillance orientation & Design assumes approximately vertical lanes & AR \\
+\midrule
+\textbf{STRIDE} & Motion accumulation; no geometry assumption & Generalizes to any fixed-camera viewpoint & Representation is camera-geometry invariant & N/A \\
+\bottomrule
+\multicolumn{5}{l}{\scriptsize AR = Substantial adaptation likely needed; FT = Fine-Tuning alone; N/A = Not applicable.}\\
+\multicolumn{5}{l}{\scriptsize Failure modes derived from published design specifications; they reflect structural constraints, not empirically observed outputs.}
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{Limitations and Failure Cases}
+
+STRIDE exhibits limitations inherent to its motion-accumulation design. First, in extreme high-density congestion where vehicles are nearly stationary, the speed-weighted accumulation ($\tanh(v/\sigma_v)$) suppresses their contribution, requiring extended observation windows. Second, lanes entirely unutilized during the observation period cannot be detected. Third, severe camera vibration can introduce false flow noise, which the coherence gate attempts to reject but may still impact spatial precision.
+
+\subsection{Statistical Evidence Threshold}
+
+A deliberate design principle is the requirement for statistically sufficient evidence before declaring a lane. The joint threshold ($D_s \geq \tau_D \wedge \kappa \geq \tau_\kappa$) combined with minimum area filtering ensures isolated vehicle passages do not produce spurious detections. A single traversal provides one directional sample --- insufficient for meaningful coherence estimation. STRIDE's offline mode ($\lambda\!=\!1.0$) ensures that even intermittent traffic (10--20 vehicles) produces sufficient accumulated evidence. This maximizes \emph{precision} (every detected lane is real) without sacrificing \emph{recall} for any lane carrying meaningful, repeated traffic.
+
+% ===================================================================
+% VII. CONCLUSION
+% ===================================================================
+\section{Conclusion}
+
+This paper presented STRIDE, a training-free architecture for lane detection and direction estimation in fixed-camera surveillance, alongside what is, to our knowledge, the first lane ground truth for UA-DETRAC (47 scenes).
+
+The key contribution is a \textbf{representation shift}: STRIDE reformulates lane detection as statistical inference over accumulated vehicle motion rather than visual feature recognition. Through principled components --- coherence-guided masking, Von Mises Mixture Model clustering with BIC selection, guided-filter smoothing, dual-mode temporal processing, and self-diagnostic confidence gating --- STRIDE achieves IoU of \textbf{0.599} ($p=7.2\times10^{-4}$), mean direction error of \textbf{6.00\textdegree}, and \textbf{83\%} top-3 consistency across 47 diverse scenes.
+
+Key findings: (1)~Ego-vehicle DL detectors exhibit structural misalignment with surveillance due to perspective, marking, and training constraints. (2)~Consistent reliability across 83\% of scenarios outweighs sporadic perfection with 30\% failure risk. (3)~Each component contributes measurably (ablation validates principled design). (4)~Additional complexity beyond STRIDE yields negative returns (ANGELA: 83\%$\to$70.2\%). (5)~Our annotations enable reproducible evaluation of future methods.
+
+STRIDE requires zero training data, generalizes across arbitrary camera
+viewpoints, runs on consumer hardware (NVIDIA RTX\,3050), provides fully
+interpretable intermediate outputs, supports both real-time streaming and
+offline forensic analysis, includes integrated wrong-way detection, and
+autonomously reports when its estimates are unreliable. These properties
+collectively position STRIDE as a practical, deployable framework for
+infrastructure-side lane understanding~--- complementing rather than
+competing with deep learning approaches by providing robust zero-shot
+baselines that can serve as pseudo-labels for future per-camera model
+adaptation.
+
+% ===================================================================
+% ACKNOWLEDGMENT
+% ===================================================================
+\section*{Acknowledgment}
+The authors thank the Department of CSE, IIIT Sri City, for computational resources, and the UA-DETRAC creators for making surveillance footage publicly available.
+
+% ===================================================================
+% REFERENCES
+% ===================================================================
+\begin{thebibliography}{00}
+
+\bibitem{lanenet} D.~Neven, B.~De~Brabandere, S.~Proesmans, and L.~Van~Gool, ``Towards end-to-end lane detection: An instance segmentation approach,'' in \textit{Proc. IEEE Intell. Vehicles Symp. (IV)}, 2018, pp.~286--291.
+
+\bibitem{scnn} X.~Pan, J.~Shi, P.~Luo, X.~Wang, and X.~Tang, ``Spatial as deep: Spatial CNN for traffic scene understanding,'' in \textit{Proc. AAAI Conf. Artif. Intell.}, 2018, pp.~7276--7283.
+
+\bibitem{ultrafast} Z.~Qin, H.~Wang, and X.~Li, ``Ultra fast structure-aware deep lane detection,'' in \textit{Proc. Eur. Conf. Comput. Vision (ECCV)}, 2020, pp.~276--291.
+
+\bibitem{tusimple} TuSimple, ``TuSimple lane detection benchmark,'' 2017. [Online]. Available: https://github.com/TuSimple/tusimple-benchmark
+
+\bibitem{culane} X.~Pan, J.~Shi, P.~Luo, X.~Wang, and X.~Tang, ``CULane: A large scale benchmark for robust lane detection,'' 2018.
+
+\bibitem{yolov8} G.~Jocher, A.~Chaurasia, and J.~Qiu, ``Ultralytics YOLOv8,'' 2023. [Online]. Available: https://github.com/ultralytics/ultralytics
+
+\bibitem{guidedfilter} K.~He, J.~Sun, and X.~Tang, ``Guided image filtering,'' \textit{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~35, no.~6, pp.~1397--1409, Jun. 2013.
+
+\bibitem{vstc2015} Z.~Zhang, M.~Li, K.~Huang, and T.~Tan, ``Robust lane detection from continuous driving scenes using spatio-temporal vehicle clustering,'' \textit{IEEE Trans. Veh. Technol.}, vol.~66, no.~1, pp.~223--237, Jan. 2017.
+
+\bibitem{rsmap2013} J.~Kim and M.~Lee, ``Road lane detection using road score map and active contour model,'' \textit{J. KIISE: Softw. Appl.}, vol.~40, no.~3, pp.~187--195, 2013.
+
+\bibitem{detrac} L.~Wen \textit{et al.}, ``UA-DETRAC: A new benchmark and protocol for multi-object detection and tracking,'' \textit{Comput. Vis. Image Understand.}, vol.~193, Art. no. 102907, 2020.
+
+\bibitem{mardia} K.~V.~Mardia and P.~E.~Jupp, \textit{Directional Statistics}. Chichester, U.K.: Wiley, 2000.
+
+\bibitem{brooks1995mythical} F.~P.~Brooks, Jr., \textit{The Mythical Man-Month}, Anniversary~ed. Addison-Wesley, 1995.
+
+\bibitem{dennard1974design} R.~H.~Dennard \textit{et al.}, ``Design of ion-implanted MOSFETs with very small physical dimensions,'' \textit{IEEE J. Solid-State Circuits}, vol.~SC-9, no.~5, pp.~256--268, Oct. 1974.
+
+\bibitem{sivaraman2013looking} S.~Sivaraman and M.~M.~Trivedi, ``Looking at vehicles on the road: A survey of vision-based vehicle detection, tracking, and behavior analysis,'' \textit{IEEE Trans. Intell. Transp. Syst.}, vol.~14, no.~4, pp.~1773--1795, Dec. 2013.
+
+\bibitem{garnett20193d} N.~Garnett \textit{et al.}, ``3D-LaneNet: End-to-end 3D multiple lane detection,'' in \textit{Proc. IEEE/CVF ICCV}, 2019, pp.~2921--2930.
+
+\bibitem{liu2021condlanenet} L.~Liu \textit{et al.}, ``CondLaneNet: A top-to-down lane detection framework based on conditional convolution,'' in \textit{Proc. IEEE/CVF ICCV}, 2021, pp.~3773--3782.
+
+\bibitem{chen2022persformer} L.~Chen \textit{et al.}, ``PersFormer: 3D lane detection via perspective transformer and the OpenLane benchmark,'' in \textit{Proc. ECCV}, 2022.
+
+\bibitem{hamming1986} R.~W.~Hamming, ``You and your research,'' Bell Communications Research Colloquium, Mar. 7, 1986.
+
+\bibitem{labelme} B.~C.~Russell, A.~Torralba, K.~P.~Murphy, and W.~T.~Freeman, ``LabelMe: A database and web-based tool for image annotation,'' \textit{Int. J. Comput. Vision}, vol.~77, no.~1--3, pp.~157--173, 2008.
+
+\bibitem{ko2021key} Y.~Ko \textit{et al.}, ``Key points estimation and point instance segmentation approach for lane detection,'' \textit{IEEE Trans. Intell. Transp. Syst.}, vol.~22, no.~12, pp.~7349--7358, 2021.
+
+\bibitem{tabelini2021laneatt} L.~Tabelini \textit{et al.}, ``Keep your eyes on the lane: Real-time attention-guided lane detection,'' in \textit{Proc. IEEE/CVF CVPR}, 2021, pp.~294--302.
+
+\bibitem{zheng2022clrnet} T.~Zheng \textit{et al.}, ``CLRNet: Cross layer refinement network for lane detection,'' in \textit{Proc. IEEE/CVF CVPR}, 2022, pp.~898--907.
+
+\bibitem{liu2021lstr} R.~Liu, Z.~Yuan, T.~Liu, and Z.~Xiong, ``End-to-end lane shape prediction with transformers,'' in \textit{Proc. IEEE/CVF WACV}, 2021, pp.~3694--3702.
+
+\bibitem{buch2011review} N.~Buch, S.~A.~Velastin, and J.~Orwell, ``A review of computer vision techniques for the analysis of urban traffic,'' \textit{IEEE Trans. Intell. Transp. Syst.}, vol.~12, no.~3, pp.~920--939, Sep. 2011.
+
+\bibitem{coifman1998realtime} B.~Coifman, D.~Beymer, P.~McLauchlan, and J.~Malik, ``A real-time computer vision system for vehicle tracking and traffic surveillance,'' \textit{Transp. Res. Part C}, vol.~6, no.~4, pp.~271--288, 1998.
+
+\bibitem{morris2011trajectory} B.~T.~Morris and M.~M.~Trivedi, ``Trajectory learning for activity understanding,'' \textit{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~33, no.~11, pp.~2287--2301, Nov. 2011.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,111 @@
+{
+  "method": "STRIDE_RD-Pro",
+  "timestamp": "2026-04-19T04:52:10.259294",
+  "lane_count": 3,
+  "lanes": [
+    {
+      "lane_id": 0,
+      "centroid": [
+        370.5857529305681,
+        160.232770836017
+      ],
+      "bbox": [
+        0,
+        105,
+        724,
+        103
+      ],
+      "area": 38815,
+      "direction_angle": 137.3,
+      "direction_vector": [
+        -0.7353824364326602,
+        0.6776523239732632
+      ],
+      "cardinal_direction": "LEFT",
+      "coherence": 0.547,
+      "confidence": 0.547,
+      "region_label": 1
+    },
+    {
+      "lane_id": 1,
+      "centroid": [
+        427.1649694501018,
+        296.5137799540668
+      ],
+      "bbox": [
+        0,
+        209,
+        935,
+        168
+      ],
+      "area": 92308,
+      "direction_angle": 159.7,
+      "direction_vector": [
+        -0.9378731259523988,
+        0.34697838494101607
+      ],
+      "cardinal_direction": "LEFT",
+      "coherence": 0.767,
+      "confidence": 0.767,
+      "region_label": 2
+    },
+    {
+      "lane_id": 2,
+      "centroid": [
+        566.1516042125888,
+        451.7219028684214
+      ],
+      "bbox": [
+        0,
+        378,
+        959,
+        161
+      ],
+      "area": 69411,
+      "direction_angle": 234.3,
+      "direction_vector": [
+        -0.5836845956145992,
+        -0.8119804756533385
+      ],
+      "cardinal_direction": "UP",
+      "coherence": 0.739,
+      "confidence": 0.739,
+      "region_label": 3
+    }
+  ],
+  "total_displacements": 11632,
+  "global_confidence": 0.641,
+  "insufficient_data": false,
+  "vmm_params": {
+    "K": 1,
+    "means_deg": [
+      204.6
+    ],
+    "kappas": [
+      1.38
+    ],
+    "mixing_weights": [
+      1.0
+    ]
+  },
+  "video_info": {
+    "width": 960,
+    "height": 540,
+    "fps": 25.0,
+    "total_frames": 2030,
+    "duration_s": 81.2
+  },
+  "parameters": {
+    "density_thresh": 0.1,
+    "coherence_thresh": 0.35,
+    "heatmap_sigma": 16,
+    "dir_sigma": 13,
+    "guided_r": 8,
+    "guided_eps": 0.01,
+    "temporal_decay": 1.0,
+    "speed_sigma": 5.0,
+    "vdr_threshold": 0.35,
+    "min_group_fraction": 0.05,
+    "global_confidence_threshold": 0.3
+  }
+}

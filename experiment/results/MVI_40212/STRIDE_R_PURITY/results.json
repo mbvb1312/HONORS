@@ -1,0 +1,188 @@
+{
+  "method": "STRIDE_R_PURITY",
+  "lane_count": 2,
+  "lanes": [
+    {
+      "lane_id": 0,
+      "centroid": [
+        456.8400270276678,
+        232.0625311173807
+      ],
+      "bbox": [
+        12,
+        108,
+        948,
+        266
+      ],
+      "area": 168716,
+      "direction_angle": 173.5,
+      "direction_vector": [
+        -0.993520067927937,
+        0.11365682832310324
+      ],
+      "cardinal_direction": "LEFT",
+      "coherence": 0.983,
+      "confidence": 0.991,
+      "direction_purity": 0.983,
+      "temporal_persistence": 1.0,
+      "persistence_overlap": 0.923,
+      "region_label": 1
+    },
+    {
+      "lane_id": 1,
+      "centroid": [
+        545.9301727261746,
+        440.33369972218867
+      ],
+      "bbox": [
+        34,
+        292,
+        912,
+        248
+      ],
+      "area": 165580,
+      "direction_angle": 349.2,
+      "direction_vector": [
+        0.9822075977203489,
+        -0.1877983891848418
+      ],
+      "cardinal_direction": "RIGHT",
+      "coherence": 0.989,
+      "confidence": 0.995,
+      "direction_purity": 0.989,
+      "temporal_persistence": 1.0,
+      "persistence_overlap": 0.818,
+      "region_label": 2
+    }
+  ],
+  "operational_lanes": [
+    {
+      "lane_id": 0,
+      "centroid": [
+        456.8400270276678,
+        232.0625311173807
+      ],
+      "bbox": [
+        12,
+        108,
+        948,
+        266
+      ],
+      "area": 168716,
+      "direction_angle": 173.5,
+      "direction_vector": [
+        -0.993520067927937,
+        0.11365682832310324
+      ],
+      "cardinal_direction": "LEFT",
+      "coherence": 0.983,
+      "confidence": 0.991,
+      "direction_purity": 0.983,
+      "temporal_persistence": 1.0,
+      "persistence_overlap": 0.923,
+      "region_label": 1
+    },
+    {
+      "lane_id": 1,
+      "centroid": [
+        545.9301727261746,
+        440.33369972218867
+      ],
+      "bbox": [
+        34,
+        292,
+        912,
+        248
+      ],
+      "area": 165580,
+      "direction_angle": 349.2,
+      "direction_vector": [
+        0.9822075977203489,
+        -0.1877983891848418
+      ],
+      "cardinal_direction": "RIGHT",
+      "coherence": 0.989,
+      "confidence": 0.995,
+      "direction_purity": 0.989,
+      "temporal_persistence": 1.0,
+      "persistence_overlap": 0.818,
+      "region_label": 2
+    }
+  ],
+  "total_displacements": 6836,
+  "global_confidence": 0.7104,
+  "insufficient_data": false,
+  "abstain": false,
+  "reliability": {
+    "status": "reliable",
+    "score": 0.7104,
+    "valid_windows": 6,
+    "pair_count": 15,
+    "spatial_consensus": 0.6735,
+    "direction_consensus": 0.7406,
+    "segments_per_window": [
+      250,
+      250,
+      250,
+      250,
+      250,
+      250
+    ]
+  },
+  "direction_groups": [
+    {
+      "angle_deg": 349.2,
+      "bins": [
+        0,
+        1,
+        2,
+        3,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "angle_deg": 173.5,
+      "bins": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    }
+  ],
+  "video_info": {
+    "width": 960,
+    "height": 540,
+    "fps": 25.0,
+    "total_frames": 1690,
+    "duration_s": 67.6
+  },
+  "runtime": {
+    "end_to_end_seconds": 4.4761,
+    "processed_fps": 377.564,
+    "yolo_seconds": 0.0,
+    "detection_cache_hit": true
+  },
+  "traffic_evidence": {
+    "mean_detections_per_processed_frame": 4.358,
+    "max_detections_per_processed_frame": 11,
+    "processed_detection_frames": 1690,
+    "valid_displacements": 6836
+  },
+  "timestamp": "2026-07-28T23:16:08.270855",
+  "parameters": {
+    "evidence_scale": 0.5,
+    "direction_bins": 12,
+    "swept_width_fraction": 0.65,
+    "flow_sigma": 4.130450943904309,
+    "min_direction_purity": 0.6,
+    "min_temporal_persistence": 0.25,
+    "use_persistence_filter": false,
+    "window_target_segments": 250,
+    "window_min_segments": 80,
+    "reliability_threshold": 0.5
+  }
+}

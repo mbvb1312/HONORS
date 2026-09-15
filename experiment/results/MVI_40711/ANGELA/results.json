@@ -1,0 +1,206 @@
+{
+  "method": "ANGELA_VMM-CC",
+  "timestamp": "2026-04-19T05:55:17.676345",
+  "lane_count": 7,
+  "lanes": [
+    {
+      "lane_id": 0,
+      "centroid": [
+        35.31240625669595,
+        238.46110992071993
+      ],
+      "bbox": [
+        0,
+        202,
+        83,
+        71
+      ],
+      "area": 4667,
+      "direction_angle": 144.8,
+      "direction_vector": [
+        -0.8168986230465831,
+        0.5767812754108756
+      ],
+      "cardinal_direction": "LEFT",
+      "coherence": 0.949,
+      "confidence": 0.949,
+      "region_label": 5
+    },
+    {
+      "lane_id": 1,
+      "centroid": [
+        68.67144486072651,
+        445.14855839713306
+      ],
+      "bbox": [
+        12,
+        386,
+        113,
+        107
+      ],
+      "area": 6139,
+      "direction_angle": 127.5,
+      "direction_vector": [
+        -0.6092680945495728,
+        0.7929643049746519
+      ],
+      "cardinal_direction": "DOWN",
+      "coherence": 0.973,
+      "confidence": 0.973,
+      "region_label": 7
+    },
+    {
+      "lane_id": 2,
+      "centroid": [
+        124.76446430728349,
+        190.59089261988163
+      ],
+      "bbox": [
+        36,
+        146,
+        190,
+        102
+      ],
+      "area": 8279,
+      "direction_angle": 151.3,
+      "direction_vector": [
+        -0.8770405681952165,
+        0.4804163212670984
+      ],
+      "cardinal_direction": "LEFT",
+      "coherence": 0.965,
+      "confidence": 0.965,
+      "region_label": 2
+    },
+    {
+      "lane_id": 3,
+      "centroid": [
+        213.05928085519923,
+        119.60908649173955
+      ],
+      "bbox": [
+        154,
+        77,
+        107,
+        80
+      ],
+      "area": 4116,
+      "direction_angle": 142.5,
+      "direction_vector": [
+        -0.7936472343173707,
+        0.6083782273063266
+      ],
+      "cardinal_direction": "LEFT",
+      "coherence": 0.808,
+      "confidence": 0.808,
+      "region_label": 4
+    },
+    {
+      "lane_id": 4,
+      "centroid": [
+        299.9354250851755,
+        241.02928980799197
+      ],
+      "bbox": [
+        148,
+        73,
+        296,
+        348
+      ],
+      "area": 37863,
+      "direction_angle": 128.4,
+      "direction_vector": [
+        -0.6209435056904666,
+        0.7838553200309566
+      ],
+      "cardinal_direction": "DOWN",
+      "coherence": 0.935,
+      "confidence": 0.935,
+      "region_label": 3
+    },
+    {
+      "lane_id": 5,
+      "centroid": [
+        555.6989734017732,
+        456.53406439570693
+      ],
+      "bbox": [
+        492,
+        356,
+        147,
+        183
+      ],
+      "area": 21430,
+      "direction_angle": 80.5,
+      "direction_vector": [
+        0.16578192867583405,
+        0.9861624369871936
+      ],
+      "cardinal_direction": "DOWN",
+      "coherence": 0.86,
+      "confidence": 0.86,
+      "region_label": 6
+    },
+    {
+      "lane_id": 6,
+      "centroid": [
+        771.3628526987542,
+        170.88082743382128
+      ],
+      "bbox": [
+        495,
+        43,
+        464,
+        278
+      ],
+      "area": 68791,
+      "direction_angle": 208.9,
+      "direction_vector": [
+        -0.8751477112350792,
+        -0.483855849938804
+      ],
+      "cardinal_direction": "LEFT",
+      "coherence": 0.812,
+      "confidence": 0.812,
+      "region_label": 1
+    }
+  ],
+  "total_displacements": 8962,
+  "global_confidence": 0.847,
+  "insufficient_data": false,
+  "vmm_params": {
+    "K": 2,
+    "means_deg": [
+      203.4,
+      97.2
+    ],
+    "kappas": [
+      2.7,
+      2.6
+    ],
+    "mixing_weights": [
+      0.516,
+      0.484
+    ]
+  },
+  "dgb_stats": {},
+  "dacc_stats": {},
+  "video_info": {
+    "width": 960,
+    "height": 540,
+    "fps": 25.0,
+    "total_frames": 1030,
+    "duration_s": 41.2
+  },
+  "parameters": {
+    "density_thresh": 0.06,
+    "coherence_thresh": 0.35,
+    "heatmap_sigma": 16,
+    "dir_sigma": 13,
+    "guided_r": 8,
+    "guided_eps": 0.01,
+    "temporal_decay": 0.995,
+    "speed_sigma": 5.0,
+    "vdr_threshold": 0.35
+  }
+}

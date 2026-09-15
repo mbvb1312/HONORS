@@ -1,0 +1,103 @@
+{
+  "method": "MAHA",
+  "timestamp": "2026-04-19T05:27:00.271965",
+  "lane_count": 4,
+  "lanes": [
+    {
+      "lane_id": 0,
+      "centroid": [
+        206.36658300272583,
+        71.18414163495534
+      ],
+      "bbox": [
+        0,
+        0,
+        464,
+        174
+      ],
+      "area": 37053,
+      "direction_angle": 186.9,
+      "direction_vector": [
+        -0.9928153043549115,
+        -0.11965689047716556
+      ],
+      "cardinal_direction": "LEFT",
+      "confidence": 1.0,
+      "region_label": 3
+    },
+    {
+      "lane_id": 1,
+      "centroid": [
+        355.97058492530175,
+        348.4771403651915
+      ],
+      "bbox": [
+        0,
+        70,
+        850,
+        469
+      ],
+      "area": 213258,
+      "direction_angle": 20.5,
+      "direction_vector": [
+        0.936665585756768,
+        0.3502250425925177
+      ],
+      "cardinal_direction": "RIGHT",
+      "confidence": 1.0,
+      "region_label": 4
+    },
+    {
+      "lane_id": 2,
+      "centroid": [
+        669.7047144627705,
+        99.00646709250961
+      ],
+      "bbox": [
+        233,
+        0,
+        726,
+        233
+      ],
+      "area": 125868,
+      "direction_angle": 188.3,
+      "direction_vector": [
+        -0.9895874660751462,
+        -0.1439327863517246
+      ],
+      "cardinal_direction": "LEFT",
+      "confidence": 1.0,
+      "region_label": 2
+    },
+    {
+      "lane_id": 3,
+      "centroid": [
+        781.5693437711413,
+        384.2525369672369
+      ],
+      "bbox": [
+        639,
+        305,
+        234,
+        159
+      ],
+      "area": 10347,
+      "direction_angle": 15.6,
+      "direction_vector": [
+        0.9631892776734229,
+        0.2688241346586089
+      ],
+      "cardinal_direction": "RIGHT",
+      "confidence": 1.0,
+      "region_label": 1
+    }
+  ],
+  "total_displacements": 6202,
+  "video_info": {
+    "width": 960,
+    "height": 540,
+    "fps": 25.0,
+    "total_frames": 1700,
+    "duration_s": 68.0
+  }
+}

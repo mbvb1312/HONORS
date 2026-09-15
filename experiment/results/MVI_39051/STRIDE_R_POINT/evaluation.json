@@ -1,0 +1,59 @@
+{
+  "architecture": "STRIDE_R_POINT",
+  "timestamp": "2026-07-28T22:18:55.672248",
+  "gt_lane_count": 2,
+  "predicted_lane_count": 1,
+  "pre_merge_lane_count": 1,
+  "lanes_merged": 0,
+  "lane_count_correct": false,
+  "lane_count_error": 1,
+  "lane_matches": [
+    {
+      "gt_lane_id": 1,
+      "pred_lane_id": 0,
+      "direction_error_deg": 0.25,
+      "direction_error_undirected_deg": 0.25,
+      "direction_error_directed_deg": 0.25,
+      "best_gt_angle_deg": 159.35,
+      "directed_gt_angle_deg": 159.35,
+      "predicted_angle_deg": 159.1,
+      "region_iou": 0.3641
+    }
+  ],
+  "matched_lane_count": 1,
+  "region_precision": 1.0,
+  "region_recall": 0.5,
+  "region_f1": 0.6667,
+  "direction_coverage": 0.5,
+  "mean_direction_error_deg": 0.25,
+  "mean_direction_error_undirected_deg": 0.25,
+  "mean_direction_error_directed_deg": 0.25,
+  "max_direction_error_deg": 0.25,
+  "mean_region_iou": 0.182,
+  "mean_region_iou_recall_aware": 0.182,
+  "mean_region_iou_precision_aware": 0.3641,
+  "mean_region_iou_symmetric": 0.182,
+  "mean_region_iou_matched": 0.3641,
+  "roi_error": 0.818,
+  "mask_source": "detector regions",
+  "global_confidence": 0.6534,
+  "reliability": {
+    "status": "reliable",
+    "score": 0.6534,
+    "valid_windows": 6,
+    "pair_count": 15,
+    "spatial_consensus": 0.5769,
+    "direction_consensus": 0.7159,
+    "segments_per_window": [
+      134,
+      250,
+      250,
+      250,
+      250,
+      250
+    ]
+  },
+  "abstain": false,
+  "minimum_match_iou": 0.05,
+  "note": "Recall-aware IoU assigns zero to unmatched GT lanes. Direction is reported as annotated A-to-B and with orientation ignored because LabelMe line direction may be ambiguous."
+}

@@ -1,0 +1,182 @@
+{
+  "method": "VSTC_2015",
+  "timestamp": "2026-04-19T04:59:27.605020",
+  "config": {
+    "bg_history": 500,
+    "bg_var_threshold": 50,
+    "min_blob_area": 200,
+    "max_blob_area": 50000,
+    "max_track_distance": 80,
+    "max_frames_missing": 15,
+    "min_trajectory_length": 10,
+    "dp_epsilon": 8.0,
+    "min_vector_length": 15,
+    "angle_bin_size": 30,
+    "spatial_threshold": 50,
+    "min_cluster_vectors": 5,
+    "grid_cell_size": 20,
+    "density_valley_threshold": 0.3,
+    "min_lane_length": 100
+  },
+  "results": {
+    "lane_count": 13,
+    "lanes": [
+      {
+        "lane_id": 0,
+        "mean_angle": 221.09418356660063,
+        "cardinal_direction": "LEFT",
+        "centroid": [
+          902.4,
+          320.4
+        ],
+        "width_estimate": 25.711245088909834,
+        "confidence": 0.1031068470977031,
+        "num_vectors": 5
+      },
+      {
+        "lane_id": 1,
+        "mean_angle": 43.755642562233916,
+        "cardinal_direction": "RIGHT",
+        "centroid": [
+          910.3,
+          393.6
+        ],
+        "width_estimate": 28.162146381297873,
+        "confidence": 0.12297096498718206,
+        "num_vectors": 5
+      },
+      {
+        "lane_id": 2,
+        "mean_angle": 47.005933100467004,
+        "cardinal_direction": "DOWN",
+        "centroid": [
+          809.4,
+          326.0
+        ],
+        "width_estimate": 25.165437064446962,
+        "confidence": 0.10376599663224183,
+        "num_vectors": 5
+      },
+      {
+        "lane_id": 3,
+        "mean_angle": 20.879364850057474,
+        "cardinal_direction": "RIGHT",
+        "centroid": [
+          868.2,
+          474.9
+        ],
+        "width_estimate": 15.999308512398102,
+        "confidence": 0.09719603346334049,
+        "num_vectors": 5
+      },
+      {
+        "lane_id": 4,
+        "mean_angle": 48.011186829497895,
+        "cardinal_direction": "DOWN",
+        "centroid": [
+          813.4,
+          515.5
+        ],
+        "width_estimate": 17.4303920425084,
+        "confidence": 0.5400920287949034,
+        "num_vectors": 5
+      },
+      {
+        "lane_id": 5,
+        "mean_angle": 44.58536722912828,
+        "cardinal_direction": "RIGHT",
+        "centroid": [
+          917.2857142857143,
+          496.7857142857143
+        ],
+        "width_estimate": 28.114666989494253,
+        "confidence": 0.13822134836066294,
+        "num_vectors": 7
+      },
+      {
+        "lane_id": 6,
+        "mean_angle": 49.78356980172132,
+        "cardinal_direction": "DOWN",
+        "centroid": [
+          686.6666666666666,
+          369.75
+        ],
+        "width_estimate": 40.860455688528305,
+        "confidence": 0.13345917347888384,
+        "num_vectors": 6
+      },
+      {
+        "lane_id": 7,
+        "mean_angle": 10.64321165016491,
+        "cardinal_direction": "RIGHT",
+        "centroid": [
+          566.1,
+          274.6
+        ],
+        "width_estimate": 32.705971607397146,
+        "confidence": 0.11595369407635037,
+        "num_vectors": 5
+      },
+      {
+        "lane_id": 8,
+        "mean_angle": 68.28337803751126,
+        "cardinal_direction": "DOWN",
+        "centroid": [
+          593.3,
+          375.3
+        ],
+        "width_estimate": 7.633148431905113,
+        "confidence": 0.11910643040720521,
+        "num_vectors": 5
+      },
+      {
+        "lane_id": 9,
+        "mean_angle": 69.76209687849227,
+        "cardinal_direction": "DOWN",
+        "centroid": [
+          637.9285714285714,
+          502.2142857142857
+        ],
+        "width_estimate": 12.912995729652664,
+        "confidence": 0.13599760099658237,
+        "num_vectors": 7
+      },
+      {
+        "lane_id": 10,
+        "mean_angle": 66.2515806828266,
+        "cardinal_direction": "DOWN",
+        "centroid": [
+          626.75,
+          476.8333333333333
+        ],
+        "width_estimate": 36.86869162953144,
+        "confidence": 0.12909679311992736,
+        "num_vectors": 6
+      },
+      {
+        "lane_id": 11,
+        "mean_angle": 274.64403422053505,
+        "cardinal_direction": "UP",
+        "centroid": [
+          818.5,
+          517.4
+        ],
+        "width_estimate": 19.906425144210743,
+        "confidence": 0.09683047865840559,
+        "num_vectors": 5
+      },
+      {
+        "lane_id": 12,
+        "mean_angle": 172.9973067926227,
+        "cardinal_direction": "LEFT",
+        "centroid": [
+          623.5,
+          505.5
+        ],
+        "width_estimate": 26.807197613028052,
+        "confidence": 0.12067621371233812,
+        "num_vectors": 5
+      }
+    ]
+  }
+}

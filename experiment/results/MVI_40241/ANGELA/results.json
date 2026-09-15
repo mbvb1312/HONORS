@@ -1,0 +1,114 @@
+{
+  "method": "ANGELA_VMM-CC",
+  "timestamp": "2026-04-19T05:48:04.879859",
+  "lane_count": 3,
+  "lanes": [
+    {
+      "lane_id": 0,
+      "centroid": [
+        292.0197372714644,
+        215.16600937916633
+      ],
+      "bbox": [
+        0,
+        27,
+        726,
+        365
+      ],
+      "area": 107259,
+      "direction_angle": 156.3,
+      "direction_vector": [
+        -0.915812752905962,
+        0.40160552986083686
+      ],
+      "cardinal_direction": "LEFT",
+      "coherence": 0.931,
+      "confidence": 0.931,
+      "region_label": 3
+    },
+    {
+      "lane_id": 1,
+      "centroid": [
+        576.4035348375062,
+        347.0557409473102
+      ],
+      "bbox": [
+        142,
+        19,
+        722,
+        520
+      ],
+      "area": 213362,
+      "direction_angle": 312.1,
+      "direction_vector": [
+        0.6700193645979813,
+        -0.7423436206122589
+      ],
+      "cardinal_direction": "UP",
+      "coherence": 0.954,
+      "confidence": 0.954,
+      "region_label": 1
+    },
+    {
+      "lane_id": 2,
+      "centroid": [
+        910.9468012394058,
+        284.0948236580698
+      ],
+      "bbox": [
+        865,
+        29,
+        94,
+        495
+      ],
+      "area": 43892,
+      "direction_angle": 270.1,
+      "direction_vector": [
+        0.0018663139360400262,
+        -0.9999982584346295
+      ],
+      "cardinal_direction": "UP",
+      "coherence": 0.976,
+      "confidence": 0.976,
+      "region_label": 2
+    }
+  ],
+  "total_displacements": 16390,
+  "global_confidence": 0.965,
+  "insufficient_data": false,
+  "vmm_params": {
+    "K": 2,
+    "means_deg": [
+      305.3,
+      156.3
+    ],
+    "kappas": [
+      2.72,
+      2.98
+    ],
+    "mixing_weights": [
+      0.704,
+      0.296
+    ]
+  },
+  "dgb_stats": {},
+  "dacc_stats": {},
+  "video_info": {
+    "width": 960,
+    "height": 540,
+    "fps": 25.0,
+    "total_frames": 2320,
+    "duration_s": 92.8
+  },
+  "parameters": {
+    "density_thresh": 0.1,
+    "coherence_thresh": 0.35,
+    "heatmap_sigma": 16,
+    "dir_sigma": 13,
+    "guided_r": 8,
+    "guided_eps": 0.01,
+    "temporal_decay": 0.995,
+    "speed_sigma": 5.0,
+    "vdr_threshold": 0.35
+  }
+}

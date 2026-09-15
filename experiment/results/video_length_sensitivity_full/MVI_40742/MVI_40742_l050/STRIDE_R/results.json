@@ -1,0 +1,193 @@
+{
+  "method": "STRIDE_R_FULL",
+  "lane_count": 2,
+  "lanes": [
+    {
+      "lane_id": 0,
+      "centroid": [
+        443.5800699933627,
+        378.1505561254249
+      ],
+      "bbox": [
+        14,
+        134,
+        876,
+        406
+      ],
+      "area": 198876,
+      "direction_angle": 19.2,
+      "direction_vector": [
+        0.9440920362746384,
+        0.3296820089765392
+      ],
+      "cardinal_direction": "RIGHT",
+      "coherence": 0.67,
+      "confidence": 0.835,
+      "direction_purity": 0.67,
+      "temporal_persistence": 1.0,
+      "persistence_overlap": 0.483,
+      "region_label": 1
+    },
+    {
+      "lane_id": 1,
+      "centroid": [
+        724.2964512040558,
+        175.81026615969583
+      ],
+      "bbox": [
+        472,
+        124,
+        482,
+        110
+      ],
+      "area": 31560,
+      "direction_angle": 185.0,
+      "direction_vector": [
+        -0.9961844053368016,
+        -0.08727330957264628
+      ],
+      "cardinal_direction": "LEFT",
+      "coherence": 0.865,
+      "confidence": 0.849,
+      "direction_purity": 0.865,
+      "temporal_persistence": 0.833,
+      "persistence_overlap": 0.613,
+      "region_label": 2
+    }
+  ],
+  "operational_lanes": [
+    {
+      "lane_id": 0,
+      "centroid": [
+        443.5800699933627,
+        378.1505561254249
+      ],
+      "bbox": [
+        14,
+        134,
+        876,
+        406
+      ],
+      "area": 198876,
+      "direction_angle": 19.2,
+      "direction_vector": [
+        0.9440920362746384,
+        0.3296820089765392
+      ],
+      "cardinal_direction": "RIGHT",
+      "coherence": 0.67,
+      "confidence": 0.835,
+      "direction_purity": 0.67,
+      "temporal_persistence": 1.0,
+      "persistence_overlap": 0.483,
+      "region_label": 1
+    },
+    {
+      "lane_id": 1,
+      "centroid": [
+        724.2964512040558,
+        175.81026615969583
+      ],
+      "bbox": [
+        472,
+        124,
+        482,
+        110
+      ],
+      "area": 31560,
+      "direction_angle": 185.0,
+      "direction_vector": [
+        -0.9961844053368016,
+        -0.08727330957264628
+      ],
+      "cardinal_direction": "LEFT",
+      "coherence": 0.865,
+      "confidence": 0.849,
+      "direction_purity": 0.865,
+      "temporal_persistence": 0.833,
+      "persistence_overlap": 0.613,
+      "region_label": 2
+    }
+  ],
+  "total_displacements": 7728,
+  "global_confidence": 0.6596,
+  "insufficient_data": false,
+  "abstain": false,
+  "reliability": {
+    "status": "reliable",
+    "score": 0.6596,
+    "valid_windows": 6,
+    "pair_count": 15,
+    "spatial_consensus": 0.5362,
+    "direction_consensus": 0.7605,
+    "segments_per_window": [
+      250,
+      250,
+      250,
+      250,
+      250,
+      250
+    ]
+  },
+  "direction_groups": [
+    {
+      "angle_deg": 22.7,
+      "bins": [
+        0,
+        1,
+        2,
+        3,
+        11
+      ]
+    },
+    {
+      "angle_deg": 175.2,
+      "bins": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "angle_deg": 269.3,
+      "bins": [
+        8,
+        9,
+        10
+      ]
+    }
+  ],
+  "video_info": {
+    "width": 960,
+    "height": 540,
+    "fps": 25.0,
+    "total_frames": 828,
+    "duration_s": 33.1
+  },
+  "runtime": {
+    "end_to_end_seconds": 4.4612,
+    "processed_fps": 185.601,
+    "yolo_seconds": 0.0,
+    "detection_cache_hit": true
+  },
+  "traffic_evidence": {
+    "mean_detections_per_processed_frame": 19.1389,
+    "max_detections_per_processed_frame": 25,
+    "processed_detection_frames": 828,
+    "valid_displacements": 7728
+  },
+  "timestamp": "2026-07-29T13:54:36.962826",
+  "parameters": {
+    "evidence_scale": 0.5,
+    "direction_bins": 12,
+    "swept_width_fraction": 0.65,
+    "flow_sigma": 4.130450943904309,
+    "min_direction_purity": 0.6,
+    "min_temporal_persistence": 0.25,
+    "use_persistence_filter": true,
+    "window_target_segments": 250,
+    "window_min_segments": 80,
+    "reliability_threshold": 0.5
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "method": "STRIDE_R_SWEPT",
+  "lane_count": 1,
+  "lanes": [
+    {
+      "lane_id": 0,
+      "centroid": [
+        611.5052299962937,
+        448.3058724210353
+      ],
+      "bbox": [
+        212,
+        292,
+        748,
+        248
+      ],
+      "area": 97132,
+      "direction_angle": 158.9,
+      "direction_vector": [
+        -0.9330760946080775,
+        0.3596790258980054
+      ],
+      "cardinal_direction": "LEFT",
+      "coherence": 1.0,
+      "confidence": 1.0,
+      "region_label": 1
+    }
+  ],
+  "operational_lanes": [
+    {
+      "lane_id": 0,
+      "centroid": [
+        611.5052299962937,
+        448.3058724210353
+      ],
+      "bbox": [
+        212,
+        292,
+        748,
+        248
+      ],
+      "area": 97132,
+      "direction_angle": 158.9,
+      "direction_vector": [
+        -0.9330760946080775,
+        0.3596790258980054
+      ],
+      "cardinal_direction": "LEFT",
+      "coherence": 1.0,
+      "confidence": 1.0,
+      "region_label": 1
+    }
+  ],
+  "total_displacements": 2884,
+  "global_confidence": 0.636,
+  "insufficient_data": false,
+  "abstain": false,
+  "reliability": {
+    "status": "reliable",
+    "score": 0.636,
+    "valid_windows": 6,
+    "pair_count": 15,
+    "spatial_consensus": 0.5199,
+    "direction_consensus": 0.7311,
+    "segments_per_window": [
+      134,
+      250,
+      250,
+      250,
+      250,
+      250
+    ]
+  },
+  "direction_groups": [
+    {
+      "angle_deg": 160.2,
+      "bins": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    }
+  ],
+  "video_info": {
+    "width": 960,
+    "height": 540,
+    "fps": 25.0,
+    "total_frames": 1120,
+    "duration_s": 44.8
+  },
+  "timestamp": "2026-07-28T22:18:58.980706",
+  "parameters": {
+    "evidence_scale": 0.5,
+    "direction_bins": 12,
+    "swept_width_fraction": 0.65,
+    "flow_sigma": 4.130450943904309,
+    "min_direction_purity": 0.0,
+    "window_target_segments": 250,
+    "window_min_segments": 80,
+    "reliability_threshold": 0.5
+  }
+}
