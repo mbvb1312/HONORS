@@ -1,0 +1,24 @@
+{
+  "scene": "MVI_40992",
+  "status": "complete",
+  "adaptation": "shared vehicle detector, full-clip single cycle",
+  "cache_sha256": "cd66190267719cd12144c1964e3a7566a1a272a4979412956c5a8aadbca185b6",
+  "input_vehicle_observations": 3571,
+  "selected_frames": 1080,
+  "mrll_lane_stage_seconds_including_exports": 2.5172673000051873,
+  "mrll": {
+    "support_iou": 0.0,
+    "boundary_f1_10px": 0.0,
+    "boundary_f1_20px": 0.0
+  },
+  "mrll_roi_reference_coverage": 0.28055854698147525,
+  "mrll_lane_count": 0,
+  "mrll_roi_count": 1,
+  "stride": {
+    "support_iou": 0.5265851247358934,
+    "boundary_f1_10px": 0.19595996194928558,
+    "boundary_f1_20px": 0.40436314324124056
+  },
+  "primary_replay_seconds": 0.29044800001429394,
+  "wall_seconds": 2.8668073000008008
+}

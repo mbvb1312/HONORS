@@ -1,0 +1,31 @@
+{
+  "grids": {
+    "rows": 7,
+    "cols": 14
+  },
+  "color_channel": "V",
+  "pixel_threshold": 100,
+  "binary_thresh_day": 75,
+  "binary_thresh_night": 30,
+  "binary_thresh_dusk": 55,
+  "dilate_iter_day": 2,
+  "dilate_iter_night": 4,
+  "brightness_night": 50,
+  "brightness_dusk": 90,
+  "fog_threshold": 0.75,
+  "clahe_clip_night": 4.0,
+  "clahe_clip_dusk": 2.5,
+  "max_disappeared": 5,
+  "max_distance": 60,
+  "min_cluster_size": 2,
+  "pixels_per_meter": 15.0,
+  "speed_ema_alpha": 0.3,
+  "assumed_fps": 25.0,
+  "counting_line_frac": 0.5,
+  "mog2_lr_bg": 0.01,
+  "mog2_lr_fg": 0.002,
+  "mog2_fg_ratio_thresh": 0.04,
+  "local_var_thresh": 4.0,
+  "local_var_max_fg_ratio": 0.35,
+  "nms_min_dist": 3.0
+}

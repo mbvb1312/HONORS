@@ -9,7 +9,7 @@ data/UA-DETRAC/DETRAC-Images/MVI_20011/img00001.jpg
 data/UA-DETRAC/DETRAC-Images/...
 ```
 
-Alternatively, set the `STRIDE_DETRAC_ROOT` environment variable to the directory containing the `MVI_*` scene folders after updating the historical path constants in the scripts that are being run.
+Alternatively, set `STRIDE_DETRAC_ROOT` to the directory containing the `MVI_*` scene folders. The experiment runner and the collected INDICON runtime scripts read this variable. Raw-frame detector runs require that dataset; cache-only replay does not.
 
 ## Preserved detector assets
 
@@ -28,6 +28,19 @@ The following implementations were inspected or attempted during baseline work. 
 - LSTR: `https://github.com/liuruijin17/LSTR`
 - Multiple-ROI lane learning (MRLL): `https://github.com/qiumei1101/Multiple_ROI_lane_learning_system_for_Highway`
 - Ultra-Fast Lane Detection: `https://github.com/cfzd/Ultra-Fast-Lane-Detection`
+
+For the completed shared-detector MRLL comparison, restore its repository into
+`baselines/third_party/MRLL` at commit
+`e66074ccd07f7e982a601a71a708cffae2e1dfb2`.
+The protocol, upstream file hashes and all 47 completed comparisons are under
+`revisions/indicon_2026/`. The older MRLL records elsewhere in the archive are
+not substitutes for this explicitly adapted comparison.
+
+The original weather analysis reads UA-DETRAC XML annotations, using the
+standard train/test annotation directories beneath `data/UA-DETRAC/`.
+The collected revision scripts use the preserved official condition labels in
+`revisions/indicon_2026/per_video_scores_47.csv`, so their grouped summaries
+can be regenerated without those XML files.
 
 Published metrics from different datasets or task definitions must not be merged with the same-annotation cross-view diagnostic as if they were native-task rankings.
 

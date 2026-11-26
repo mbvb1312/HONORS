@@ -20,3 +20,11 @@ experiment/results/**/*.png
 data/UA-DETRAC/
 baselines/third_party/
 baselines/weights/
+application/uploads/*
+!application/uploads/.gitkeep
+application/outputs/*
+!application/outputs/.gitkeep
+application/vendor/detection_cache/*
+!application/vendor/detection_cache/.gitkeep
+revisions/indicon_2026/runtime_settings/
+revisions/indicon_2026/PARAMETER_SENSITIVITY/ultralytics/

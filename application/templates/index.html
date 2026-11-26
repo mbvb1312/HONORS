@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traffic Operations Console</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div><strong>Traffic Operations Console</strong><span>Fixed-camera analysis</span></div>
+    <span class="status-dot">Local processing</span>
+  </header>
+  <main>
+    <aside>
+      <div class="section-title">Input</div>
+      <form id="job-form">
+        <div class="input-mode" role="radiogroup" aria-label="Input type">
+          <label><input type="radio" name="input_mode" value="video" checked><span>Video</span></label>
+          <label><input type="radio" name="input_mode" value="sequence"><span>Image sequence</span></label>
+        </div>
+        <label id="video-input">Traffic video<input type="file" name="video" accept="video/*" required></label>
+        <div id="sequence-input" hidden>
+          <label>Frame folder<input type="file" name="image_sequence" accept="image/*" webkitdirectory directory multiple></label>
+          <label>Sequence FPS<input type="number" name="sequence_fps" value="25" min="1" step="1"></label>
+        </div>
+        <label>STRIDE result <small>Optional; generated when omitted</small><input type="file" name="stride_results" accept="application/json"></label>
+        <label>STRIDE lane mask <small>Optional lane_labels.png accompanying the result</small><input type="file" name="lane_labels" accept="image/png"></label>
+        <div class="section-title">Processing</div>
+        <label>Tracking<select name="tracking"><option value="muthu">Object-first centroid association</option><option value="jaisuriya">Detection-first nearest association</option></select></label>
+        <label>Speed estimation<select name="speed"><option value="jaisuriya">Stabilized interval estimate</option><option value="muthu">Frame-wise EMA estimate</option></select></label>
+        <label>Classification<select name="classification"><option value="jaisuriya">Temporal grid voting</option><option value="basic">Generic vehicle label</option></select></label>
+        <label>Counting<select name="counting"><option value="directional">STRIDE direction boundary</option><option value="muthu">Muthu horizontal tripwire</option></select></label>
+        <label>Pixels per metre<input type="number" name="pixels_per_meter" value="15" min="0.1" step="0.1"></label>
+        <button type="submit">Run analysis</button>
+      </form>
+    </aside>
+    <section class="workspace">
+      <div class="workspace-head"><div><h1>Analysis output</h1><p>Lane context, localisation, tracking and traffic measurements</p></div><div id="state" class="state">Ready</div></div>
+      <div class="viewer" id="viewer"><div class="empty"><strong>No analysis loaded</strong><span>Select a video or frame folder and start processing.</span></div></div>
+      <div class="progress"><div id="progress-bar"></div></div>
+      <div class="metrics" id="metrics">
+        <div><span>Stage</span><strong id="stage">Waiting</strong></div>
+        <div><span>Frames</span><strong id="frames">0</strong></div>
+        <div><span>Lanes</span><strong id="lanes">0</strong></div>
+        <div><span>Vehicles</span><strong id="vehicles">0</strong></div>
+      </div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

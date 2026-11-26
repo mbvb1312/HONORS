@@ -1,0 +1,24 @@
+{
+  "integrity": {
+    "annotations": 47,
+    "directed_sidecars": 47,
+    "sensitivity_settings": 9,
+    "mrll_scenes": 47,
+    "timing_runs": 94,
+    "mrll_aggregates_recalculated": true,
+    "python_syntax": "passed"
+  },
+  "independent_replay": {
+    "scene": "MVI_20011",
+    "baseline_reproduced": true,
+    "settings_executed": 9
+  },
+  "application": {
+    "home_http": 200,
+    "missing_input_http": 400,
+    "image_sequence_frames": 24,
+    "frame_callbacks": 24,
+    "h264_output_decodes": true,
+    "scope": "Repeated annotated frame functional test, not accuracy or throughput validation"
+  }
+}

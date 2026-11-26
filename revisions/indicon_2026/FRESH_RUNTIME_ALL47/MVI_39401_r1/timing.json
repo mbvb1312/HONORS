@@ -1,0 +1,21 @@
+{
+  "frames": 300,
+  "width": 720,
+  "height": 405,
+  "frame_stride": 1,
+  "batch_size": 16,
+  "fresh_detection": true,
+  "read_resize_seconds": 1.6688505000201985,
+  "detector_seconds": 2.4166787000285694,
+  "association_accumulation_seconds": 1.5172773999947822,
+  "region_inference_seconds": 0.05067719999351539,
+  "total_seconds_excluding_load_warmup_and_export": 5.655352699992363,
+  "selected_fps": 53.04708935313709,
+  "mean_detections_per_frame": 23.683333333333334,
+  "valid_segments": 5315,
+  "predicted_region_count": 3,
+  "sampled_peak_process_rss_mib": 1412.9765625,
+  "rss_sampling_interval_ms": 10,
+  "peak_cuda_allocated_mib": 214.7939453125,
+  "peak_cuda_reserved_mib": 324.0
+}

@@ -1,0 +1,1166 @@
+{
+  "attempted": 47,
+  "complete": 47,
+  "failures": [],
+  "rows": [
+    {
+      "scene": "MVI_39051",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "927f6793d36541448e38c75b38f2547c9b5d9cfb51002a863382e2fe41ebb4d2",
+      "input_vehicle_observations": 3195,
+      "selected_frames": 1120,
+      "mrll_lane_stage_seconds_including_exports": 2.3649355999950785,
+      "mrll": {
+        "support_iou": 0.32733425347474454,
+        "boundary_f1_10px": 0.11972786755874307,
+        "boundary_f1_20px": 0.2724773275924674
+      },
+      "mrll_roi_reference_coverage": 0.8718021779258911,
+      "mrll_lane_count": 1,
+      "mrll_roi_count": 1,
+      "stride": {
+        "support_iou": 0.545648548320571,
+        "boundary_f1_10px": 0.04453628618442796,
+        "boundary_f1_20px": 0.28917252649846364
+      },
+      "primary_replay_seconds": 0.2362583999929484,
+      "wall_seconds": 2.6808194000041112
+    },
+    {
+      "scene": "MVI_40192",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "0e6b456eb7c2b3bb8778bf14f74e7f4a34142c54d707f592e9feff57ec597f13",
+      "input_vehicle_observations": 22385,
+      "selected_frames": 1098,
+      "mrll_lane_stage_seconds_including_exports": 3.3730859000061173,
+      "mrll": {
+        "support_iou": 0.6242910396560399,
+        "boundary_f1_10px": 0.1388872098202627,
+        "boundary_f1_20px": 0.2291498856346796
+      },
+      "mrll_roi_reference_coverage": 0.758343081694929,
+      "mrll_lane_count": 7,
+      "mrll_roi_count": 2,
+      "stride": {
+        "support_iou": 0.8387673300297567,
+        "boundary_f1_10px": 0.41934007493896386,
+        "boundary_f1_20px": 0.5825945933428378
+      },
+      "primary_replay_seconds": 1.8668868000095244,
+      "wall_seconds": 5.421217700000852
+    },
+    {
+      "scene": "MVI_40793",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "373852b02f2706011dee4739f8b8231f54fda2acbb965ffbc532b2c0487e93c8",
+      "input_vehicle_observations": 22915,
+      "selected_frames": 1960,
+      "mrll_lane_stage_seconds_including_exports": 3.2768202000006568,
+      "mrll": {
+        "support_iou": 0.7594008604404577,
+        "boundary_f1_10px": 0.09535758602841285,
+        "boundary_f1_20px": 0.27002924994450883
+      },
+      "mrll_roi_reference_coverage": 0.9430076429262847,
+      "mrll_lane_count": 4,
+      "mrll_roi_count": 1,
+      "stride": {
+        "support_iou": 0.45898442139043644,
+        "boundary_f1_10px": 0.0801776948545567,
+        "boundary_f1_20px": 0.19762555596783257
+      },
+      "primary_replay_seconds": 1.9035801999998512,
+      "wall_seconds": 5.405280099992524
+    },
+    {
+      "scene": "MVI_20011",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "0b9bb3122750f768f6f8a3fc27241bd60475966bf541a3362305cda51183f82d",
+      "input_vehicle_observations": 12311,
+      "selected_frames": 664,
+      "mrll_lane_stage_seconds_including_exports": 3.528256599995075,
+      "mrll": {
+        "support_iou": 0.4309395338488068,
+        "boundary_f1_10px": 0.21980378604872106,
+        "boundary_f1_20px": 0.3864071141130711
+      },
+      "mrll_roi_reference_coverage": 0.7865071323144973,
+      "mrll_lane_count": 8,
+      "mrll_roi_count": 3,
+      "stride": {
+        "support_iou": 0.767321166370503,
+        "boundary_f1_10px": 0.4790262945451269,
+        "boundary_f1_20px": 0.6812186605351945
+      },
+      "primary_replay_seconds": 0.9504485000070417,
+      "wall_seconds": 4.693442900010268
+    },
+    {
+      "scene": "MVI_20034",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "84ee2e1d53c2c2ce04e3533ffd4febd965303beb7c28b1ea708de4b1f0fb38b7",
+      "input_vehicle_observations": 17305,
+      "selected_frames": 800,
+      "mrll_lane_stage_seconds_including_exports": 3.372054199993727,
+      "mrll": {
+        "support_iou": 0.7221814792947973,
+        "boundary_f1_10px": 0.1255320942510536,
+        "boundary_f1_20px": 0.22204266874091136
+      },
+      "mrll_roi_reference_coverage": 0.7850172276944692,
+      "mrll_lane_count": 4,
+      "mrll_roi_count": 2,
+      "stride": {
+        "support_iou": 0.639839937995056,
+        "boundary_f1_10px": 0.1081699851376096,
+        "boundary_f1_20px": 0.3289739617691364
+      },
+      "primary_replay_seconds": 1.410877000002074,
+      "wall_seconds": 5.015152100007981
+    },
+    {
+      "scene": "MVI_20051",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "aa1a0243508a8a50a828000276c3df692eb89e4bf96f9f9fc8bacac238fa4143",
+      "input_vehicle_observations": 13416,
+      "selected_frames": 906,
+      "mrll_lane_stage_seconds_including_exports": 3.7926112999994075,
+      "mrll": {
+        "support_iou": 0.49983278923481167,
+        "boundary_f1_10px": 0.2572296054207462,
+        "boundary_f1_20px": 0.34220474230937226
+      },
+      "mrll_roi_reference_coverage": 0.7618868050761638,
+      "mrll_lane_count": 5,
+      "mrll_roi_count": 3,
+      "stride": {
+        "support_iou": 0.30157646492259316,
+        "boundary_f1_10px": 0.21833948068675546,
+        "boundary_f1_20px": 0.3508332832454098
+      },
+      "primary_replay_seconds": 0.9707630000048084,
+      "wall_seconds": 4.901535600001807
+    },
+    {
+      "scene": "MVI_39271",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "d79d289d316edeca8a4f02e9d8156717cb090f2c7d5c1bf805044d64668d8368",
+      "input_vehicle_observations": 15020,
+      "selected_frames": 1570,
+      "mrll_lane_stage_seconds_including_exports": 2.69874290000007,
+      "mrll": {
+        "support_iou": 0.0,
+        "boundary_f1_10px": 0.0,
+        "boundary_f1_20px": 0.0
+      },
+      "mrll_roi_reference_coverage": 0.9450297535844083,
+      "mrll_lane_count": 0,
+      "mrll_roi_count": 1,
+      "stride": {
+        "support_iou": 0.6054816544715209,
+        "boundary_f1_10px": 0.19611434266680444,
+        "boundary_f1_20px": 0.5277114248722525
+      },
+      "primary_replay_seconds": 1.0029459000070347,
+      "wall_seconds": 3.787656300002709
+    },
+    {
+      "scene": "MVI_39361",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "03dcd7f2d705d74566bcef659476c098e7f255b223cca9c5c31d5fe7c415f5d4",
+      "input_vehicle_observations": 17404,
+      "selected_frames": 1015,
+      "mrll_lane_stage_seconds_including_exports": 3.391288300001179,
+      "mrll": {
+        "support_iou": 0.679708821443804,
+        "boundary_f1_10px": 0.10401365487637942,
+        "boundary_f1_20px": 0.20744421571383964
+      },
+      "mrll_roi_reference_coverage": 0.8054381341492893,
+      "mrll_lane_count": 7,
+      "mrll_roi_count": 1,
+      "stride": {
+        "support_iou": 0.6126983226757787,
+        "boundary_f1_10px": 0.133346862948015,
+        "boundary_f1_20px": 0.2946276902106961
+      },
+      "primary_replay_seconds": 1.3882751000055578,
+      "wall_seconds": 5.026670999999624
+    },
+    {
+      "scene": "MVI_39371",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "56cc94ffed0aba5289d1d964d0f32d4beba9d38ee8acb010ba4c853b749aba75",
+      "input_vehicle_observations": 9623,
+      "selected_frames": 1390,
+      "mrll_lane_stage_seconds_including_exports": 0.06334550000610761,
+      "mrll": {
+        "support_iou": 0.0,
+        "boundary_f1_10px": 0.0,
+        "boundary_f1_20px": 0.0
+      },
+      "mrll_roi_reference_coverage": 0.0,
+      "mrll_lane_count": 0,
+      "mrll_roi_count": 0,
+      "stride": {
+        "support_iou": 0.7992119382964453,
+        "boundary_f1_10px": 0.4671077546583861,
+        "boundary_f1_20px": 0.640792141715189
+      },
+      "primary_replay_seconds": 0.6069884000025922,
+      "wall_seconds": 0.7485620000079507
+    },
+    {
+      "scene": "MVI_39401",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "d482ef516c543db89af549f3f1e656adc3ee10c6cfae3b8833d593ced0220bb1",
+      "input_vehicle_observations": 26645,
+      "selected_frames": 1385,
+      "mrll_lane_stage_seconds_including_exports": 0.07486649999918882,
+      "mrll": {
+        "support_iou": 0.0,
+        "boundary_f1_10px": 0.0,
+        "boundary_f1_20px": 0.0
+      },
+      "mrll_roi_reference_coverage": 0.0,
+      "mrll_lane_count": 0,
+      "mrll_roi_count": 0,
+      "stride": {
+        "support_iou": 0.6772173497594103,
+        "boundary_f1_10px": 0.25449263440452874,
+        "boundary_f1_20px": 0.4398995155930982
+      },
+      "primary_replay_seconds": 2.259621799996239,
+      "wall_seconds": 2.458601999998791
+    },
+    {
+      "scene": "MVI_39501",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "213d9d8a05856d7d0538b55c87ac71a5c7b647d1da3634697884e071c94091f6",
+      "input_vehicle_observations": 7924,
+      "selected_frames": 540,
+      "mrll_lane_stage_seconds_including_exports": 2.6817013000109,
+      "mrll": {
+        "support_iou": 0.5700568337043125,
+        "boundary_f1_10px": 0.22384732022957163,
+        "boundary_f1_20px": 0.41202118331071874
+      },
+      "mrll_roi_reference_coverage": 0.6765199149666541,
+      "mrll_lane_count": 5,
+      "mrll_roi_count": 1,
+      "stride": {
+        "support_iou": 0.4938766048326239,
+        "boundary_f1_10px": 0.2701387876763919,
+        "boundary_f1_20px": 0.45195981167444294
+      },
+      "primary_replay_seconds": 0.6502486999961548,
+      "wall_seconds": 3.4518760000064503
+    },
+    {
+      "scene": "MVI_39781",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "40c8ee2d0f8c661b4c0518b7470809242ba3946f648c550938026dceb9a65085",
+      "input_vehicle_observations": 16754,
+      "selected_frames": 1865,
+      "mrll_lane_stage_seconds_including_exports": 2.6520818999997573,
+      "mrll": {
+        "support_iou": 0.45163108761801884,
+        "boundary_f1_10px": 0.10247117886654519,
+        "boundary_f1_20px": 0.18134100209804482
+      },
+      "mrll_roi_reference_coverage": 0.6517584944753536,
+      "mrll_lane_count": 2,
+      "mrll_roi_count": 1,
+      "stride": {
+        "support_iou": 0.6919426612585566,
+        "boundary_f1_10px": 0.3820410208651391,
+        "boundary_f1_20px": 0.5248824610663423
+      },
+      "primary_replay_seconds": 1.0169887999945786,
+      "wall_seconds": 3.7902928999974392
+    },
+    {
+      "scene": "MVI_39821",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "6d5574db71c60ff7fcd9e450b9cf8c0d0a2af7e7b4f61f84fdba6e23f772640d",
+      "input_vehicle_observations": 10464,
+      "selected_frames": 880,
+      "mrll_lane_stage_seconds_including_exports": 2.5621463999996195,
+      "mrll": {
+        "support_iou": 0.6207723658715841,
+        "boundary_f1_10px": 0.3181594760324521,
+        "boundary_f1_20px": 0.525675180580754
+      },
+      "mrll_roi_reference_coverage": 0.7809706122159594,
+      "mrll_lane_count": 1,
+      "mrll_roi_count": 1,
+      "stride": {
+        "support_iou": 0.5254994379886261,
+        "boundary_f1_10px": 0.21995435143388356,
+        "boundary_f1_20px": 0.4604187519443006
+      },
+      "primary_replay_seconds": 0.6941286000073887,
+      "wall_seconds": 3.3489861999987625
+    },
+    {
+      "scene": "MVI_39851",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "f1d8edd61d841abfd0ed48e789b7b29b5ec36ce4016685274adcb815e2ebd81c",
+      "input_vehicle_observations": 6282,
+      "selected_frames": 1420,
+      "mrll_lane_stage_seconds_including_exports": 2.980562099997769,
+      "mrll": {
+        "support_iou": 0.49078286007671956,
+        "boundary_f1_10px": 0.11640224624283214,
+        "boundary_f1_20px": 0.26599416573815754
+      },
+      "mrll_roi_reference_coverage": 0.8891642160044705,
+      "mrll_lane_count": 4,
+      "mrll_roi_count": 2,
+      "stride": {
+        "support_iou": 0.5447384035314367,
+        "boundary_f1_10px": 0.10594733450712572,
+        "boundary_f1_20px": 0.15980485522864352
+      },
+      "primary_replay_seconds": 0.3545987999968929,
+      "wall_seconds": 3.454739499997231
+    },
+    {
+      "scene": "MVI_39861",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "9c8324683c1940c1194f8f776bbe4eaf3932d99364d0c15769249660f7c436fe",
+      "input_vehicle_observations": 3502,
+      "selected_frames": 745,
+      "mrll_lane_stage_seconds_including_exports": 2.868158700002823,
+      "mrll": {
+        "support_iou": 0.6200023755790474,
+        "boundary_f1_10px": 0.17065786945477293,
+        "boundary_f1_20px": 0.2807894302167229
+      },
+      "mrll_roi_reference_coverage": 0.9771494345977171,
+      "mrll_lane_count": 4,
+      "mrll_roi_count": 2,
+      "stride": {
+        "support_iou": 0.5328451062995984,
+        "boundary_f1_10px": 0.2102769674275993,
+        "boundary_f1_20px": 0.319126631872684
+      },
+      "primary_replay_seconds": 0.24632350000320002,
+      "wall_seconds": 3.224063000001479
+    },
+    {
+      "scene": "MVI_39931",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "2a7d3303c8f74d5177562ade13df2645118a5328beb9618dcce4c0ee4c1258a2",
+      "input_vehicle_observations": 6788,
+      "selected_frames": 1270,
+      "mrll_lane_stage_seconds_including_exports": 3.5103527000028407,
+      "mrll": {
+        "support_iou": 0.4976437140996796,
+        "boundary_f1_10px": 0.3299924590582775,
+        "boundary_f1_20px": 0.5404766722613024
+      },
+      "mrll_roi_reference_coverage": 0.7938400414460841,
+      "mrll_lane_count": 5,
+      "mrll_roi_count": 2,
+      "stride": {
+        "support_iou": 0.4897810305210493,
+        "boundary_f1_10px": 0.22779750470535734,
+        "boundary_f1_20px": 0.4383348823207214
+      },
+      "primary_replay_seconds": 0.4532156999921426,
+      "wall_seconds": 4.103524199992535
+    },
+    {
+      "scene": "MVI_40141",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "d219694eee8dbb854db7f7c03be2767cbf4b8d8107801cadf1391094402ca8a8",
+      "input_vehicle_observations": 31829,
+      "selected_frames": 1600,
+      "mrll_lane_stage_seconds_including_exports": 4.338000400006422,
+      "mrll": {
+        "support_iou": 0.5617521331701675,
+        "boundary_f1_10px": 0.14202010620006672,
+        "boundary_f1_20px": 0.3264689340386652
+      },
+      "mrll_roi_reference_coverage": 0.6621737894732744,
+      "mrll_lane_count": 5,
+      "mrll_roi_count": 3,
+      "stride": {
+        "support_iou": 0.12064505433923567,
+        "boundary_f1_10px": 0.019246043868760308,
+        "boundary_f1_20px": 0.03640635174647492
+      },
+      "primary_replay_seconds": 2.3272201000072528,
+      "wall_seconds": 6.836953399993945
+    },
+    {
+      "scene": "MVI_40152",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "c864e1f7a69e900071f816fae8da8f7c711e65b0f7ed072f83d9a3edcc5401e6",
+      "input_vehicle_observations": 25896,
+      "selected_frames": 1750,
+      "mrll_lane_stage_seconds_including_exports": 3.235720600001514,
+      "mrll": {
+        "support_iou": 0.6577602908548784,
+        "boundary_f1_10px": 0.12115748937838361,
+        "boundary_f1_20px": 0.23008747340035632
+      },
+      "mrll_roi_reference_coverage": 0.816655433767278,
+      "mrll_lane_count": 2,
+      "mrll_roi_count": 1,
+      "stride": {
+        "support_iou": 0.7445282251327536,
+        "boundary_f1_10px": 0.24804165422428234,
+        "boundary_f1_20px": 0.6471196229350401
+      },
+      "primary_replay_seconds": 1.7205752000008943,
+      "wall_seconds": 5.128160000007483
+    },
+    {
+      "scene": "MVI_40161",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "4711f98d967d3cbd4a1920688b0b5e6b4fc84cfc69faa5373412e3320d1f834d",
+      "input_vehicle_observations": 15690,
+      "selected_frames": 1490,
+      "mrll_lane_stage_seconds_including_exports": 3.056054500004393,
+      "mrll": {
+        "support_iou": 0.6724119066245781,
+        "boundary_f1_10px": 0.1429501443479602,
+        "boundary_f1_20px": 0.29133839333745976
+      },
+      "mrll_roi_reference_coverage": 0.8164018204085336,
+      "mrll_lane_count": 3,
+      "mrll_roi_count": 1,
+      "stride": {
+        "support_iou": 0.7437903253654351,
+        "boundary_f1_10px": 0.32399828970236955,
+        "boundary_f1_20px": 0.5549433439271478
+      },
+      "primary_replay_seconds": 1.0455011000012746,
+      "wall_seconds": 4.251504800005932
+    },
+    {
+      "scene": "MVI_40162",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "34c8fbfad0b69b1004059837296c3b10b82653f232e291de185e2cee5b41e797",
+      "input_vehicle_observations": 22345,
+      "selected_frames": 1765,
+      "mrll_lane_stage_seconds_including_exports": 4.054119899999932,
+      "mrll": {
+        "support_iou": 0.6647391264440161,
+        "boundary_f1_10px": 0.11794826184776981,
+        "boundary_f1_20px": 0.4090192701931702
+      },
+      "mrll_roi_reference_coverage": 0.9526402235954954,
+      "mrll_lane_count": 4,
+      "mrll_roi_count": 2,
+      "stride": {
+        "support_iou": 0.7072046125395149,
+        "boundary_f1_10px": 0.2306052012874521,
+        "boundary_f1_20px": 0.4757628822867404
+      },
+      "primary_replay_seconds": 1.6247712000040337,
+      "wall_seconds": 5.91190479999932
+    },
+    {
+      "scene": "MVI_40171",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "522e83134b0f758d79ba0915e5a1cd8e5856a27ed90502bf54dab4ca20b807e5",
+      "input_vehicle_observations": 6405,
+      "selected_frames": 1150,
+      "mrll_lane_stage_seconds_including_exports": 0.053174200002104044,
+      "mrll": {
+        "support_iou": 0.0,
+        "boundary_f1_10px": 0.0,
+        "boundary_f1_20px": 0.0
+      },
+      "mrll_roi_reference_coverage": 0.0,
+      "mrll_lane_count": 0,
+      "mrll_roi_count": 0,
+      "stride": {
+        "support_iou": 0.6283216168320805,
+        "boundary_f1_10px": 0.1234154315994573,
+        "boundary_f1_20px": 0.23623024426779957
+      },
+      "primary_replay_seconds": 0.5354918999946676,
+      "wall_seconds": 0.6789071999955922
+    },
+    {
+      "scene": "MVI_40172",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "e8b4e062638b348d004eb07f88731a111270e4728fe693ed26bda7d18a4ea7a5",
+      "input_vehicle_observations": 9882,
+      "selected_frames": 1318,
+      "mrll_lane_stage_seconds_including_exports": 0.06226320000132546,
+      "mrll": {
+        "support_iou": 0.0,
+        "boundary_f1_10px": 0.0,
+        "boundary_f1_20px": 0.0
+      },
+      "mrll_roi_reference_coverage": 0.0,
+      "mrll_lane_count": 0,
+      "mrll_roi_count": 0,
+      "stride": {
+        "support_iou": 0.8378835762080334,
+        "boundary_f1_10px": 0.2551678174006062,
+        "boundary_f1_20px": 0.5006165244229186
+      },
+      "primary_replay_seconds": 0.6477369000058388,
+      "wall_seconds": 0.8059242000017548
+    },
+    {
+      "scene": "MVI_40181",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "ab46fc29a38ae63ebda294538a8d47ecfb8c5246ff3da64662ad0d9c888087d8",
+      "input_vehicle_observations": 7651,
+      "selected_frames": 1700,
+      "mrll_lane_stage_seconds_including_exports": 3.229716899993946,
+      "mrll": {
+        "support_iou": 0.7396967856195618,
+        "boundary_f1_10px": 0.08942619765982056,
+        "boundary_f1_20px": 0.16370975450154032
+      },
+      "mrll_roi_reference_coverage": 0.937587929889378,
+      "mrll_lane_count": 2,
+      "mrll_roi_count": 1,
+      "stride": {
+        "support_iou": 0.7296984048375081,
+        "boundary_f1_10px": 0.2593500241871405,
+        "boundary_f1_20px": 0.4216114159882308
+      },
+      "primary_replay_seconds": 0.6358132000023033,
+      "wall_seconds": 4.015280000006896
+    },
+    {
+      "scene": "MVI_40191",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "66ec838b882c7a1948550ddc59b95758536e38a05d2e8fb179a587f1c8837bd4",
+      "input_vehicle_observations": 25627,
+      "selected_frames": 1248,
+      "mrll_lane_stage_seconds_including_exports": 4.096702800001367,
+      "mrll": {
+        "support_iou": 0.6316613737014986,
+        "boundary_f1_10px": 0.0727182552229375,
+        "boundary_f1_20px": 0.1716243383519624
+      },
+      "mrll_roi_reference_coverage": 0.7364030326086629,
+      "mrll_lane_count": 7,
+      "mrll_roi_count": 2,
+      "stride": {
+        "support_iou": 0.795670703033153,
+        "boundary_f1_10px": 0.29938456224641397,
+        "boundary_f1_20px": 0.4626944262188105
+      },
+      "primary_replay_seconds": 2.332836399989901,
+      "wall_seconds": 6.654744800005574
+    },
+    {
+      "scene": "MVI_40201",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "47f2a097efdd83c9d82aecc1d45a2853a6e90eb3e7cdfca6259a9ac079cde13c",
+      "input_vehicle_observations": 15506,
+      "selected_frames": 925,
+      "mrll_lane_stage_seconds_including_exports": 3.93299859999388,
+      "mrll": {
+        "support_iou": 0.6293932033325009,
+        "boundary_f1_10px": 0.1371233183809526,
+        "boundary_f1_20px": 0.2883778334781212
+      },
+      "mrll_roi_reference_coverage": 0.8367342551610969,
+      "mrll_lane_count": 6,
+      "mrll_roi_count": 2,
+      "stride": {
+        "support_iou": 0.7026211484924267,
+        "boundary_f1_10px": 0.3021744025917313,
+        "boundary_f1_20px": 0.4567525684713629
+      },
+      "primary_replay_seconds": 1.465446800008067,
+      "wall_seconds": 5.689642700002878
+    },
+    {
+      "scene": "MVI_40204",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "348e53c2e6e845303110ee69e47181d3b0aea4c2a20995924b5bbfc1c0673b06",
+      "input_vehicle_observations": 20545,
+      "selected_frames": 1225,
+      "mrll_lane_stage_seconds_including_exports": 3.803707700004452,
+      "mrll": {
+        "support_iou": 0.7027719365322118,
+        "boundary_f1_10px": 0.35514946129166935,
+        "boundary_f1_20px": 0.5487649187481979
+      },
+      "mrll_roi_reference_coverage": 0.9107053306150632,
+      "mrll_lane_count": 6,
+      "mrll_roi_count": 2,
+      "stride": {
+        "support_iou": 0.7401801360210771,
+        "boundary_f1_10px": 0.4047669346350616,
+        "boundary_f1_20px": 0.5582740138109268
+      },
+      "primary_replay_seconds": 1.7739007999916794,
+      "wall_seconds": 5.754960000005667
+    },
+    {
+      "scene": "MVI_40211",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "41345e36eccfe962ee86cc3c7c5c8daf0a31e94beb4243a6058d430a9c8e0bcf",
+      "input_vehicle_observations": 6656,
+      "selected_frames": 1950,
+      "mrll_lane_stage_seconds_including_exports": 0.05299419999937527,
+      "mrll": {
+        "support_iou": 0.0,
+        "boundary_f1_10px": 0.0,
+        "boundary_f1_20px": 0.0
+      },
+      "mrll_roi_reference_coverage": 0.0,
+      "mrll_lane_count": 0,
+      "mrll_roi_count": 0,
+      "stride": {
+        "support_iou": 0.7832251831155097,
+        "boundary_f1_10px": 0.2932631418344259,
+        "boundary_f1_20px": 0.5566079877476229
+      },
+      "primary_replay_seconds": 0.5057334000011906,
+      "wall_seconds": 0.6490488999988884
+    },
+    {
+      "scene": "MVI_40212",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "6d4fec2929e0fbe361b482257caa56611d623d2e77434df9aaae3833207e8ec4",
+      "input_vehicle_observations": 7348,
+      "selected_frames": 1690,
+      "mrll_lane_stage_seconds_including_exports": 2.8696855000016512,
+      "mrll": {
+        "support_iou": 0.3170108020265749,
+        "boundary_f1_10px": 0.19277122388820359,
+        "boundary_f1_20px": 0.34313236277667786
+      },
+      "mrll_roi_reference_coverage": 0.4276238304486892,
+      "mrll_lane_count": 4,
+      "mrll_roi_count": 1,
+      "stride": {
+        "support_iou": 0.7816166050441657,
+        "boundary_f1_10px": 0.24477565435962112,
+        "boundary_f1_20px": 0.5264864865420497
+      },
+      "primary_replay_seconds": 0.5526048000028823,
+      "wall_seconds": 3.549549700008356
+    },
+    {
+      "scene": "MVI_40213",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "122b2ce5fd45068e8e146b7492e64f8f5828cd3bb0ca14341be932a1ac123a4e",
+      "input_vehicle_observations": 6891,
+      "selected_frames": 1790,
+      "mrll_lane_stage_seconds_including_exports": 0.05161029999726452,
+      "mrll": {
+        "support_iou": 0.0,
+        "boundary_f1_10px": 0.0,
+        "boundary_f1_20px": 0.0
+      },
+      "mrll_roi_reference_coverage": 0.0,
+      "mrll_lane_count": 0,
+      "mrll_roi_count": 0,
+      "stride": {
+        "support_iou": 0.8138713062871011,
+        "boundary_f1_10px": 0.2777991338778567,
+        "boundary_f1_20px": 0.5250580523335048
+      },
+      "primary_replay_seconds": 0.549797400002717,
+      "wall_seconds": 0.689427400007844
+    },
+    {
+      "scene": "MVI_40241",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "2964b73994f08382b9f085275ab843f8ab17883dcd5aaa54a0eb8bc3c0428e31",
+      "input_vehicle_observations": 18075,
+      "selected_frames": 1160,
+      "mrll_lane_stage_seconds_including_exports": 3.168775400001323,
+      "mrll": {
+        "support_iou": 0.60911660088681,
+        "boundary_f1_10px": 0.08146423480975258,
+        "boundary_f1_20px": 0.16772732939471058
+      },
+      "mrll_roi_reference_coverage": 0.6809937956254366,
+      "mrll_lane_count": 5,
+      "mrll_roi_count": 1,
+      "stride": {
+        "support_iou": 0.687639946817103,
+        "boundary_f1_10px": 0.25123677991138094,
+        "boundary_f1_20px": 0.48268951738678467
+      },
+      "primary_replay_seconds": 1.4640967000013916,
+      "wall_seconds": 4.794166899999254
+    },
+    {
+      "scene": "MVI_40243",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "df19715a5bea59e7a315af31bffc02623f54ef5da5771f5c07fe959bf044a6fc",
+      "input_vehicle_observations": 20965,
+      "selected_frames": 1265,
+      "mrll_lane_stage_seconds_including_exports": 3.792563800001517,
+      "mrll": {
+        "support_iou": 0.5929779880916088,
+        "boundary_f1_10px": 0.3367432968104457,
+        "boundary_f1_20px": 0.45479142136034756
+      },
+      "mrll_roi_reference_coverage": 0.8329851270498753,
+      "mrll_lane_count": 6,
+      "mrll_roi_count": 2,
+      "stride": {
+        "support_iou": 0.6606378045120986,
+        "boundary_f1_10px": 0.3120840120141633,
+        "boundary_f1_20px": 0.5292660320596017
+      },
+      "primary_replay_seconds": 1.699426899998798,
+      "wall_seconds": 5.655301200007671
+    },
+    {
+      "scene": "MVI_40244",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "47305b0373367c0f3cf7469a01280abf3b84e3c7cc1ba8204e6dfe5c9008341c",
+      "input_vehicle_observations": 19156,
+      "selected_frames": 1345,
+      "mrll_lane_stage_seconds_including_exports": 3.908612900006119,
+      "mrll": {
+        "support_iou": 0.3633124849039574,
+        "boundary_f1_10px": 0.07216860307903676,
+        "boundary_f1_20px": 0.14335374660066363
+      },
+      "mrll_roi_reference_coverage": 0.7430382313840489,
+      "mrll_lane_count": 5,
+      "mrll_roi_count": 3,
+      "stride": {
+        "support_iou": 0.6883583698597103,
+        "boundary_f1_10px": 0.3290038455457468,
+        "boundary_f1_20px": 0.5452160155897413
+      },
+      "primary_replay_seconds": 1.4565066000068327,
+      "wall_seconds": 5.5038850999990245
+    },
+    {
+      "scene": "MVI_40711",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "788334841d11eb198245aa5c186f6113bb769cc6dae8f4ea29209a88d9f43920",
+      "input_vehicle_observations": 16149,
+      "selected_frames": 1030,
+      "mrll_lane_stage_seconds_including_exports": 2.9187810000003083,
+      "mrll": {
+        "support_iou": 0.2492065628189169,
+        "boundary_f1_10px": 0.17025372239283115,
+        "boundary_f1_20px": 0.2871372327824468
+      },
+      "mrll_roi_reference_coverage": 0.35269619514834216,
+      "mrll_lane_count": 2,
+      "mrll_roi_count": 1,
+      "stride": {
+        "support_iou": 0.47658893486726056,
+        "boundary_f1_10px": 0.21680963422052563,
+        "boundary_f1_20px": 0.3650425832472753
+      },
+      "primary_replay_seconds": 1.1690837000060128,
+      "wall_seconds": 4.208371799992165
+    },
+    {
+      "scene": "MVI_40714",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "cc3305786f3caa5d3f2af5d1c360f4347bc46840e82b73f566027f1c8f147f04",
+      "input_vehicle_observations": 27202,
+      "selected_frames": 1180,
+      "mrll_lane_stage_seconds_including_exports": 3.71996630000649,
+      "mrll": {
+        "support_iou": 0.0,
+        "boundary_f1_10px": 0.0,
+        "boundary_f1_20px": 0.0
+      },
+      "mrll_roi_reference_coverage": 0.7579581459933152,
+      "mrll_lane_count": 0,
+      "mrll_roi_count": 2,
+      "stride": {
+        "support_iou": 0.3537445884332705,
+        "boundary_f1_10px": 0.17991530110476006,
+        "boundary_f1_20px": 0.2739073066147314
+      },
+      "primary_replay_seconds": 2.338739099999657,
+      "wall_seconds": 6.185289300003205
+    },
+    {
+      "scene": "MVI_40742",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "de8fd2b9a70fd328e903906d8912960c4eac7770aa3d06892c35d34f9e5a7660",
+      "input_vehicle_observations": 28357,
+      "selected_frames": 1655,
+      "mrll_lane_stage_seconds_including_exports": 0.09409040000173263,
+      "mrll": {
+        "support_iou": 0.0,
+        "boundary_f1_10px": 0.0,
+        "boundary_f1_20px": 0.0
+      },
+      "mrll_roi_reference_coverage": 0.0,
+      "mrll_lane_count": 0,
+      "mrll_roi_count": 0,
+      "stride": {
+        "support_iou": 0.663114318480602,
+        "boundary_f1_10px": 0.09477363195607162,
+        "boundary_f1_20px": 0.28676726526731994
+      },
+      "primary_replay_seconds": 2.130953900006716,
+      "wall_seconds": 2.349707799992757
+    },
+    {
+      "scene": "MVI_40751",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "f2b3285bf23542eb8791972ef2ee6d1d7e7e0fb59abc883dbbd19a37a6f477b4",
+      "input_vehicle_observations": 7975,
+      "selected_frames": 1145,
+      "mrll_lane_stage_seconds_including_exports": 0.05558089999249205,
+      "mrll": {
+        "support_iou": 0.0,
+        "boundary_f1_10px": 0.0,
+        "boundary_f1_20px": 0.0
+      },
+      "mrll_roi_reference_coverage": 0.0,
+      "mrll_lane_count": 0,
+      "mrll_roi_count": 0,
+      "stride": {
+        "support_iou": 0.7629886923209548,
+        "boundary_f1_10px": 0.30177359382143537,
+        "boundary_f1_20px": 0.5429408475071124
+      },
+      "primary_replay_seconds": 0.6826351999916369,
+      "wall_seconds": 0.8161290999996709
+    },
+    {
+      "scene": "MVI_40752",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "92c8836b1b6752bb89e35102a28fe4d32fb609bd5b715ed50bd0801bd843a57d",
+      "input_vehicle_observations": 9301,
+      "selected_frames": 1013,
+      "mrll_lane_stage_seconds_including_exports": 3.318398799994611,
+      "mrll": {
+        "support_iou": 0.7361481013356606,
+        "boundary_f1_10px": 0.42138934869176226,
+        "boundary_f1_20px": 0.5656965932449493
+      },
+      "mrll_roi_reference_coverage": 0.9093694501341897,
+      "mrll_lane_count": 5,
+      "mrll_roi_count": 2,
+      "stride": {
+        "support_iou": 0.6951015826812672,
+        "boundary_f1_10px": 0.1357665922227851,
+        "boundary_f1_20px": 0.4004918011783859
+      },
+      "primary_replay_seconds": 0.7017426999955205,
+      "wall_seconds": 4.184845499999938
+    },
+    {
+      "scene": "MVI_40761",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "f5b35228689bbea5c1e43acf9617ee2b93a650f50302ce2cc82e7d0a61b42d45",
+      "input_vehicle_observations": 8180,
+      "selected_frames": 1015,
+      "mrll_lane_stage_seconds_including_exports": 0.04840400000102818,
+      "mrll": {
+        "support_iou": 0.0,
+        "boundary_f1_10px": 0.0,
+        "boundary_f1_20px": 0.0
+      },
+      "mrll_roi_reference_coverage": 0.0,
+      "mrll_lane_count": 0,
+      "mrll_roi_count": 0,
+      "stride": {
+        "support_iou": 0.5341550293961767,
+        "boundary_f1_10px": 0.03484798406551103,
+        "boundary_f1_20px": 0.16827544288475738
+      },
+      "primary_replay_seconds": 0.5801852000004146,
+      "wall_seconds": 0.710860799998045
+    },
+    {
+      "scene": "MVI_40863",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "ba16481457432e32d303ba52aa501405838a52bf6f9affaa7d3049c0f9e06370",
+      "input_vehicle_observations": 39635,
+      "selected_frames": 1670,
+      "mrll_lane_stage_seconds_including_exports": 0.10458970000036061,
+      "mrll": {
+        "support_iou": 0.0,
+        "boundary_f1_10px": 0.0,
+        "boundary_f1_20px": 0.0
+      },
+      "mrll_roi_reference_coverage": 0.0,
+      "mrll_lane_count": 0,
+      "mrll_roi_count": 0,
+      "stride": {
+        "support_iou": 0.6502349906357116,
+        "boundary_f1_10px": 0.07896418019459839,
+        "boundary_f1_20px": 0.1834693631633366
+      },
+      "primary_replay_seconds": 3.689743200011435,
+      "wall_seconds": 3.950762399996165
+    },
+    {
+      "scene": "MVI_40962",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "9fcffae1542de2a164858fe30298e50103e6c04947512acecac972c70bf0d872",
+      "input_vehicle_observations": 9547,
+      "selected_frames": 1875,
+      "mrll_lane_stage_seconds_including_exports": 2.8510243000055198,
+      "mrll": {
+        "support_iou": 0.0,
+        "boundary_f1_10px": 0.0,
+        "boundary_f1_20px": 0.0
+      },
+      "mrll_roi_reference_coverage": 0.9044503196701574,
+      "mrll_lane_count": 0,
+      "mrll_roi_count": 1,
+      "stride": {
+        "support_iou": 0.5975939864148611,
+        "boundary_f1_10px": 0.10145243590408447,
+        "boundary_f1_20px": 0.22179964859375192
+      },
+      "primary_replay_seconds": 0.6146887000068091,
+      "wall_seconds": 3.5702178000065032
+    },
+    {
+      "scene": "MVI_40963",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "2fc44f60c7920a95db839f0ab4d80ef3e13d74283fd88cfcaa1e3d7073015892",
+      "input_vehicle_observations": 10787,
+      "selected_frames": 1820,
+      "mrll_lane_stage_seconds_including_exports": 0.057838799999444745,
+      "mrll": {
+        "support_iou": 0.0,
+        "boundary_f1_10px": 0.0,
+        "boundary_f1_20px": 0.0
+      },
+      "mrll_roi_reference_coverage": 0.0,
+      "mrll_lane_count": 0,
+      "mrll_roi_count": 0,
+      "stride": {
+        "support_iou": 0.6537305603480429,
+        "boundary_f1_10px": 0.1919152856249037,
+        "boundary_f1_20px": 0.2781261627367531
+      },
+      "primary_replay_seconds": 0.682102799997665,
+      "wall_seconds": 0.8323703999922145
+    },
+    {
+      "scene": "MVI_40991",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "7426145202e0e749c8037d6880b9d50a3adcf887d5390aed5bfddb8e81ebb2b5",
+      "input_vehicle_observations": 5250,
+      "selected_frames": 1820,
+      "mrll_lane_stage_seconds_including_exports": 3.1149697999935597,
+      "mrll": {
+        "support_iou": 0.5477873282605122,
+        "boundary_f1_10px": 0.21062941699440957,
+        "boundary_f1_20px": 0.4161993105188413
+      },
+      "mrll_roi_reference_coverage": 0.9676976227687752,
+      "mrll_lane_count": 2,
+      "mrll_roi_count": 2,
+      "stride": {
+        "support_iou": 0.47793444744312386,
+        "boundary_f1_10px": 0.14767386275669617,
+        "boundary_f1_20px": 0.273897967269971
+      },
+      "primary_replay_seconds": 0.3325732999946922,
+      "wall_seconds": 3.544483100005891
+    },
+    {
+      "scene": "MVI_40992",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "cd66190267719cd12144c1964e3a7566a1a272a4979412956c5a8aadbca185b6",
+      "input_vehicle_observations": 3571,
+      "selected_frames": 1080,
+      "mrll_lane_stage_seconds_including_exports": 2.5172673000051873,
+      "mrll": {
+        "support_iou": 0.0,
+        "boundary_f1_10px": 0.0,
+        "boundary_f1_20px": 0.0
+      },
+      "mrll_roi_reference_coverage": 0.28055854698147525,
+      "mrll_lane_count": 0,
+      "mrll_roi_count": 1,
+      "stride": {
+        "support_iou": 0.5265851247358934,
+        "boundary_f1_10px": 0.19595996194928558,
+        "boundary_f1_20px": 0.40436314324124056
+      },
+      "primary_replay_seconds": 0.29044800001429394,
+      "wall_seconds": 2.8668073000008008
+    },
+    {
+      "scene": "MVI_41063",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "ea2a5642a58f8992de1de1841064f538d870e170198d4d7fb29a5cabbe7f4bc3",
+      "input_vehicle_observations": 10593,
+      "selected_frames": 1505,
+      "mrll_lane_stage_seconds_including_exports": 3.380326500002411,
+      "mrll": {
+        "support_iou": 0.7314260761403184,
+        "boundary_f1_10px": 0.38695597785738056,
+        "boundary_f1_20px": 0.6655749576716521
+      },
+      "mrll_roi_reference_coverage": 0.9597887411727087,
+      "mrll_lane_count": 4,
+      "mrll_roi_count": 2,
+      "stride": {
+        "support_iou": 0.7696049285057586,
+        "boundary_f1_10px": 0.45094256106746244,
+        "boundary_f1_20px": 0.6110134146233928
+      },
+      "primary_replay_seconds": 0.7410640000016429,
+      "wall_seconds": 4.275779899995541
+    },
+    {
+      "scene": "MVI_63521",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "0b2fc0912408f7719aac25bae78becbda22298d060a6acd28d2a5f344c8a0e97",
+      "input_vehicle_observations": 7243,
+      "selected_frames": 1028,
+      "mrll_lane_stage_seconds_including_exports": 3.506976000004215,
+      "mrll": {
+        "support_iou": 0.8297177537687291,
+        "boundary_f1_10px": 0.2852135530740282,
+        "boundary_f1_20px": 0.48242315898889776
+      },
+      "mrll_roi_reference_coverage": 0.9275550982315921,
+      "mrll_lane_count": 4,
+      "mrll_roi_count": 2,
+      "stride": {
+        "support_iou": 0.7466860714796966,
+        "boundary_f1_10px": 0.1406130432197848,
+        "boundary_f1_20px": 0.31394187355293734
+      },
+      "primary_replay_seconds": 0.5303630999987945,
+      "wall_seconds": 4.286108400003286
+    },
+    {
+      "scene": "MVI_63552",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "50f1121925ed83c6d9fb1c268b59f1499289cc8826c529fb8445e525d497a7f3",
+      "input_vehicle_observations": 8313,
+      "selected_frames": 1150,
+      "mrll_lane_stage_seconds_including_exports": 2.970986400003312,
+      "mrll": {
+        "support_iou": 0.6604626290603447,
+        "boundary_f1_10px": 0.06736036440297685,
+        "boundary_f1_20px": 0.16184720472391972
+      },
+      "mrll_roi_reference_coverage": 0.9514221847868343,
+      "mrll_lane_count": 3,
+      "mrll_roi_count": 1,
+      "stride": {
+        "support_iou": 0.7695576588757967,
+        "boundary_f1_10px": 0.4067820372078224,
+        "boundary_f1_20px": 0.6020398726944166
+      },
+      "primary_replay_seconds": 0.7003948999918066,
+      "wall_seconds": 3.8069409000017913
+    },
+    {
+      "scene": "MVI_63563",
+      "status": "complete",
+      "adaptation": "shared vehicle detector, full-clip single cycle",
+      "cache_sha256": "d3a3a7e329e0e1073e85f23a2d12faa2f6bca2b2ebf6d3930045fa7760794012",
+      "input_vehicle_observations": 9457,
+      "selected_frames": 1390,
+      "mrll_lane_stage_seconds_including_exports": 3.4451583000045503,
+      "mrll": {
+        "support_iou": 0.6013488839882248,
+        "boundary_f1_10px": 0.19180758804569809,
+        "boundary_f1_20px": 0.4119841359395482
+      },
+      "mrll_roi_reference_coverage": 0.9603168280775227,
+      "mrll_lane_count": 5,
+      "mrll_roi_count": 2,
+      "stride": {
+        "support_iou": 0.7980425769518785,
+        "boundary_f1_10px": 0.3839522379354681,
+        "boundary_f1_20px": 0.7121877670495349
+      },
+      "primary_replay_seconds": 0.6892473000043537,
+      "wall_seconds": 4.288798099994892
+    }
+  ],
+  "aggregate_scope": "completed scenes only; software failures not accuracy zeros",
+  "metrics": {
+    "support_iou": {
+      "mrll_mean": 0.39985702089157227,
+      "stride_mean": 0.6418507848653439,
+      "stride_minus_mrll_mean": 0.2419937639737717,
+      "paired_scene_bootstrap_95_ci": [
+        0.1491100002338128,
+        0.33783910711114135
+      ]
+    },
+    "boundary_f1_10px": {
+      "mrll_mean": 0.12590070038861395,
+      "stride_mean": 0.23517580106762415,
+      "stride_minus_mrll_mean": 0.10927510067901024,
+      "paired_scene_bootstrap_95_ci": [
+        0.06590292547004795,
+        0.15173102838887495
+      ]
+    },
+    "boundary_f1_20px": {
+      "mrll_mean": 0.22692151507035485,
+      "stride_mean": 0.42216971687695587,
+      "stride_minus_mrll_mean": 0.19524820180660085,
+      "paired_scene_bootstrap_95_ci": [
+        0.1303318047013044,
+        0.2588058492409226
+      ]
+    }
+  },
+  "mean_mrll_roi_reference_coverage": 0.611748736214126
+}

@@ -1,0 +1,331 @@
+{
+  "scene": "MVI_39371",
+  "baseline_reproduced": true,
+  "cache_file": "C:\\never ever give up\\PAPER\\GYM\\detection_cache\\MVI_39371_960x540_1390f_skip1_yolov8n.json.gz",
+  "cache_sha256": "56cc94ffed0aba5289d1d964d0f32d4beba9d38ee8acb010ba4c853b749aba75",
+  "cache_metadata": {
+    "width": 960,
+    "height": 540,
+    "total_frames": 1390,
+    "frame_skip": 1
+  },
+  "matched_displacements": 9082,
+  "configurations": {
+    "default": {
+      "recall_aware_iou": 0.7714000000000001,
+      "region_f1": 1.0,
+      "lane_count_error": 0,
+      "directed_direction_coverage": 1.0,
+      "direction_error_directed_deg": 8.016000000000005,
+      "predicted_lane_count": 2,
+      "gt_lane_count": 2,
+      "lane_matches": [
+        {
+          "gt_lane_id": 1,
+          "pred_lane_id": 0,
+          "direction_error_deg": 0.3,
+          "direction_error_undirected_deg": 0.3,
+          "direction_error_directed_deg": 1.37,
+          "direction_error_labelme_a_to_b_deg": 179.7,
+          "best_gt_angle_deg": 164.0,
+          "directed_gt_angle_deg": 162.33,
+          "predicted_angle_deg": 163.7,
+          "region_iou": 0.7779
+        },
+        {
+          "gt_lane_id": 2,
+          "pred_lane_id": 1,
+          "direction_error_deg": 10.22,
+          "direction_error_undirected_deg": 10.22,
+          "direction_error_directed_deg": 14.66,
+          "direction_error_labelme_a_to_b_deg": 10.22,
+          "best_gt_angle_deg": 325.08,
+          "directed_gt_angle_deg": 320.64,
+          "predicted_angle_deg": 335.3,
+          "region_iou": 0.7649
+        }
+      ]
+    },
+    "width_055": {
+      "recall_aware_iou": 0.746,
+      "region_f1": 1.0,
+      "lane_count_error": 0,
+      "directed_direction_coverage": 1.0,
+      "direction_error_directed_deg": 8.215999999999994,
+      "predicted_lane_count": 2,
+      "gt_lane_count": 2,
+      "lane_matches": [
+        {
+          "gt_lane_id": 1,
+          "pred_lane_id": 0,
+          "direction_error_deg": 0.3,
+          "direction_error_undirected_deg": 0.3,
+          "direction_error_directed_deg": 1.37,
+          "direction_error_labelme_a_to_b_deg": 179.7,
+          "best_gt_angle_deg": 164.0,
+          "directed_gt_angle_deg": 162.33,
+          "predicted_angle_deg": 163.7,
+          "region_iou": 0.7977
+        },
+        {
+          "gt_lane_id": 2,
+          "pred_lane_id": 1,
+          "direction_error_deg": 10.62,
+          "direction_error_undirected_deg": 10.62,
+          "direction_error_directed_deg": 15.06,
+          "direction_error_labelme_a_to_b_deg": 10.62,
+          "best_gt_angle_deg": 325.08,
+          "directed_gt_angle_deg": 320.64,
+          "predicted_angle_deg": 335.7,
+          "region_iou": 0.6943
+        }
+      ]
+    },
+    "width_075": {
+      "recall_aware_iou": 0.7493000000000001,
+      "region_f1": 1.0,
+      "lane_count_error": 0,
+      "directed_direction_coverage": 1.0,
+      "direction_error_directed_deg": 7.965999999999994,
+      "predicted_lane_count": 2,
+      "gt_lane_count": 2,
+      "lane_matches": [
+        {
+          "gt_lane_id": 1,
+          "pred_lane_id": 0,
+          "direction_error_deg": 0.3,
+          "direction_error_undirected_deg": 0.3,
+          "direction_error_directed_deg": 1.37,
+          "direction_error_labelme_a_to_b_deg": 179.7,
+          "best_gt_angle_deg": 164.0,
+          "directed_gt_angle_deg": 162.33,
+          "predicted_angle_deg": 163.7,
+          "region_iou": 0.7447
+        },
+        {
+          "gt_lane_id": 2,
+          "pred_lane_id": 1,
+          "direction_error_deg": 10.12,
+          "direction_error_undirected_deg": 10.12,
+          "direction_error_directed_deg": 14.56,
+          "direction_error_labelme_a_to_b_deg": 10.12,
+          "best_gt_angle_deg": 325.08,
+          "directed_gt_angle_deg": 320.64,
+          "predicted_angle_deg": 335.2,
+          "region_iou": 0.7539
+        }
+      ]
+    },
+    "purity_050": {
+      "recall_aware_iou": 0.7714000000000001,
+      "region_f1": 1.0,
+      "lane_count_error": 0,
+      "directed_direction_coverage": 1.0,
+      "direction_error_directed_deg": 8.016000000000005,
+      "predicted_lane_count": 2,
+      "gt_lane_count": 2,
+      "lane_matches": [
+        {
+          "gt_lane_id": 1,
+          "pred_lane_id": 0,
+          "direction_error_deg": 0.3,
+          "direction_error_undirected_deg": 0.3,
+          "direction_error_directed_deg": 1.37,
+          "direction_error_labelme_a_to_b_deg": 179.7,
+          "best_gt_angle_deg": 164.0,
+          "directed_gt_angle_deg": 162.33,
+          "predicted_angle_deg": 163.7,
+          "region_iou": 0.7779
+        },
+        {
+          "gt_lane_id": 2,
+          "pred_lane_id": 1,
+          "direction_error_deg": 10.22,
+          "direction_error_undirected_deg": 10.22,
+          "direction_error_directed_deg": 14.66,
+          "direction_error_labelme_a_to_b_deg": 10.22,
+          "best_gt_angle_deg": 325.08,
+          "directed_gt_angle_deg": 320.64,
+          "predicted_angle_deg": 335.3,
+          "region_iou": 0.7649
+        }
+      ]
+    },
+    "purity_070": {
+      "recall_aware_iou": 0.7714000000000001,
+      "region_f1": 1.0,
+      "lane_count_error": 0,
+      "directed_direction_coverage": 1.0,
+      "direction_error_directed_deg": 8.016000000000005,
+      "predicted_lane_count": 2,
+      "gt_lane_count": 2,
+      "lane_matches": [
+        {
+          "gt_lane_id": 1,
+          "pred_lane_id": 0,
+          "direction_error_deg": 0.3,
+          "direction_error_undirected_deg": 0.3,
+          "direction_error_directed_deg": 1.37,
+          "direction_error_labelme_a_to_b_deg": 179.7,
+          "best_gt_angle_deg": 164.0,
+          "directed_gt_angle_deg": 162.33,
+          "predicted_angle_deg": 163.7,
+          "region_iou": 0.7779
+        },
+        {
+          "gt_lane_id": 2,
+          "pred_lane_id": 1,
+          "direction_error_deg": 10.22,
+          "direction_error_undirected_deg": 10.22,
+          "direction_error_directed_deg": 14.66,
+          "direction_error_labelme_a_to_b_deg": 10.22,
+          "best_gt_angle_deg": 325.08,
+          "directed_gt_angle_deg": 320.64,
+          "predicted_angle_deg": 335.3,
+          "region_iou": 0.7649
+        }
+      ]
+    },
+    "bins_08": {
+      "recall_aware_iou": 0.75625,
+      "region_f1": 1.0,
+      "lane_count_error": 0,
+      "directed_direction_coverage": 1.0,
+      "direction_error_directed_deg": 8.966000000000008,
+      "predicted_lane_count": 2,
+      "gt_lane_count": 2,
+      "lane_matches": [
+        {
+          "gt_lane_id": 1,
+          "pred_lane_id": 0,
+          "direction_error_deg": 0.9,
+          "direction_error_undirected_deg": 0.9,
+          "direction_error_directed_deg": 2.57,
+          "direction_error_labelme_a_to_b_deg": 179.1,
+          "best_gt_angle_deg": 164.0,
+          "directed_gt_angle_deg": 162.33,
+          "predicted_angle_deg": 164.9,
+          "region_iou": 0.7822
+        },
+        {
+          "gt_lane_id": 2,
+          "pred_lane_id": 1,
+          "direction_error_deg": 10.92,
+          "direction_error_undirected_deg": 10.92,
+          "direction_error_directed_deg": 15.36,
+          "direction_error_labelme_a_to_b_deg": 10.92,
+          "best_gt_angle_deg": 325.08,
+          "directed_gt_angle_deg": 320.64,
+          "predicted_angle_deg": 336.0,
+          "region_iou": 0.7303
+        }
+      ]
+    },
+    "bins_16": {
+      "recall_aware_iou": 0.77075,
+      "region_f1": 1.0,
+      "lane_count_error": 0,
+      "directed_direction_coverage": 1.0,
+      "direction_error_directed_deg": 8.165999999999997,
+      "predicted_lane_count": 2,
+      "gt_lane_count": 2,
+      "lane_matches": [
+        {
+          "gt_lane_id": 1,
+          "pred_lane_id": 0,
+          "direction_error_deg": 0.1,
+          "direction_error_undirected_deg": 0.1,
+          "direction_error_directed_deg": 1.57,
+          "direction_error_labelme_a_to_b_deg": 179.9,
+          "best_gt_angle_deg": 164.0,
+          "directed_gt_angle_deg": 162.33,
+          "predicted_angle_deg": 163.9,
+          "region_iou": 0.778
+        },
+        {
+          "gt_lane_id": 2,
+          "pred_lane_id": 1,
+          "direction_error_deg": 10.32,
+          "direction_error_undirected_deg": 10.32,
+          "direction_error_directed_deg": 14.76,
+          "direction_error_labelme_a_to_b_deg": 10.32,
+          "best_gt_angle_deg": 325.08,
+          "directed_gt_angle_deg": 320.64,
+          "predicted_angle_deg": 335.4,
+          "region_iou": 0.7635
+        }
+      ]
+    },
+    "merge_15": {
+      "recall_aware_iou": 0.7714000000000001,
+      "region_f1": 1.0,
+      "lane_count_error": 0,
+      "directed_direction_coverage": 1.0,
+      "direction_error_directed_deg": 8.016000000000005,
+      "predicted_lane_count": 2,
+      "gt_lane_count": 2,
+      "lane_matches": [
+        {
+          "gt_lane_id": 1,
+          "pred_lane_id": 0,
+          "direction_error_deg": 0.3,
+          "direction_error_undirected_deg": 0.3,
+          "direction_error_directed_deg": 1.37,
+          "direction_error_labelme_a_to_b_deg": 179.7,
+          "best_gt_angle_deg": 164.0,
+          "directed_gt_angle_deg": 162.33,
+          "predicted_angle_deg": 163.7,
+          "region_iou": 0.7779
+        },
+        {
+          "gt_lane_id": 2,
+          "pred_lane_id": 1,
+          "direction_error_deg": 10.22,
+          "direction_error_undirected_deg": 10.22,
+          "direction_error_directed_deg": 14.66,
+          "direction_error_labelme_a_to_b_deg": 10.22,
+          "best_gt_angle_deg": 325.08,
+          "directed_gt_angle_deg": 320.64,
+          "predicted_angle_deg": 335.3,
+          "region_iou": 0.7649
+        }
+      ]
+    },
+    "merge_35": {
+      "recall_aware_iou": 0.7714000000000001,
+      "region_f1": 1.0,
+      "lane_count_error": 0,
+      "directed_direction_coverage": 1.0,
+      "direction_error_directed_deg": 8.016000000000005,
+      "predicted_lane_count": 2,
+      "gt_lane_count": 2,
+      "lane_matches": [
+        {
+          "gt_lane_id": 1,
+          "pred_lane_id": 0,
+          "direction_error_deg": 0.3,
+          "direction_error_undirected_deg": 0.3,
+          "direction_error_directed_deg": 1.37,
+          "direction_error_labelme_a_to_b_deg": 179.7,
+          "best_gt_angle_deg": 164.0,
+          "directed_gt_angle_deg": 162.33,
+          "predicted_angle_deg": 163.7,
+          "region_iou": 0.7779
+        },
+        {
+          "gt_lane_id": 2,
+          "pred_lane_id": 1,
+          "direction_error_deg": 10.22,
+          "direction_error_undirected_deg": 10.22,
+          "direction_error_directed_deg": 14.66,
+          "direction_error_labelme_a_to_b_deg": 10.22,
+          "best_gt_angle_deg": 325.08,
+          "directed_gt_angle_deg": 320.64,
+          "predicted_angle_deg": 335.3,
+          "region_iou": 0.7649
+        }
+      ]
+    }
+  },
+  "analysis_seconds": 2.5497050999983912
+}
