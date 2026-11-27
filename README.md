@@ -1,6 +1,6 @@
 # STRIDE fixed camera traffic analysis
 
-Final BTP research and software repository for Vignesh Balamurugan M.B.,
+Final Honors research and software repository for Vignesh Balamurugan M.B.,
 IIIT Sri City, under the guidance of Dr. S. Manipriya.
 
 STRIDE infers motion-supported road-use regions and their traffic directions
@@ -11,7 +11,7 @@ standalone web application using those regions for traffic analysis.
 
 | Task | File or folder |
 | --- | --- |
-| Read the semester report | `reports/btp_final_2026/Honors_Report.pdf` |
+| Read the semester report | `reports/honors_final_2026/Honors_Report.pdf` |
 | Run the web interface | `application/README.md` |
 | Inspect the primary paper configuration | `experiment/architectures/STRIDE_R.py`, class `STRIDERPurityDetector` |
 | Check the four configuration results | `experiment/results/journal_revision_evidence.json` |
@@ -115,7 +115,7 @@ baselines/                    Earlier comparison code and recovery information
 results/                      Figures and earlier baseline records
 samples/                      Input video and complete example scene output
 paper/                        Conference and journal sources and drafts
-reports/btp_final_2026/        Final report and supporting figures
+reports/honors_final_2026/     Final report and supporting figures
 scripts/verify_submission.py  Integrity, baseline replay and app smoke checks
 docs/                         Data, contributions and preservation notes
 ```
