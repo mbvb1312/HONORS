@@ -11,7 +11,7 @@ standalone web application using those regions for traffic analysis.
 
 | Task | File or folder |
 | --- | --- |
-| Read the semester report | `reports/btp_final_2026/BTP_Final_Report.pdf` |
+| Read the semester report | `reports/btp_final_2026/Honors_Report.pdf` |
 | Run the web interface | `application/README.md` |
 | Inspect the primary paper configuration | `experiment/architectures/STRIDE_R.py`, class `STRIDERPurityDetector` |
 | Check the four configuration results | `experiment/results/journal_revision_evidence.json` |
