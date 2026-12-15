@@ -17,6 +17,7 @@ standalone web application using those regions for traffic analysis.
 | Check the four configuration results | `experiment/results/journal_revision_evidence.json` |
 | Inspect October experiments | `revisions/indicon_2026/README.md` |
 | Find the final conference paper and LaTeX source | `paper/indicon_2026_camera_ready/` |
+| Open the INDICON presentation | [PowerPoint with speaker notes](presentations/indicon_2026/INDICON_1239_Presentation.pptx), [PDF backup](presentations/indicon_2026/INDICON_1239_Presentation.pdf) |
 | Recover external data and models | `docs/DATA_AND_MODELS.md` |
 | Check individual responsibilities | `docs/CONTRIBUTIONS.md` |
 
